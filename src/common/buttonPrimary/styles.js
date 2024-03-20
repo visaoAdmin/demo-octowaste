@@ -5,8 +5,10 @@ export default StyleSheet.create({
   secondayButton: {
     borderColor: COLOR_PRIMARY,
     borderWidth: 2,
+    color: COLOR_PRIMARY,
   },
   primaryButton: {
     backgroundColor: COLOR_PRIMARY,
+    color: 'white',
   },
 });
