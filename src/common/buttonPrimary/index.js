@@ -1,6 +1,5 @@
 import React from 'react';
 import {Button} from '@react-native-material/core';
-import * as StyleConstants from '../../styles/style-constants';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import styles from './styles';
 
@@ -41,17 +40,6 @@ const ButtonPrimary = props => {
   );
 };
 
-const styles = StyleSheet.create({
-  secondayButton: {
-    borderColor: COLOR_PRIMARY,
-    borderWidth: 2,
-    height: 32,
-  },
-  primaryButton: {
-    backgroundColor: 'red',
-    borderRadius: 10,
-    height: 32,
-  },
-});
+
 
 export default ButtonPrimary;
