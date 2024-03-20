@@ -61,9 +61,8 @@ const WelcomeScreen = () => {
       </View>
 
       <View
-        key="buttonView"
         className="basis-1/4 justify-end bottom-15 absolute inset-x-0 bottom-0">
-        <View key="button" className="space-y-4 p-3 ">
+        <View className="space-y-4 p-3 ">
           <View>
             <ButtonPrimary title="Create new account" type="primary" />
           </View>
