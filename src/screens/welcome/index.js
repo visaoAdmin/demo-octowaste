@@ -6,6 +6,7 @@ import slider1 from '../../assets/images/slider1.png';
 import slider2 from '../../assets/images/slider2.png';
 import get from 'lodash/get';
 import ButtonPrimary from '../../common/buttonPrimary';
+import {LOGIN_SCREEN, REGISTRATION_SCREEN} from '../../constants/routes';
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -48,26 +49,37 @@ const Slider = () => {
   );
 };
 
-const WelcomeScreen = () => {
+const WelcomeScreen = ({navigation}) => {
   return (
     <View className="flex flex-col h-full">
       <View style="basis-1/2 bg-blue-500">
         <Slider />
       </View>
-      <View className="basis-1/4 justify-center items-center">
+      <View className="basis-1/4 justify-center items-center mx-3">
         <Text className="text-6xl text-center text-darkprimary">
           Recyle & Reuse goes hand in hand
         </Text>
       </View>
 
-      <View
-        className="basis-1/4 justify-end bottom-15 absolute inset-x-0 bottom-0">
+      <View className="basis-1/4 justify-end bottom-15 absolute inset-x-0 bottom-0">
         <View className="space-y-4 p-3 ">
           <View>
-            <ButtonPrimary title="Create new account" type="primary" />
+            <ButtonPrimary
+              title="Create new account"
+              type="primary"
+              onClick={() => {
+                navigation.navigate(REGISTRATION_SCREEN);
+              }}
+            />
           </View>
           <View>
-            <ButtonPrimary title="Login" type="secondary" />
+            <ButtonPrimary
+              title="Login"
+              type="secondary"
+              onClick={() => {
+                navigation.navigate(LOGIN_SCREEN);
+              }}
+            />
           </View>
         </View>
       </View>

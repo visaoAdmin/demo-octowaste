@@ -1,25 +1,37 @@
 import {View, Text, Image} from 'react-native';
 import LogoImage from '../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
+import ButtonPrimary from '../../common/buttonPrimary';
 
 const LoginScreen = () => {
   const a = 0;
   return (
-    <View className="mx-6">
-      <View className=" flex  justify-center items-center my-10">
-        <Image source={LogoImage} resizeMode="cover" />
-      </View>
-      <Text className="text-darkprimary text-xl">Login</Text>
-
-      <View className='my-5 flex flex-col space-y-4'>
-        <View>
-        <InputPrimary label = "Email Address" errorMessage="label is required" />
-        </View>
-        <View>
-        <InputPrimary label = "Password" errorMessage="label is required" />
+    <View className="bg-white h-full ">
+      <View className="mx-4 flex flex-col">
+        <View className=" basis-1/6  justify-center items-center">
+          <Image source={LogoImage} resizeMode="cover" />
         </View>
         
-        
+        <View className=" basis-4/6 my-5 flex flex-col space-y-4">
+        <Text className="text-darkprimary text-xl">Login</Text>
+          <View>
+            <InputPrimary
+              label="Email Address"
+            />
+          </View>
+          <View>
+            <InputPrimary label="Password" secure={true} errorMessage="" rightIcon="account-eye" />
+          </View>
+          <View>
+          <ButtonPrimary title="Login" type="primary" rightIcon="account-eye"  />
+          </View>
+          <View>
+          <ButtonPrimary title="Forgot Password ?" type="text"  />
+          </View>
+        </View>
+        <View className='basis-1/6'>
+          <ButtonPrimary title="Create new account" type="text"  />
+        </View>
       </View>
     </View>
   );

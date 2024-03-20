@@ -7,6 +7,10 @@ module.exports = {
         primary : "#0C4D2A",
         darkprimary : "#181D18",
       },
+      flexBasis: {
+        '70p' : "70%",
+        '15p' : "15%",
+      }
     },
   },
   plugins: [],
