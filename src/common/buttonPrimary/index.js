@@ -1,6 +1,6 @@
 import React from 'react';
 import {Button} from '@react-native-material/core';
-import { StyleConstants } from '../../styles/style-constants';
+import * as StyleConstants from '../../styles/style-constants';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import styles from './styles';
 
@@ -30,7 +30,7 @@ const ButtonPrimary = props => {
       color={StyleConstants.COLOR_PRIMARY}
       variant={getVariant(type)}
       style={[
-        type === 'primary' && styles.primary,
+        type === 'primary' && styles.primaryButton,
         type === 'secondary' && styles.secondayButton,
         {
           ...buttonStyle,

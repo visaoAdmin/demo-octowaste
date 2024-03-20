@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {StyleConstants} from '../../styles/style-constants';
+import * as StyleConstants from '../../styles/style-constants';
 
 export default StyleSheet.create({
   dotStyle: {
