@@ -1,5 +1,5 @@
-import React, {useState, memo, useCallback} from 'react';
-import {View, Text, Image, Dimensions, SafeAreaView} from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Image, Dimensions} from 'react-native';
 import Carousel, {Pagination} from 'react-native-snap-carousel';
 import styles from './styles';
 import slider1 from '../../assets/images/slider1.png';
@@ -9,11 +9,11 @@ import ButtonPrimary from '../../common/buttonPrimary';
 
 const windowWidth = Dimensions.get('window').width;
 
-const Slider = memo(() => {
+const Slider = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const items = [
     {id: 1, image: slider1},
-  {id: 2, image: slider2},
+    {id: 2, image: slider2},
     {id: 3, image: slider1},
   ];
   const renderItem = ({item}) => (
@@ -46,7 +46,7 @@ const Slider = memo(() => {
       />
     </View>
   );
-});
+};
 
 const WelcomeScreen = () => {
   return (
@@ -57,7 +57,6 @@ const WelcomeScreen = () => {
       <View className="basis-1/4 justify-center items-center">
         <Text className="text-6xl text-center text-darkprimary">
           Recyle & Reuse goes hand in hand
-          
         </Text>
       </View>
 

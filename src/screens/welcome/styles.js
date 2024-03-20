@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {COLOR_PRIMARY, LIGHT_GREY} from '../../styles/style-constants';
+import {COLOR_PRIMARY, COLOR_LIGHT_GREY} from '../../styles/style-constants';
 
 export default StyleSheet.create({
   dotStyle: {
@@ -9,7 +9,7 @@ export default StyleSheet.create({
     borderRadius: 50,
   },
   inactiveDotStyle: {
-    backgroundColor: LIGHT_GREY,
+    backgroundColor: COLOR_LIGHT_GREY,
     width: 10,
     height: 9,
     width: 10,
