@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {View, Text, Image, Dimensions} from 'react-native';
 import Carousel, {Pagination} from 'react-native-snap-carousel';
 import styles from './styles';
-
 import slider1 from '../../assets/images/slider1.png';
 import slider2 from '../../assets/images/slider2.png';
 import get from 'lodash/get';
@@ -19,14 +18,14 @@ const WelcomeScreen = () => {
   ];
 
   const renderItem = ({item}) => (
-    <View className=" flex  justify-center items-center mt-8">
+    <View className=" flex justify-center items-center mt-8">
       <Image source={get(item, 'image')} resizeMode="cover" />
       <Text style={styles.title}>{item.title}</Text>
     </View>
   );
 
   return (
-    <View className="flex h-full bg-orange-100">
+    <View className="flex h-full">
       <View>
         <Carousel
           className="flex"
@@ -44,19 +43,9 @@ const WelcomeScreen = () => {
           dotsLength={items.length}
           activeDotIndex={activeIndex}
           activeDotScale={1.5}
-          dotStyle={{
-            width: 26,
-            backgroundColor: '#0C4D2A',
-            height: 9,
-            borderRadius: 50,
-          }}
+          dotStyle={styles.dotStyle}
           inactiveDotScale={1}
-          inactiveDotStyle={{
-            backgroundColor: '#C8C8C8',
-            width: 10,
-            height: 9,
-            width: 10,
-          }}
+          inactiveDotStyle={styles.inactiveDotStyle}
         />
       </View>
       <View className="flex justify-center items-center">
@@ -67,7 +56,7 @@ const WelcomeScreen = () => {
 
       <View
         key="bottom"
-        className=" flex flex-col space-y-4 absolute bottom-0 right-0 left-0 p-7 ">
+        className="flex flex-col space-y-4 absolute bottom-0 right-0 left-0 p-7">
         <View>
           <ButtonPrimary title="Create new account" type="primary" />
         </View>

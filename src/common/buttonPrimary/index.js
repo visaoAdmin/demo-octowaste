@@ -1,8 +1,8 @@
 import React from 'react';
 import {Button} from '@react-native-material/core';
-import {COLOR_PRIMARY} from '../../styles/style-constants';
-import {StyleSheet} from 'react-native';
+import { StyleConstants } from '../../styles/style-constants';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import styles from './styles';
 
 const getVariant = type => {
   switch (type) {
@@ -27,7 +27,7 @@ const ButtonPrimary = props => {
       trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
       onPress={onClick}
       disabled={disabled}
-      color={COLOR_PRIMARY}
+      color={StyleConstants.COLOR_PRIMARY}
       variant={getVariant(type)}
       style={[
         type === 'primary' && styles.primary,
@@ -39,15 +39,5 @@ const ButtonPrimary = props => {
     />
   );
 };
-
-const styles = StyleSheet.create({
-  secondayButton: {
-    borderColor: COLOR_PRIMARY,
-    borderWidth: 2,
-  },
-  primaryButton: {
-    backgroundColor: COLOR_PRIMARY,
-  },
-});
 
 export default ButtonPrimary;

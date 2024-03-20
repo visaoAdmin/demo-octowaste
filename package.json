@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@babel/plugin-proposal-export-namespace-from": "^7.18.9",
     "@react-native-material/core": "^1.3.7",
     "lodash": "^4.17.21",
     "nativewind": "^2.0.11",
