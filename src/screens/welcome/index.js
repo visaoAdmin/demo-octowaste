@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+
 import {View, Text, Image, Dimensions} from 'react-native';
 import Carousel, {Pagination} from 'react-native-snap-carousel';
 import styles from './styles';
@@ -13,7 +14,7 @@ const WelcomeScreen = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const items = [
     {id: 1, image: slider1},
-    {id: 2, image: slider2},
+  {id: 2, image: slider2},
     {id: 3, image: slider1},
   ];
 
@@ -23,10 +24,9 @@ const WelcomeScreen = () => {
       <Text style={styles.title}>{item.title}</Text>
     </View>
   );
-
   return (
-    <View className="flex h-full">
-      <View>
+    <View className="flex h-full bg-white-100">
+      <View className="flex-3">
         <Carousel
           className="flex"
           enableSnap={true}
@@ -48,9 +48,11 @@ const WelcomeScreen = () => {
           inactiveDotStyle={styles.inactiveDotStyle}
         />
       </View>
-      <View className="flex justify-center items-center">
+
+      <View className="flex bg-yello justify-center items-center">
         <Text className="text-6xl p-5 text-center text-darkprimary">
           Recyle & Reuse goes hand in hand
+          
         </Text>
       </View>
 

@@ -27,17 +27,31 @@ const ButtonPrimary = props => {
       trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
       onPress={onClick}
       disabled={disabled}
-      color={StyleConstants.COLOR_PRIMARY}
+      contentContainerStyle={{borderRadius: 100}}
       variant={getVariant(type)}
       style={[
         type === 'primary' && styles.primaryButton,
         type === 'secondary' && styles.secondayButton,
         {
+          borderRadius: 25,
           ...buttonStyle,
         },
       ]}
     />
   );
 };
+
+const styles = StyleSheet.create({
+  secondayButton: {
+    borderColor: COLOR_PRIMARY,
+    borderWidth: 2,
+    height: 32,
+  },
+  primaryButton: {
+    backgroundColor: 'red',
+    borderRadius: 10,
+    height: 32,
+  },
+});
 
 export default ButtonPrimary;

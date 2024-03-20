@@ -1,0 +1,1 @@
+export const USER_LOGGED_OUT = 'user-logged-out';
