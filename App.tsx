@@ -64,14 +64,14 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
+    <SafeAreaView >
+      {/* <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
+      /> */}
+      {/* <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
+        style={backgroundStyle}> */}
           <WelcomeScreen/>
         {/* <Header />
         <View
@@ -93,7 +93,7 @@ function App(): React.JSX.Element {
           </Section>
           <LearnMoreLinks />
         </View> */}
-      </ScrollView>
+      {/* </ScrollView> */}
     </SafeAreaView>
   );
 }
