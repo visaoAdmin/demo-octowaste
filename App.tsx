@@ -4,36 +4,31 @@
  *
  * @format
  */
-import React from 'react';
-import {ThemeProvider, defaultTheme} from '@react-native-material/core';
+import {DefaultTheme, Provider as PaperProvider} from 'react-native-paper';
+
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
 import {
   COLOR_PRIMARY,
-  COLOR_SECONDARY,
-  COLOR_WHITE,
 } from './src/styles/style-constants';
 
-const customTheme = {
-  ...defaultTheme,
-  palette: {
-    ...defaultTheme.palette,
-    primary: {main: COLOR_PRIMARY, on: COLOR_WHITE},
-    secondary: {main: COLOR_SECONDARY, on: COLOR_WHITE},
-  },
-  typography: {
-    ...defaultTheme.typography,
-    fontFamily: 'Roboto',
+const theme = {
+  ...DefaultTheme,
+  dark: false,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: COLOR_PRIMARY,
+ 
   },
 };
 
 function App(): React.JSX.Element {
   return (
-    <ThemeProvider theme={customTheme}>
+    <PaperProvider theme={theme}>
       <NavigationContainer>
         <MainNavigator />
       </NavigationContainer>
-    </ThemeProvider>
+    </PaperProvider>
   );
 }
 

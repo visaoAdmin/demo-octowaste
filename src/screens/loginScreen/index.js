@@ -4,7 +4,6 @@ import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
 
 const LoginScreen = () => {
-  const a = 0;
   return (
     <View className="bg-white h-full ">
       <View className="mx-4 flex flex-col">
@@ -20,7 +19,9 @@ const LoginScreen = () => {
             />
           </View>
           <View>
-            <InputPrimary label="Password" secure={true} errorMessage="" rightIcon="account-eye" />
+            <InputPrimary label="Password" extraProps={{
+              secureTextEntry: true
+            }} errorMessage="" rightIcon="account-eye" />
           </View>
           <View>
           <ButtonPrimary title="Login" type="primary" rightIcon="account-eye"  />
