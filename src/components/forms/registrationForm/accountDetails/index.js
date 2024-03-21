@@ -1,5 +1,5 @@
 import {View, Text} from 'react-native';
-import InputPrimary from '../../../common/inputPrimary';
+import InputPrimary from '../../../../common/inputPrimary';
 
 const AccountDetails = () => {
   return (

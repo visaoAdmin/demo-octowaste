@@ -15,7 +15,7 @@ const InputPrimary = props => {
     extraProps
   } = props;
   return (
-    <View>
+    <View className='py-1'>
       <TextInput
       {...extraProps}
        leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
