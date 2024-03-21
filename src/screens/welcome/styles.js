@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {COLOR_PRIMARY,COLOR_LIGHT_GREY} from '../../styles/style-constants';
+import {COLOR_PRIMARY, COLOR_LIGHT_GREY} from '../../styles/style-constants';
 
 export default StyleSheet.create({
   dotStyle: {
