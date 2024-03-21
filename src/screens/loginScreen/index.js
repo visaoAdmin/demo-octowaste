@@ -1,5 +1,5 @@
 import {View, Text, Image} from 'react-native';
-import LogoImage from '../../assets/images/Logo.png';
+import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
 
