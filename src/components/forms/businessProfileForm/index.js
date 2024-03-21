@@ -16,7 +16,7 @@ const BusinessDetailsForm = () => {
       </View>
 
       <View className="basis-70p mx-4 flex flex-col space-y-4">
-        <Text className="text-darkprimary text-3xl">
+        <Text className="text-tertiary text-3xl">
           Enter Business Details
         </Text>
         <View>

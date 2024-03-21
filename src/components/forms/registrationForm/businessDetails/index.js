@@ -4,7 +4,7 @@ import InputPrimary from "../../../../common/inputPrimary"
 const BusinessDetails=()=>{
     return(
         <View className="basis-70p mx-4 flex flex-col space-y-4">
-            <Text className="text-darkprimary text-3xl">Enter Business Details</Text>
+            <Text className="text-tertiary text-3xl">Enter Business Details</Text>
             <View>
             <InputPrimary label="Company Name" />
           </View>

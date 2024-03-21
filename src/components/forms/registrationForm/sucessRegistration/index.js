@@ -27,7 +27,7 @@ const SuccessRegistration = () => {
         <View className="flex, flex-Col rounded-t-3xl bg-white h-72">
           <View className=" basis-9/12  flex justify-center align-middle items-center">
             <Image source={userImage} resizeMode="cover" />
-            <Text className="text-lg text-darkprimary font-medium">
+            <Text className="text-lg text-tertiary font-medium">
               Profile Submitted
             </Text>
             <Text className="text-sm">Your profile is under review.</Text>

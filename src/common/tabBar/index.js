@@ -24,7 +24,7 @@ const getLabel = (label, isFocused) => {
   return (
     <View
       className={`${
-        isFocused ? 'bg-selectedPrimary rounded-2xl px-6 ' : ''
+        isFocused ? 'bg-selectedprimary rounded-2xl px-6 ' : ''
       } h-8 justify-center`}>
       {icon}
     </View>
@@ -78,7 +78,7 @@ function TabBar({state, descriptors, navigation}) {
               className={`${
                 isFocused ? 'font-semibold	' : 'font-medium'
               } text-xs ${
-                isFocused ? 'text-tabSelected' : 'text-tabUnSelected'
+                isFocused ? 'text-tertiary' : 'text-tertiaryLight'
               }`}>
               {label}
             </Text>

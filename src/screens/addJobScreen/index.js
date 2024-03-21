@@ -13,13 +13,13 @@ const JobItemCard = () => {
 const AddJobScreen = () => {
   return (
     <View className="bg-white flex">
-      <View className="bg-primaryColors-200 basis-10p p-5 flex flex-row">
+      <View className="bg-backgroundprimary basis-10p p-5 flex flex-row">
         <View className="flex flex-row items-center flex-1 ">
           <BackIcon />
-          <Text className="text-2xl ml-3 text-darkprimary">Add Job</Text>
+          <Text className="text-2xl ml-3 text-tertiary">Add Job</Text>
         </View>
         <View className="flex-1 justify-center items-end">
-          <Text className="text-sm text-darkprimary font-medium">
+          <Text className="text-sm text-tertiary font-medium">
             Steps 1 of 2
           </Text>
         </View>

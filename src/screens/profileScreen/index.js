@@ -11,14 +11,14 @@ const ProfileScreen = () => {
   return (
     <View className="flex flex-col p-3 h-full space-y-1 bg-white">
       <View className="basis-10p justify-center">
-        <Text className="text-4xl text-darkprimary">Profile</Text>
+        <Text className="text-4xl text-tertiary">Profile</Text>
       </View>
-      <View className="basis-10p bg-primaryColors-100 rounded-3xl  flex-row align-center">
+      <View className="basis-10p bg-backgroundprimary rounded-3xl  flex-row align-center">
         <View className="basis-1/4  items-center justify-center">
           <Image source={Avatar} resizeMode="cover" />
         </View>
         <View className="basis-3/4  justify-center">
-          <Text className="text-xl text-darkprimary">Ayush Parashar</Text>
+          <Text className="text-xl text-tertiary">Ayush Parashar</Text>
           <Text>ayush.parse34@gmail.com</Text>
         </View>
       </View>
@@ -28,7 +28,7 @@ const ProfileScreen = () => {
             <UserIcon width={35} height={35} />
           </View>
           <View className="basis-8/12 justify-center">
-            <Text className="text-darkprimary text-xl font-normal">
+            <Text className="text-tertiary text-xl font-normal">
               Business Profile
             </Text>
           </View>
@@ -41,7 +41,7 @@ const ProfileScreen = () => {
             <LockIcon width={35} height={35} />
           </View>
           <View className="basis-8/12 justify-center">
-            <Text className="text-darkprimary text-xl font-normal">
+            <Text className="text-tertiary text-xl font-normal">
               Change Password
             </Text>
           </View>
@@ -54,7 +54,7 @@ const ProfileScreen = () => {
             <PrivacyIcon width={35} height={35} />
           </View>
           <View className="basis-8/12 justify-center">
-            <Text className="text-darkprimary text-xl font-normal">
+            <Text className="text-tertiary text-xl font-normal">
               Privacy Policy
             </Text>
           </View>
@@ -67,7 +67,7 @@ const ProfileScreen = () => {
             <HelpIcon width={35} height={35} />
           </View>
           <View className="basis-8/12 justify-center">
-            <Text className="text-darkprimary text-xl font-normal">
+            <Text className="text-tertiary text-xl font-normal">
               Help & Support
             </Text>
           </View>

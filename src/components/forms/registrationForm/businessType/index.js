@@ -8,7 +8,7 @@ const BusinessType=()=>{
     const [businessType, setBusinessType] = useState('recycler')
     return(
         <View className="basis-70p mx-4 flex flex-col space-y-4">
-        <Text className="text-darkprimary text-3xl mb-5">Select Businesses</Text>
+        <Text className="text-tertiary text-3xl mb-5">Select Businesses</Text>
         <RadioButton.Group
           onValueChange={(value) => {
             setBusinessType(value)
@@ -24,8 +24,8 @@ const BusinessType=()=>{
               />
                 </View>
                 <View className="justify-center ">
-                <Text className="text-2xl text-darkprimary" >Register as Recycle</Text> 
-                <Text className="text-subText" >Supporting line text lorem ipsum...</Text>
+                <Text className="text-2xl text-tertiary" >Register as Recycle</Text> 
+                <Text className="text-tertiaryLight" >Supporting line text lorem ipsum...</Text>
                 </View>
               
               
@@ -40,7 +40,7 @@ const BusinessType=()=>{
               />
                 </View>
                 <View className="justify-center ">
-                <Text className="text-2xl text-darkprimary" >Register as Seeker</Text> 
+                <Text className="text-2xl text-tertiary" >Register as Seeker</Text> 
                 <Text className="text-subText">Supporting line text lorem ipsum...</Text>
                 </View>
               

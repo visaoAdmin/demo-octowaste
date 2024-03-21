@@ -20,7 +20,7 @@ const theme = {
   },
 };
 
-function App(): React.JSX.Element {
+function App() {
   LogBox.ignoreAllLogs();
   return (
     <PaperProvider theme={theme}>

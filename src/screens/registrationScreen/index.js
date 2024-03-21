@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity } from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import AccountDetails from '../../components/forms/registrationForm/accountDetails';
 import ButtonPrimary from '../../common/buttonPrimary';
 import get from 'lodash/get';
@@ -9,33 +9,39 @@ import UserDetails from '../../components/forms/registrationForm/userDetails';
 import BusinessDetails from '../../components/forms/registrationForm/businessDetails';
 import {COLOR_PRIMARY, COLOR_LIGHT_GREY_1} from '../../styles/style-constants';
 import {AnimatedCircularProgress} from 'react-native-circular-progress';
-import BackArrow from '../../../assets/svg/backArrow.svg'
+import BackArrow from '../../../assets/svg/backArrow.svg';
 
 const Header = ({registration, setRegistration}) => {
   return (
     <View
       className="basis-15p mx-4 flex flex-row space-between  items-center"
       key="header">
-      <TouchableOpacity className="basis-3/4"  onPress={()=>{
-        console.log('onc lick-->')
-         assign(registration, {
-          screen: get(registration, 'screen') - 1,
-        });
-        setRegistration({...registration});
-      }}>
-      <BackArrow  />
+      <TouchableOpacity
+        className="basis-3/4"
+        onPress={() => {
+          console.log('onc lick-->');
+          assign(registration, {
+            screen: get(registration, 'screen') - 1,
+          });
+          setRegistration({...registration});
+        }}>
+        <BackArrow />
       </TouchableOpacity>
 
       <View className="basis-1/4 justify-end">
         <AnimatedCircularProgress
-          style={{display:"block"}}
+          style={{display: 'block'}}
           size={80}
           width={7}
-          fill={get(registration,'screen')*25}
+          fill={get(registration, 'screen') * 25}
           tintColor={COLOR_PRIMARY}
           onAnimationComplete={() => console.log('onAnimationComplete')}
           backgroundColor={COLOR_LIGHT_GREY_1}>
-          {() => <Text className="text-primary text-xl" >{get(registration,"screen")}/4</Text>}
+          {() => (
+            <Text className="text-primary text-xl">
+              {get(registration, 'screen')}/4
+            </Text>
+          )}
         </AnimatedCircularProgress>
       </View>
     </View>
@@ -118,11 +124,20 @@ const RegistrationScreen = () => {
   return (
     <View className="bg-white h-full">
       <View className=" flex flex-col">
-        <Header registration={registration} setRegistration={setRegistration} />
-        {getregistrationForm(get(registration, 'screen'))}
-        <Footer setRegistration={setRegistration} registration={registration} />
+        <View>
+          <Header
+            registration={registration}
+            setRegistration={setRegistration}
+          />
+        </View>
+        <View>{getregistrationForm(get(registration, 'screen'))}</View>
+        <View>
+          <Footer
+            setRegistration={setRegistration}
+            registration={registration}
+          />
+        </View>
       </View>
-      <Text>registration page</Text>
     </View>
   );
 };

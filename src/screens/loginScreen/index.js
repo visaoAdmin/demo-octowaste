@@ -10,28 +10,35 @@ const LoginScreen = () => {
         <View className=" basis-1/6  justify-center items-center">
           <Image source={LogoImage} resizeMode="cover" />
         </View>
-        
+
         <View className=" basis-4/6 my-5 flex flex-col space-y-4">
-        <Text className="text-darkprimary text-xl">Login</Text>
+          <Text className="text-tertiary text-xl">Login</Text>
+          <View>
+            <InputPrimary label="Email Address" />
+          </View>
           <View>
             <InputPrimary
-              label="Email Address"
+              label="Password"
+              extraProps={{
+                secureTextEntry: true,
+              }}
+              errorMessage=""
+              rightIcon="account-eye"
             />
           </View>
           <View>
-            <InputPrimary label="Password" extraProps={{
-              secureTextEntry: true
-            }} errorMessage="" rightIcon="account-eye" />
+            <ButtonPrimary
+              title="Login"
+              type="primary"
+              rightIcon="account-eye"
+            />
           </View>
           <View>
-          <ButtonPrimary title="Login" type="primary" rightIcon="account-eye"  />
-          </View>
-          <View>
-          <ButtonPrimary title="Forgot Password ?" type="text"  />
+            <ButtonPrimary title="Forgot Password ?" type="text" />
           </View>
         </View>
-        <View className='basis-1/6'>
-          <ButtonPrimary title="Create new account" type="text"  />
+        <View className="basis-1/6">
+          <ButtonPrimary title="Create new account" type="text" />
         </View>
       </View>
     </View>

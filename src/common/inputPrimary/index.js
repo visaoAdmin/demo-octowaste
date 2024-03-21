@@ -7,7 +7,7 @@ import {TextInput} from 'react-native-paper';
 const InputPrimary = props => {
   const {label, errorMessage, edit, leftIcon, rightIcon, extraProps} = props;
   return (
-    <View className="py-1">
+    <View className="space-y-1">
       <TextInput
         {...extraProps}
         theme={{
@@ -23,7 +23,7 @@ const InputPrimary = props => {
         mode="outlined"
         label={label}
       />
-      {errorMessage && <Text className="text-red-500">{errorMessage}</Text>}
+      <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
     </View>
   );
 };
