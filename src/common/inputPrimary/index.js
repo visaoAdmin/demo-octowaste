@@ -2,23 +2,20 @@ import React from 'react';
 import {View, Text} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { TextInput } from 'react-native-paper';
-
+import {TextInput} from 'react-native-paper';
 
 const InputPrimary = props => {
-  const {
-    label,
-    errorMessage,
-    edit,
-    leftIcon,
-    rightIcon,
-    extraProps
-  } = props;
+  const {label, errorMessage, edit, leftIcon, rightIcon, extraProps} = props;
   return (
-    <View className='py-1'>
+    <View className="py-1">
       <TextInput
-      {...extraProps}
-       leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
+        {...extraProps}
+        theme={{
+          colors: {
+            background: 'white',
+          },
+        }}
+        leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
         trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
         editable={edit}
         placeholder={label}

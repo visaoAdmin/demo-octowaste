@@ -1,4 +1,4 @@
-import {View, Text } from 'react-native';
+import {View, Text, TouchableOpacity } from 'react-native';
 import AccountDetails from '../../components/forms/registrationForm/accountDetails';
 import ButtonPrimary from '../../common/buttonPrimary';
 import get from 'lodash/get';
@@ -9,15 +9,22 @@ import UserDetails from '../../components/forms/registrationForm/userDetails';
 import BusinessDetails from '../../components/forms/registrationForm/businessDetails';
 import {COLOR_PRIMARY, COLOR_LIGHT_GREY_1} from '../../styles/style-constants';
 import {AnimatedCircularProgress} from 'react-native-circular-progress';
+import BackArrow from '../../../assets/svg/backArrow.svg'
 
-const Header = ({registration}) => {
+const Header = ({registration, setRegistration}) => {
   return (
     <View
       className="basis-15p mx-4 flex flex-row space-between  items-center"
       key="header">
-      <View className="basis-3/4">
-        <Text>arrow Icons</Text>
-      </View>
+      <TouchableOpacity className="basis-3/4"  onPress={()=>{
+        console.log('onc lick-->')
+         assign(registration, {
+          screen: get(registration, 'screen') - 1,
+        });
+        setRegistration({...registration});
+      }}>
+      <BackArrow  />
+      </TouchableOpacity>
 
       <View className="basis-1/4 justify-end">
         <AnimatedCircularProgress
@@ -111,7 +118,7 @@ const RegistrationScreen = () => {
   return (
     <View className="bg-white h-full">
       <View className=" flex flex-col">
-        <Header registration={registration} />
+        <Header registration={registration} setRegistration={setRegistration} />
         {getregistrationForm(get(registration, 'screen'))}
         <Footer setRegistration={setRegistration} registration={registration} />
       </View>

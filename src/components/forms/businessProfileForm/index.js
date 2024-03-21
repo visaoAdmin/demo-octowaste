@@ -1,6 +1,8 @@
-import {View, Text} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
+import BackArrow from '../../../../assets/svg/backArrow.svg'
+
 
 const BusinessDetailsForm = () => {
   return (
@@ -8,9 +10,9 @@ const BusinessDetailsForm = () => {
       <View
         className="basis-15p mx-4 flex flex-row space-between items-center"
         key="header">
-        <View className="basis-3/4">
-          <Text>arrow Icons</Text>
-        </View>
+        <TouchableOpacity className="basis-3/4">
+        <BackArrow />
+        </TouchableOpacity>
       </View>
 
       <View className="basis-70p mx-4 flex flex-col space-y-4">
