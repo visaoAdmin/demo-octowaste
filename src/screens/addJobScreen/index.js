@@ -12,27 +12,10 @@ const JobItemCard = () => {
 
 const AddJobScreen = () => {
   return (
-    <View className="bg-white flex">
-      <View className="bg-backgroundprimary basis-10p p-5 flex flex-row">
-        <View className="flex flex-row items-center flex-1 ">
-          <BackIcon />
-          <Text className="text-2xl ml-3 text-tertiary">Add Job</Text>
-        </View>
-        <View className="flex-1 justify-center items-end">
-          <Text className="text-sm text-tertiary font-medium">
-            Steps 1 of 2
-          </Text>
-        </View>
-      </View>
-      <View className="basis-4/5">
-        <JobItemCard />
-      </View>
-      <View className="basis-10p">
-        <View className="border-b-2 border-gray-300 " />
-        <View className=" mx-4 justify-center h-full">
-          <ButtonPrimary title="Save" type="primary" />
-        </View>
-      </View>
+    <View className="flex-column  bg-red-500">
+      <View className="basis-1/12 bg-green-300"></View>
+      <View className="basis-5/6 bg-yellow-300"></View>
+      <View className="basis-1/12 bg-blue-300"></View>
     </View>
   );
 };
