@@ -5,9 +5,9 @@ import SeekerNavigator from './SeekerNavigator';
 export default function MainNavigator() {
   return (
     <>
-      <AuthNavigator />
+      {/* <AuthNavigator /> */}
       {/* <AdminNavigator/> */}
-      {/* <SeekerNavigator/> */}
+      <SeekerNavigator/>
       {/* <RecylerNavigator/> */}
     </>
   );

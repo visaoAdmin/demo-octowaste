@@ -1,6 +1,6 @@
 import {View} from 'react-native';
 import {Text} from 'react-native-paper';
-import Svg, {Image} from 'react-native-svg';
+
 
 import IconSvg from '../../../assets/images/logo.svg';
 const TestScreen = () => {
