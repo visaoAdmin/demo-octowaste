@@ -10,7 +10,7 @@ const OnBoardkNavigator = () => {
   const Stack = createNativeStackNavigator();
 
   return (
-    <Stack.Navigator screenOptions={{headerShown: false}}>
+    <Stack.Navigator screenOptions={{headerShown: false}} initialRouteName={WELCOME_SCREEN}>
       <Stack.Screen name={WELCOME_SCREEN} component={WelcomeScreen} />
       <Stack.Screen name={LOGIN_SCREEN} component={LoginScreen} />
       <Stack.Screen name={REGISTRATION_SCREEN} component={RegistrationScreen} />
