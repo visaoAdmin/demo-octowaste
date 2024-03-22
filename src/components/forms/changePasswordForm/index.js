@@ -1,15 +1,19 @@
 import {View, Text, TouchableOpacity} from 'react-native';
+
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
-import BackArrow from '../../../../assets/svg/backArrow.svg';
 
-const ChangePasswordForm = () => {
+import BackArrow from '../../../../assets/common/backArrow.svg';
+
+const ChangePasswordForm = ({navigation}) => {
   return (
     <View>
       <View
         className="basis-15p mx-4 flex flex-row space-between items-center"
         key="header">
-        <TouchableOpacity className="basis-3/4">
+        <TouchableOpacity
+          className="basis-3/4"
+          onPress={() => navigation.goBack()}>
           <BackArrow />
         </TouchableOpacity>
       </View>

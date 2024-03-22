@@ -1,4 +1,5 @@
 import React from 'react';
+import { Text } from 'react-native';
 import {Button} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import styles from './styles';
@@ -18,7 +19,7 @@ const getVariant = type => {
 };
 
 const ButtonPrimary = props => {
-  const {disabled, type, title, onClick, buttonStyle, leftIcon, rightIcon} =
+  const {disabled, type, title, onClick, buttonStyle, leftIcon, rightIcon, textStyle,contentStyle} =
     props;
 
   return (
@@ -28,18 +29,21 @@ const ButtonPrimary = props => {
       trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
       onPress={onClick}
       disabled={disabled}
-      contentContainerStyle={{borderRadius: 100}}
       mode={getVariant(type)}
       textColor={type !== 'primary' ? COLOR_PRIMARY : 'white'}
       style={[
         type === 'primary' && styles.primaryButton,
         type === 'secondary' && styles.secondayButton,
         {
-          borderRadius: 25,
+          ...styles.defaultStyle,
           ...buttonStyle,
+          
         },
-      ]}>
-      {title}
+      ]}
+      contentStyle={[styles.contentStyle,contentStyle]}
+      >
+        <Text style={{textStyle}} >{title}</Text>
+      
     </Button>
   );
 };

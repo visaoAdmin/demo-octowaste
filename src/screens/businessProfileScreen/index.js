@@ -2,10 +2,10 @@ import {View} from "react-native"
 
 import BusinessDetailsForm from "../../components/forms/businessProfileForm"
 
-const BusinessProfileScreen=()=>{
+const BusinessProfileScreen=({navigation})=>{
     return (
         <View className="bg-white" >
-            <BusinessDetailsForm/>
+            <BusinessDetailsForm navigation={navigation}/>
         </View>
     )
     

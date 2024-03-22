@@ -51,17 +51,17 @@ const Slider = () => {
 
 const WelcomeScreen = ({navigation}) => {
   return (
-    <View className="flex flex-col h-full">
-      <View style="basis-2/3 bg-blue-500">
+    <View className="flex flex-col h-full bg-white">
+      <View className="basis-7/12">
         <Slider />
       </View>
-      <View className="basis-1/6 justify-center items-center mx-3 bg-red-50">
+      <View className="basis-3/12  justify-center items-center mx-3">
         <Text className="text-6xl text-center  text-tertiary">
           Recyle & Reuse goes hand in hand
         </Text>
       </View>
 
-      <View className="basis-1/6 justify-end bottom-15 absolute inset-x-0 bottom-0">
+      <View className="basis-2/12 justify-end bottom-15 absolute inset-x-0 bottom-0">
         <View className="space-y-4 p-3 ">
           <View>
             <ButtonPrimary
