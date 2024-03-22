@@ -4,7 +4,7 @@ import ButtonPrimary from '../../common/buttonPrimary';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 
-const RegistrationFooter = ({setRegistration, registration}) => {
+const RegistrationFooter = ({registration,onNext}) => {
     return get(registration, 'screen') !== 4 ? (
       <View>
         <View className="border-b-4 border-gray-300" />
@@ -13,10 +13,7 @@ const RegistrationFooter = ({setRegistration, registration}) => {
             title="Next"
             type="primary"
             onClick={() => {
-              assign(registration, {
-                screen: get(registration, 'screen') + 1,
-              });
-              setRegistration({...registration});
+              onNext()
             }}
           />
         </View>

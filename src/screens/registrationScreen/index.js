@@ -1,17 +1,93 @@
 import {View, ScrollView} from 'react-native';
-import AccountDetails from '../../components/forms/registrationForm/accountDetails';
-import get from 'lodash/get';
 import {useState, useCallback} from 'react';
+// import {useDispatch} from 'react-redux';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+import AccountDetails from '../../components/forms/registrationForm/accountDetails';
 import BusinessType from '../../components/forms/registrationForm/businessType';
 import UserDetails from '../../components/forms/registrationForm/userDetails';
 import BusinessDetails from '../../components/forms/registrationForm/businessDetails';
 import RegistrationFooter from '../../components/regsitrationFooter';
 import RegistrationHeader from '../../components/regsitrationHeader';
+import Loader from '../../common/Loader';
+import AuthValidator from '../../utilities/validators/AuthValidors';
+import { validateAccountDetails, validateUserDetails} from '../../utilities/auth';
 
-const RegistrationScreen = ({navigation}) => {
+// import { validaetStep1, signup } from '../../redux/actions/authAction';
+
+const RegistrationScreen = ({navigation}) => { 
   const [registration, setRegistration] = useState({
     screen: 1,
   });
+  // const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+
+  const [formValues, setFormValues] = useState({
+    email: {value: undefined, errorMessage: null},
+    password: {value: undefined, errorMessage: null},
+    confirm_password: {value: undefined, errorMessage: null},
+    business_type: {value: 'recycler', errorMessage: null},
+    name: {value: undefined, errorMessage: null},
+    phone: {value: undefined, errorMessage: null},
+    company_name: {value: undefined, errorMessage: null},
+    trade_name: {value: undefined, errorMessage: null},
+    abn_number: {value: undefined, errorMessage: null},
+    bsb_number: {value: undefined, errorMessage: null},
+    account_number: {value: undefined, errorMessage: null},
+  });
+
+  // const onSignup = (payload) => {
+  //   setLoading(true);
+  //   dispatch(signup(payload))
+  //     .then(() => {
+  //       setLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       map(get(error, 'errors'), (message, index) => {
+  //         formValues[`${index}`].errorMessage = message[0];
+  //       });
+  //       setFormValues({...formValues});
+  //       setLoading(false);
+  //     });
+  // };
+
+ 
+
+  // const onValidateStep1 = (payload) => {
+  //   setLoading(true);
+  //   dispatch(validaetStep1(payload))
+  //     .then(() => {
+  //       setLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       map(get(error, 'errors'), (message, index) => {
+  //         formValues[`${index}`].errorMessage = message[0];
+  //       });
+  //       setFormValues({...formValues});
+  //       setLoading(false);
+  //     });
+  // };
+
+  const onNext = () => {
+    if (get(registration, 'screen') === 1 && validateAccountDetails(formValues, setFormValues)) return;
+    if (get(registration, 'screen') === 3 && validateUserDetails(formValues, setFormValues)) return;
+    assign(registration, {
+      screen: get(registration, 'screen') + 1,
+    });
+    setRegistration({...registration});
+  };
+
+  const handleInput = (value, key) => {
+    const obj = {};
+    assign(obj, {
+      value,
+      errorMessage: null,
+    });
+    formValues[`${key}`] = obj;
+    setFormValues({...formValues});
+  };
 
   const getregistrationForm = useCallback(
     screen => {
@@ -21,6 +97,8 @@ const RegistrationScreen = ({navigation}) => {
             <AccountDetails
               registration={registration}
               setRegistration={setRegistration}
+              formValues={formValues}
+              handleInput={handleInput}
             />
           );
         case 2:
@@ -28,6 +106,8 @@ const RegistrationScreen = ({navigation}) => {
             <BusinessType
               registration={registration}
               setRegistration={setRegistration}
+              formValues={formValues}
+              handleInput={handleInput}
             />
           );
         case 3:
@@ -35,6 +115,8 @@ const RegistrationScreen = ({navigation}) => {
             <UserDetails
               registration={registration}
               setRegistration={setRegistration}
+              formValues={formValues}
+              handleInput={handleInput}
             />
           );
         case 4:
@@ -42,6 +124,8 @@ const RegistrationScreen = ({navigation}) => {
             <BusinessDetails
               registration={registration}
               setRegistration={setRegistration}
+              formValues={formValues}
+              handleInput={handleInput}
             />
           );
       }
@@ -49,8 +133,11 @@ const RegistrationScreen = ({navigation}) => {
     [get(registration, 'screen')],
   );
 
+  console.log('check -->',formValues)
+
   return (
     <View className="bg-white h-full">
+      {/* <Loader loading={true} /> */}
       <View className=" flex flex-col">
         <RegistrationHeader
           registration={registration}
@@ -64,10 +151,7 @@ const RegistrationScreen = ({navigation}) => {
               {getregistrationForm(get(registration, 'screen'))}
             </View>
             <View>
-              <RegistrationFooter
-                setRegistration={setRegistration}
-                registration={registration}
-              />
+              <RegistrationFooter registration={registration} onNext={onNext} />
             </View>
           </ScrollView>
         </View>

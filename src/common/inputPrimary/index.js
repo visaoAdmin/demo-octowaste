@@ -6,12 +6,12 @@ import {TextInput} from 'react-native-paper';
 import styles from './styles';
 
 const InputPrimary = props => {
-  const {label, errorMessage, edit, leftIcon, rightIcon, extraProps, style} =
+  const {label, errorMessage, edit, leftIcon, rightIcon, Props, style} =
     props;
   return (
     <View className="space-y-0">
       <TextInput
-        {...extraProps}
+        {...Props}
         theme={{
           colors: {
             background: 'white',

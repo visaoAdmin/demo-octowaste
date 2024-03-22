@@ -3,7 +3,7 @@ import AuthNavigator from './AuthNavigator';
 import SeekerNavigator from './SeekerNavigator';
 
 export default function MainNavigator() {
-  const isLoggedIn = true
+  const isLoggedIn = false
   return (
     isLoggedIn ? <SeekerNavigator/> :  <AuthNavigator />
       
