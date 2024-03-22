@@ -32,17 +32,17 @@ const ProfileButtons = ({icon, text, redirect}) => {
   );
 };
 
-const ProfileScreen = ({navigation}) => {
+const ProfileScreen = (props) => {
   const buttons = [
     {
       text: 'Business Profile',
       icon: <UserIcon width={35} height={35} />,
-      redirect: () => navigation.navigate(BUSINESS_PROFILE_SCREEN),
+      redirect: () => props.navigation.navigate(BUSINESS_PROFILE_SCREEN),
     },
     {
       text: 'Change Password',
       icon: <LockIcon width={35} height={35} />,
-      redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
+      redirect: () => props.navigation.navigate(CHANGE_PASSWORD_SCREEN),
     },
     {
       text: 'Privacy Policy',
