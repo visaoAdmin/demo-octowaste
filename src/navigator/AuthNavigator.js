@@ -16,9 +16,9 @@ import LoginScreen from '../screens/loginScreen';
 import RegistrationScreen from '../screens/registrationScreen';
 import TestScreen from '../screens/testScreen';
 import BusinessProfileScreen from '../screens/businessProfileScreen';
-import PasswordScreen from '../screens/passwordScreen';
+import PasswordScreen from '../screens/changePasswordScreen';
 import ProfileScreen from '../screens/profileScreen';
-import AddJobScreen from '../screens/addJobScreen';
+import AddJobScreen from '../screens/addJobScreen';  
 
 const OnBoardkNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -26,7 +26,7 @@ const OnBoardkNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={ADD_JOB_SCREEN}>
+      initialRouteName={WELCOME_SCREEN}>
       <Stack.Screen name={PROFILE_SCREEN} component={ProfileScreen} />
       <Stack.Screen
         name={BUSINESS_PROFILE_SCREEN}

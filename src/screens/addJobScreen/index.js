@@ -1,5 +1,5 @@
 import {View, Text} from 'react-native';
-import BackIcon from '../../../assets/svg/backArrow.svg';
+import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 
 const JobItemCard = () => {

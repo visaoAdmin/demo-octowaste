@@ -3,7 +3,7 @@ import InputPrimary from '../../../../common/inputPrimary';
 
 const AccountDetails = () => {
   return (
-    <View className="basis-70p mx-4 flex flex-col space-y-4">
+    <View className="mx-4 flex flex-col space-y-4">
       <Text className="text-tertiary text-3xl">Setup Account</Text>
       <View>
         <InputPrimary label="Email Address" />

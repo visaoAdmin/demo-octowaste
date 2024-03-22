@@ -12,4 +12,10 @@ export default StyleSheet.create({
     backgroundColor: COLOR_PRIMARY,
     color: 'white',
   },
+  defaultStyle:{
+    borderRadius: 25,
+  },
+  contentStyle:{
+    height:50
+  }
 });

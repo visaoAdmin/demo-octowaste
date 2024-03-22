@@ -1,10 +1,10 @@
 import {View} from "react-native"
 import ChangePasswordForm from "../../components/forms/changePasswordForm"
 
-const PasswordScreen=()=>{
+const PasswordScreen=({navigation})=>{
     return(
         <View className="bg-white" >
-            <ChangePasswordForm/>
+            <ChangePasswordForm navigation={navigation}/>
         </View>
         
     )

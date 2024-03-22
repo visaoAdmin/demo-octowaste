@@ -3,12 +3,11 @@ import AuthNavigator from './AuthNavigator';
 import SeekerNavigator from './SeekerNavigator';
 
 export default function MainNavigator() {
+  const isLoggedIn = true
   return (
-    <>
-      <AuthNavigator />
-      {/* <AdminNavigator/> */}
-      {/* <SeekerNavigator/> */}
-      {/* <RecylerNavigator/> */}
-    </>
+    isLoggedIn ? <SeekerNavigator/> :  <AuthNavigator />
+      
+    
+    
   );
 }

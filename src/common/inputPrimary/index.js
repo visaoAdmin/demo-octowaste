@@ -3,11 +3,13 @@ import {View, Text} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {TextInput} from 'react-native-paper';
+import styles from './styles';
 
 const InputPrimary = props => {
-  const {label, errorMessage, edit, leftIcon, rightIcon, extraProps} = props;
+  const {label, errorMessage, edit, leftIcon, rightIcon, extraProps, style} =
+    props;
   return (
-    <View className="space-y-1">
+    <View className="space-y-0">
       <TextInput
         {...extraProps}
         theme={{
@@ -15,6 +17,7 @@ const InputPrimary = props => {
             background: 'white',
           },
         }}
+        style={[styles.textStyle, style]}
         leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
         trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
         editable={edit}
