@@ -6,8 +6,5 @@ export default function MainNavigator() {
   const isLoggedIn = true
   return (
     isLoggedIn ? <SeekerNavigator/> :  <AuthNavigator />
-      
-    
-    
   );
 }
