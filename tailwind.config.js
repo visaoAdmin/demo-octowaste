@@ -10,16 +10,15 @@ module.exports = {
         tertiaryLight: '#414942',
         backgroundprimary: '#EBEFE8',
         selectedprimary: '#D2E8D4',
+        textprimary: '#4F6353',
+        overlaybackground: 'rgba(0, 0, 0, 0.5)',
       },
-      flexBasis: {
-        '70p': '70%',
-        '15p': '15%',
-        '10p': '10%',
-      },
-      
+      // flexBasis: {
+      //   '70p': '70%',
+      //   '15p': '15%',
+      //   '10p': '10%',
+      // },
     },
-   
-   
   },
   plugins: [],
 };

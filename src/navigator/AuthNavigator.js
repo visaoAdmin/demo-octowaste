@@ -9,7 +9,7 @@ import {
   PROFILE_SCREEN,
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
-  ADD_JOB_SCREEN
+  ADD_JOB_SCREEN,
 } from '../constants/routes';
 import WelcomeScreen from '../screens/welcome';
 import LoginScreen from '../screens/loginScreen';
