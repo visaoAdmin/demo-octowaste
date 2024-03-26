@@ -21,7 +21,6 @@ const InputPrimary = props => {
         leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
         trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
         editable={edit}
-        placeholder={label}
         placeholderTextColor={COLOR_LIGHT_GREY}
         mode="outlined"
         label={label}

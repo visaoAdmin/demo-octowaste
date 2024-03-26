@@ -1,11 +1,18 @@
+import {useState} from 'react';
 import {View, Text} from 'react-native';
+
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
-import JobEntitySection from '../../components/job/jobEntitySection';
-import AddItem from '../../components/job/AddItem';
-import BackIcon from '../../../assets/svg/backArrow.svg';
+import JobItem from '../../components/job/jobItem';
+import JobPrice from '../../components/job/jobPrice';
+import JobAdditionalInfo from '../../components/job/jobAdditionalInfo';
+import JobPoc from '../../components/job/jobPoc';
+import JobPickUpDate from '../../components/job/jobPickupdate';
+import JobPickupAddress from '../../components/job/jobPickupAddress';
+import JobDropAddress from '../../components/job/jobDropAddress';
 
 const AddJobScreen = () => {
+  const [step, SetStep] = useState(1);
   return (
     <View className="flex-column   bg-white">
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
@@ -16,18 +23,28 @@ const AddJobScreen = () => {
 
         <View className="pr-6">
           <Text className="text-sm text-tertiary font-medium">
-            Steps 1 of 2
+            Steps {step} of 2
           </Text>
         </View>
       </View>
-      <View className="basis-5/6 pt-10 px-4 relative">
-        <AddItem />
+      {step === 1 && (
+        <View className="basis-5/6 pt-10 px-4 relative">
+          <JobItem />
+          <JobPrice />
+          <JobAdditionalInfo />
+        </View>
+      )}
 
-        <JobEntitySection label={'Price (AUD)'} />
-        <JobEntitySection label={'Additional comments'} />
-      </View>
+      {step === 2 && (
+        <View className="basis-5/6 pt-10 px-4 relative">
+          <JobPoc />
+          <JobPickUpDate />
+          <JobPickupAddress />
+          <JobDropAddress />
+        </View>
+      )}
       <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
-        <ButtonPrimary title="Save" type="primary" />
+        <ButtonPrimary title="Save" type="primary" onClick={() => SetStep(2)} />
       </View>
     </View>
   );
