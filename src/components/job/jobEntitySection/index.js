@@ -12,7 +12,7 @@ const JobEntitySection = ({label, onClickIcon, children}) => {
           <PlusIcon />
         </TouchableOpacity>
       </View>
-      <View className="p-4">{children}</View>
+      <View className="">{children}</View>
     </View>
   );
 };

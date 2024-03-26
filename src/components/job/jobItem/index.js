@@ -1,35 +1,133 @@
-import {useState} from 'react';
-import {View, Text} from 'react-native';
+import {useCallback, useState} from 'react';
+import {View, Text, FlatList} from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import PlusIcon from '../../../../assets/icons/common/plus.svg';
 import ButtonPrimary from '../../../common/buttonPrimary';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import {getitemsInitialValues} from '../../../utilities/jobs';
 
-const JobItem = () => {
-  const [visible, setVisible] = useState(false);
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+const JobItem = ({job, setJob}) => {
+  const [formValues, setFormValues] = useState({
+    data: getitemsInitialValues(false, {}),
+    visible: false,
+    edit : false
+  });
+
   const toggleModal = () => {
-    setVisible(!visible);
+    assign(formValues,{
+      data : {},
+      visible : !get(formValues,'visible')
+    })
+    setFormValues({...formValues});
   };
+
+  const handleInput = (value, key) => {
+    const obj = {};
+    assign(obj, {
+      value,
+      errorMessage: null,
+    });
+    get(formValues,'data')[`${key}`] = obj;
+    setFormValues({...formValues});
+    console.log('check fomr calues-->',formValues)
+  };
+
+  const onSaveItem = () => {
+    const validationSuccess = true; // check validation here
+    if (validationSuccess) {
+      let payload = {};
+      map(get(formValues,'data'), (obj, key) =>
+        assign(payload, {
+          [`${key}`]: get(obj, 'value'),
+        }),
+      );
+      job.items.push(payload);
+
+      assign(formValues,{
+        visible : false
+      })
+      setJob({...job});
+    }
+  };
+
+  const onEdit = index => {
+    const currentItem = get(job, 'items')[index];
+    assign(formValues,{
+      data : getitemsInitialValues(true, currentItem),
+      visible: true,
+      edit : true
+    })
+    setFormValues(formValues)
+  };
+
+  const renderJobItems = useCallback(
+    (item, index) => {
+      return (
+        <View className="py-1">
+          <View className="flex-row">
+            <View className="basis-3/4 px-4 py-2">
+              <Text className="text-tertiaryLight">
+                {get(item, 'item_type')}
+                {get(item, 'brand')}
+              </Text>
+              <Text className="text-tertiaryLight">
+                {get(item, 'quantity')}
+              </Text>
+            </View>
+
+            <View className="basis-1/4 flex-row items-center justify-center space-x-3">
+              <Icon name="mode-edit" size={24} onPress={() => onEdit(index)} />
+              <Icon name="delete-outline" size={24} />
+            </View>
+          </View>
+          {index + 1 < get(job, 'items').length && (
+            <View className="border  border-selectedprimary" />
+          )}
+        </View>
+      );
+    },
+    [get(job, 'items',[]).length],
+  );
+
+  console.log('check formvalues-->',formValues)
 
   return (
     <View>
       <JobEntitySection label="Items" onClickIcon={toggleModal}>
-        <Text>hello</Text>
+        <FlatList
+          data={get(job, 'items')}
+          renderItem={({item, index}) => renderJobItems(item, index)}
+          keyExtractor={item => item.id}
+        />
       </JobEntitySection>
 
       <Overlay
-        visible={visible}
+        visible={get(formValues,'visible')}
         toggle={toggleModal}
         footer={
           <ButtonPrimary
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
+            onClick={onSaveItem}
           />
         }>
-        <InputPrimary label={'Type'} />
+        <InputPrimary
+          label={'Type'}
+          Props={{
+            value: get(formValues, 'data.item_type.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'item_type');
+            },
+          }}
+        />
         <DropDownPicker
           value={'apple'}
           items={[
@@ -40,8 +138,25 @@ const JobItem = () => {
           setValue={() => {}}
           setItems={() => {}}
         />
-        <InputPrimary label={'Category'} />
-        <InputPrimary label={'Quantity'} />
+        <InputPrimary
+          label={'Category'}
+          Props={{
+            value: get(formValues, 'data.category.value') || null,
+            onChangeText: text => {
+              console.log('in category-->');
+              handleInput(text, 'category');
+            },
+          }}
+        />
+        <InputPrimary
+          label={'Quantity'}
+          Props={{
+            value: get(formValues, 'data.quantity.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'quantity');
+            },
+          }}
+        />
         <Text className="text-sm font-normal text-label">
           Package dimensions : inches
         </Text>
@@ -49,24 +164,36 @@ const JobItem = () => {
           <View className="basis-1/3 p-1">
             <InputPrimary
               label={'Width'}
-              extraProps={{
+              Props={{
                 keyboardType: 'numeric',
+                value: get(formValues, 'data.width.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'width');
+                },
               }}
             />
           </View>
           <View className=" basis-1/3 p-1">
             <InputPrimary
               label={'Length'}
-              extraProps={{
+              Props={{
                 keyboardType: 'numeric',
+                value: get(formValues, 'data.length.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'length');
+                },
               }}
             />
           </View>
           <View className=" basis-1/3 p-1">
             <InputPrimary
               label={'Height'}
-              extraProps={{
+              Props={{
                 keyboardType: 'numeric',
+                value: get(formValues, 'data.height.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'height');
+                },
               }}
             />
           </View>
@@ -74,7 +201,15 @@ const JobItem = () => {
 
         <View className="flex flex-row ">
           <View className="basis-5/6  ">
-            <InputPrimary label={'Serial No.'} />
+            <InputPrimary
+              label={'Serial No.'}
+              Props={{
+                value: get(formValues, 'data.serial_number.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'serial_number');
+                },
+              }}
+            />
           </View>
           <View className="basis-1/6 justify-center items-end pr-3 pb-3">
             <PlusIcon width={14} height={14} />

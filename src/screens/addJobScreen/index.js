@@ -11,8 +11,19 @@ import JobPickUpDate from '../../components/job/jobPickupdate';
 import JobPickupAddress from '../../components/job/jobPickupAddress';
 import JobDropAddress from '../../components/job/jobDropAddress';
 
+import get from 'lodash/get'
+import { Item } from 'react-native-paper/lib/typescript/components/Drawer/Drawer';
+
 const AddJobScreen = () => {
   const [step, SetStep] = useState(1);
+  const [job, setJob] = useState({
+    items : [],
+    price  : 0,
+    comments :undefined
+  })
+
+  console.log('check job values-->',job)
+
   return (
     <View className="flex-column   bg-white">
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
@@ -29,9 +40,9 @@ const AddJobScreen = () => {
       </View>
       {step === 1 && (
         <View className="basis-5/6 pt-10 px-4 relative">
-          <JobItem />
-          <JobPrice />
-          <JobAdditionalInfo />
+          <JobItem job={job} setJob={setJob} />
+          <JobPrice job={job} setJob={setJob} />
+          <JobAdditionalInfo job={job} setJob={setJob}/>
         </View>
       )}
 

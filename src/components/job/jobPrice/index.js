@@ -5,15 +5,24 @@ import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 
-const JobPrice = () => {
+import get from 'lodash/get'
+import assign from 'lodash/assign'
+
+const JobPrice = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
+  const [price, setPrice] = useState(0)
   const toggleModal = () => {
     setVisible(!visible);
   };
 
+
   return (
     <View>
-      <JobEntitySection label="Price (AUD)" onClickIcon={toggleModal} />
+      <JobEntitySection label="Price (AUD)" onClickIcon={toggleModal} >
+        <View className="p-4">
+          <Text>{get(job,'price')===0 ? undefined : get(job,'price')}</Text>
+        </View>
+        </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
@@ -22,6 +31,13 @@ const JobPrice = () => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
+            onClick={()=> {assign(job,{
+              price : price
+            })
+            setJob({...job})
+            setVisible(false)
+          }
+          }
           />
         }>
         <Text className="mb-4 text-base	font-normal text-textprimary">
@@ -29,9 +45,13 @@ const JobPrice = () => {
         </Text>
         <InputPrimary
           label={'Price'}
-          extraProps={{
+          Props={{
             keyboardType: 'numeric',
             placeholder: 'Enter Price (in AUD)',
+            value: price || null,
+            onChangeText: text => {
+              setPrice(text)
+            },
           }}
         />
       </Overlay>

@@ -5,15 +5,24 @@ import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 
-const JobAdditionalInfo = () => {
+import get from 'lodash/get'
+import assign from 'lodash/assign'
+
+const JobAdditionalInfo = ({job, setJob} ) => {
   const [visible, setVisible] = useState(false);
   const toggleModal = () => {
     setVisible(!visible);
   };
+  const [comments, setComments] = useState(get(job,'comments'))
 
   return (
     <View>
-      <JobEntitySection label="Additional comments" onClickIcon={toggleModal} />
+      <JobEntitySection label="Additional comments" onClickIcon={toggleModal} >
+        <View className="p-4">
+        <Text>{get(job,'comments')}</Text>
+        </View>
+        
+        </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
@@ -22,6 +31,13 @@ const JobAdditionalInfo = () => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
+            onClick={()=>{
+              assign(job,{
+                comments : comments
+              })
+              setJob({...job})
+              setVisible(false)
+            }}
           />
         }>
         <Text className="mb-4 text-base	font-normal text-textprimary">
@@ -29,9 +45,13 @@ const JobAdditionalInfo = () => {
         </Text>
         <InputPrimary
           label={'Comments'}
-          extraProps={{
+          Props={{
             multiline: true,
             numberOfLines: 4,
+            value: comments || null,
+            onChangeText: text => {
+              setComments(text)
+            },
           }}
         />
       </Overlay>
