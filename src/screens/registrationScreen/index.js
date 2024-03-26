@@ -13,11 +13,15 @@ import RegistrationFooter from '../../components/regsitrationFooter';
 import RegistrationHeader from '../../components/regsitrationHeader';
 import Loader from '../../common/Loader';
 import AuthValidator from '../../utilities/validators/AuthValidors';
-import { validateAccountDetails, validateUserDetails} from '../../utilities/auth';
+import {
+  validateAccountDetails,
+  validateUserDetails,
+  validateBusinessDetails,
+} from '../../utilities/auth';
 
-// import { validaetStep1, signup } from '../../redux/actions/authAction';
+import {validaetRegistrationStep, signup} from '../../redux/actions/authAction';
 
-const RegistrationScreen = ({navigation}) => { 
+const RegistrationScreen = ({navigation}) => {
   const [registration, setRegistration] = useState({
     screen: 1,
   });
@@ -38,45 +42,83 @@ const RegistrationScreen = ({navigation}) => {
     account_number: {value: undefined, errorMessage: null},
   });
 
-  // const onSignup = (payload) => {
-  //   setLoading(true);
-  //   dispatch(signup(payload))
-  //     .then(() => {
-  //       setLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       map(get(error, 'errors'), (message, index) => {
-  //         formValues[`${index}`].errorMessage = message[0];
-  //       });
-  //       setFormValues({...formValues});
-  //       setLoading(false);
-  //     });
-  // };
+  const onSignup = (payload) => {
+    // setLoading(true);
+    // dispatch(signup(payload))
+    //   .then(() => {
+    //     setLoading(false);
+    //   })
+    //   .catch((error) => {
+    //     map(get(error, 'errors'), (message, index) => {
+    //       formValues[`${index}`].errorMessage = message[0];
+    //     });
+    //     setFormValues({...formValues});
+    //     setLoading(false);
+    //   });
+  };
 
- 
+  const onValidateStep = (payload, step) => {
+    // setLoading(true);
+    // dispatch(validaetRegistrationStep(payload, step))
+    //   .then(() => {
+    //     if (step === 4) {
+    //       onSignup(payload);
+    //       return;
+    //     }
+    //     assign(registration, {
+    //       screen: get(registration, 'screen') + 1,
+    //     });
+    //     setRegistration({...registration});
+    //     setLoading(false);
+    //   })
+    //   .catch(error => {
+    //     map(get(error, 'errors'), (message, index) => {
+    //       formValues[`${index}`].errorMessage = message[0];
+    //     });
+    //     setFormValues({...formValues});
+    //     setLoading(false);
+    //   });
+  };
 
-  // const onValidateStep1 = (payload) => {
-  //   setLoading(true);
-  //   dispatch(validaetStep1(payload))
-  //     .then(() => {
-  //       setLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       map(get(error, 'errors'), (message, index) => {
-  //         formValues[`${index}`].errorMessage = message[0];
-  //       });
-  //       setFormValues({...formValues});
-  //       setLoading(false);
-  //     });
-  // };
+  const onSkip=()=>{
+    let payload = {};
+    map(formValues, (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    onSignup(payload)
+  }
 
   const onNext = () => {
-    if (get(registration, 'screen') === 1 && validateAccountDetails(formValues, setFormValues)) return;
-    if (get(registration, 'screen') === 3 && validateUserDetails(formValues, setFormValues)) return;
-    assign(registration, {
-      screen: get(registration, 'screen') + 1,
-    });
-    setRegistration({...registration});
+    let payload = {};
+    map(formValues, (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    switch (get(registration, 'screen')) {
+      case 1:
+        if (validateAccountDetails(formValues, setFormValues)) return;
+        else onValidateStep(payload, 1);
+        break;
+      case 2:
+        assign(registration, {
+          screen: get(registration, 'screen') + 1,
+        });
+        setRegistration({...registration});
+        break;
+      case 3:
+        if (validateUserDetails(formValues, setFormValues)) return;
+        else onValidateStep(payload, 3);
+        break;
+      case 4:
+        if (validateBusinessDetails(formValues, setFormValues)) return;
+        else onValidateStep(payload, 4);
+        break;
+      default:
+        break;
+    }
   };
 
   const handleInput = (value, key) => {
@@ -133,8 +175,6 @@ const RegistrationScreen = ({navigation}) => {
     [get(registration, 'screen')],
   );
 
-  console.log('check -->',formValues)
-
   return (
     <View className="bg-white h-full">
       {/* <Loader loading={true} /> */}
@@ -151,7 +191,7 @@ const RegistrationScreen = ({navigation}) => {
               {getregistrationForm(get(registration, 'screen'))}
             </View>
             <View>
-              <RegistrationFooter registration={registration} onNext={onNext} />
+              <RegistrationFooter registration={registration} onNext={onNext} onSkip={onSkip} />
             </View>
           </ScrollView>
         </View>

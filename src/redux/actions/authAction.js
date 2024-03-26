@@ -1,4 +1,4 @@
-import {VALIDATE_SIGNUP_1, SIGNUP} from '../../constants/apis';
+import {VALIDATE_SIGNUP_1, SIGNUP, LOGIN} from '../../constants/apis';
 import {USER_LOGGED_IN} from '../../constants/actions';
 import get from 'lodash/get';
 
@@ -22,11 +22,31 @@ export const signup =
       });
   };
 
-export const validaetStep1 =
-  payload =>
+  export const login =
+  (payload) =>
   (dispatch, getState, {api}) => {
     return api
-      .post(VALIDATE_SIGNUP_1, payload)
+      .post(LOGIN, payload)
+      .then((user) => {
+        api.defaults.headers.common.authorization = `Bearer ${get(
+          user,
+          'token',
+        )}`;
+        dispatch({
+          type: USER_LOGGED_IN,
+          payload: user,
+        });
+      })
+      .catch((error) => {
+        throw error;
+      });
+  };
+
+export const validaetRegistrationStep =
+  (payload,step) =>
+  (dispatch, getState, {api}) => {
+    return api
+      .post(`${VALIDATE_SIGNUP_1}/${step}`, payload)
       .then(result => {
         return result;
       })

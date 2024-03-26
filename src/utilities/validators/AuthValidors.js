@@ -8,7 +8,7 @@ export default class AuthValidator extends BaseValidator {
     switch (type) {
       case 'login':
         rules = {
-          email: 'required',
+          email: 'required|email|regex:/^[^+]+$/',
           password: 'required|min:6',
         };
         break;
@@ -24,12 +24,17 @@ export default class AuthValidator extends BaseValidator {
         };
         break;
 
-      case 'signup_user_details':
+      case 'signup_business_details':
         rules = {
           name: 'required',
-          phone: 'required|numeric|validate_phone',
         };
         break;
+        case 'signup_user_details':
+          rules = {
+            name: 'required',
+            phone: 'required|numeric|validate_phone',
+          };
+          break;
 
       case 'sign-up':
         rules = {

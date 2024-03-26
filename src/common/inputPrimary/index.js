@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {TextInput} from 'react-native-paper';
 import styles from './styles';
 
@@ -18,8 +17,8 @@ const InputPrimary = props => {
           },
         }}
         style={[styles.textStyle, style]}
-        leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
-        trailing={props => rightIcon && <Icon name={rightIcon} {...props} />}
+        left={leftIcon}
+        right={rightIcon}
         editable={edit}
         placeholder={label}
         placeholderTextColor={COLOR_LIGHT_GREY}

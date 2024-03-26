@@ -1,9 +1,69 @@
+import {useState} from 'react';
 import {View, Text, Image} from 'react-native';
+// import {useDispatch} from 'react-redux';
+import AuthValidator from '../../utilities/validators/AuthValidors';
+
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
+import RightArrowIcon from '../../../assets/common/rightArrow.svg';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { REGISTRATION_SCREEN } from '../../constants/routes';
 
-const LoginScreen = () => {
+
+
+const LoginScreen = ({navigation}) => {
+  // const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false)
+  const [formValues, setFormValues] = useState({
+    email: {value: undefined, errorMessage: null},
+    password: {value: undefined, errorMessage: null},
+  });
+
+  const handleInput = (value, key) => {
+    const obj = {};
+    assign(obj, {
+      value,
+      errorMessage: null,
+    });
+    formValues[`${key}`] = obj;
+    setFormValues({...formValues});
+  };
+
+  const onLogin = (payload) => {
+    console.log('payload -->',payload)
+    // setLoading(true);
+    // dispatch(login(payload))
+    //   .then(() => {
+    //     setLoading(false);
+    //   })
+    //   .catch(() => {
+    //     setLoading(false);
+    //   });
+  };
+
+  const validateLogin = () => {
+    let payload = {};
+    map(formValues, (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    let validatorObj = new AuthValidator().validate(payload, 'login', payload);
+    if (get(validatorObj, 'error')) {
+      map(get(validatorObj, 'errorMessage'), (message, index) => {
+        formValues[`${index}`].errorMessage = message[0];
+      });
+      setFormValues({...formValues});
+      return;
+    }
+    onLogin(payload);
+  };
+
   return (
     <View className="bg-white h-full ">
       <View className="mx-4 flex flex-col">
@@ -14,16 +74,28 @@ const LoginScreen = () => {
         <View className=" basis-4/6 my-5 flex flex-col space-y-4">
           <Text className="text-tertiary text-xl">Login</Text>
           <View>
-            <InputPrimary label="Email Address" />
+            <InputPrimary
+              label="Email Address"
+              errorMessage={get(formValues, 'email.errorMessage') || null}
+              Props={{
+                value: get(formValues, 'email.value') || null,
+                onChangeText: text => {
+                  handleInput(text.trim().toLowerCase(), 'email');
+                },
+              }}
+            />
           </View>
           <View>
             <InputPrimary
               label="Password"
-              extraProps={{
+              errorMessage={get(formValues, 'password.errorMessage') || null}
+              Props={{
+                value: get(formValues, 'password.value') || null,
                 secureTextEntry: true,
+                onChangeText: text => {
+                  handleInput(text.trim().toLowerCase(), 'password');
+                },
               }}
-              errorMessage=""
-              rightIcon="account-eye"
             />
           </View>
           <View>
@@ -31,14 +103,17 @@ const LoginScreen = () => {
               title="Login"
               type="primary"
               rightIcon="account-eye"
+              onClick={validateLogin}
             />
           </View>
           <View>
-            <ButtonPrimary title="Forgot Password ?" type="text" />
+            <ButtonPrimary title="Forgot Password ?" type="text"  />
           </View>
         </View>
         <View className="basis-1/6">
-          <ButtonPrimary title="Create new account" type="text" />
+          <ButtonPrimary title="Create new account" type="text" onClick={() => {
+                navigation.navigate(REGISTRATION_SCREEN);
+              }} />
         </View>
       </View>
     </View>

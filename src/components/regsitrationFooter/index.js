@@ -2,9 +2,8 @@
 import {View  } from'react-native';
 import ButtonPrimary from '../../common/buttonPrimary';
 import get from 'lodash/get';
-import assign from 'lodash/assign';
 
-const RegistrationFooter = ({registration,onNext}) => {
+const RegistrationFooter = ({registration,onNext, onSkip}) => {
     return get(registration, 'screen') !== 4 ? (
       <View>
         <View className="border-b-4 border-gray-300" />
@@ -23,10 +22,10 @@ const RegistrationFooter = ({registration,onNext}) => {
         <View className="border-b-2 border-gray-300" />
         <View className="flex-row">
           <View className="flex-1 m-4 h-full ">
-            <ButtonPrimary title="Skip" type="secondary" onClick={() => {}} />
+            <ButtonPrimary title="Skip" type="secondary" onClick={() => {onSkip()}} />
           </View>
           <View className=" flex-1 m-4">
-            <ButtonPrimary title="Submit" type="primary" onClick={() => {}} />
+            <ButtonPrimary title="Submit" type="primary" onClick={() => {onNext()}} />
           </View>
         </View>
       </View>
