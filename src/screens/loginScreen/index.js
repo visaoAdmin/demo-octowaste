@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {View, Text, Image} from 'react-native';
-// import {useDispatch} from 'react-redux';
+import {useDispatch} from 'react-redux';
 import AuthValidator from '../../utilities/validators/AuthValidors';
 
 import get from 'lodash/get';
@@ -12,13 +12,12 @@ import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { REGISTRATION_SCREEN } from '../../constants/routes';
-
-
+import {REGISTRATION_SCREEN} from '../../constants/routes';
+import {login} from '../../redux/actions/authAction';
 
 const LoginScreen = ({navigation}) => {
-  // const dispatch = useDispatch();
-  const [loading, setLoading] = useState(false)
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
     email: {value: undefined, errorMessage: null},
     password: {value: undefined, errorMessage: null},
@@ -34,16 +33,16 @@ const LoginScreen = ({navigation}) => {
     setFormValues({...formValues});
   };
 
-  const onLogin = (payload) => {
-    console.log('payload -->',payload)
-    // setLoading(true);
-    // dispatch(login(payload))
-    //   .then(() => {
-    //     setLoading(false);
-    //   })
-    //   .catch(() => {
-    //     setLoading(false);
-    //   });
+  const onLogin = payload => {
+    console.log('payload -->', payload);
+    setLoading(true);
+    dispatch(login(payload))
+      .then(() => {
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
   };
 
   const validateLogin = () => {
@@ -107,13 +106,17 @@ const LoginScreen = ({navigation}) => {
             />
           </View>
           <View>
-            <ButtonPrimary title="Forgot Password ?" type="text"  />
+            <ButtonPrimary title="Forgot Password ?" type="text" />
           </View>
         </View>
         <View className="basis-1/6">
-          <ButtonPrimary title="Create new account" type="text" onClick={() => {
-                navigation.navigate(REGISTRATION_SCREEN);
-              }} />
+          <ButtonPrimary
+            title="Create new account"
+            type="text"
+            onClick={() => {
+              navigation.navigate(REGISTRATION_SCREEN);
+            }}
+          />
         </View>
       </View>
     </View>

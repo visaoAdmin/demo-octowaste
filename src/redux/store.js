@@ -1,20 +1,21 @@
 import {applyMiddleware, compose} from 'redux';
+import get from 'lodash/get';
+import Config from 'react-native-config';
 import {configureStore} from '@reduxjs/toolkit';
 import {createLogger} from 'redux-logger';
-import thunk from 'redux-thunk';
-
+import {withExtraArgument} from 'redux-thunk';
 import persistStore from 'redux-persist/es/persistStore';
 import indexReducer from './reducers';
 import axiosInstance from './../remote/axios';
 
 const configureMiddlewares = () => {
   const middlewares = [
-    thunk.withExtraArgument({
+    withExtraArgument({
       api: axiosInstance,
     }),
   ];
-  
-  if (process.env.NODE_ENV === 'development') {
+
+  if (get(Config, 'NODE_ENV') === 'development') {
     const logger = createLogger();
     middlewares.push(logger);
   }

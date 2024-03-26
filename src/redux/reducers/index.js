@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {persistReducer} from 'redux-persist';
 
 import {USER_LOGGED_OUT} from '../../constants/actions';
-import * as UserReducer from './userReducer';
+import UserReducer from './userReducer';
 
 const STORAGE_KEY_ROOT = 'Octowaste-app';
 const STORAGE_PERSIST_PREFIX = 'persist';
@@ -14,7 +14,7 @@ const indexPersistConfig = {
 };
 
 const AppReducer = combineReducers({
-  userState: UserReducer.reduce,
+  userState: UserReducer,
 });
 
 const IndexReducer = (state, action) => {
