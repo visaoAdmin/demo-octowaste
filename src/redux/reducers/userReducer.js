@@ -1,6 +1,5 @@
-import { USER_LOGGED_IN } from '../../constants/actions';
+import {USER_LOGGED_IN} from '../../constants/actions';
 import get from 'lodash/get';
-import axiosInstance from '../../remote/axios';
 
 function initializeState() {
   return {
@@ -10,7 +9,7 @@ function initializeState() {
   };
 }
 
-const reducer = (state = initializeState(), action) => {
+export const reduce = (state = initializeState(), action) => {
   switch (action.type) {
     case USER_LOGGED_IN:
       return {
@@ -35,5 +34,3 @@ const reducer = (state = initializeState(), action) => {
       return state;
   }
 };
-
-export default reducer;

@@ -3,18 +3,20 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {persistReducer} from 'redux-persist';
 
 import {USER_LOGGED_OUT} from '../../constants/actions';
-import UserReducer from './userReducer';
+import * as UserReducer from './userReducer';
 
-const STORAGE_KEY_ROOT = 'Octowaste-app';
+
+const STORAGE_KEY_ROOT = 'StudyTorchApp';
 const STORAGE_PERSIST_PREFIX = 'persist';
 
 const indexPersistConfig = {
   key: STORAGE_KEY_ROOT,
   storage: AsyncStorage,
+  whitelist: ['userState'],
 };
 
 const AppReducer = combineReducers({
-  userState: UserReducer,
+  userState: UserReducer.reduce,
 });
 
 const IndexReducer = (state, action) => {
