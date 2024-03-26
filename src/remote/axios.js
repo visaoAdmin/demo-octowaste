@@ -51,6 +51,6 @@ instance.interceptors.response.use(
 
 export default instance;
 
-export function setAccessToken(axiosInstance: any, accessToken: string): void {
+export function setAccessToken(axiosInstance, accessToken){
   axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
 }

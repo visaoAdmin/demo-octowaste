@@ -1,0 +1,73 @@
+import map from 'lodash/map';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import AuthValidator from './validators/AuthValidors';
+
+export const validateAccountDetails = (formValues, setFormValues) => {
+  let payload = {};
+  map(formValues, (obj, key) =>
+    assign(payload, {
+      [`${key}`]: get(obj, 'value'),
+    }),
+  );
+  let validatorObj = new AuthValidator().validate(
+    payload,
+    'signup_account_details',
+    payload,
+  );
+  let isError = false;
+  if (get(validatorObj, 'error')) {
+    isError = true;
+    map(get(validatorObj, 'errorMessage'), (message, index) => {
+      formValues[`${index}`].errorMessage = message[0];
+    });
+    setFormValues({...formValues});
+  }
+  return isError;
+};
+
+export const validateUserDetails = (formValues, setFormValues) => {
+  let payload = {};
+  map(formValues, (obj, key) =>
+    assign(payload, {
+      [`${key}`]: get(obj, 'value'),
+    }),
+  );
+  let validatorObj = new AuthValidator().validate(
+    payload,
+    'signup_user_details',
+    payload,
+  );
+  let isError = false;
+  if (get(validatorObj, 'error')) {
+    isError = true;
+    map(get(validatorObj, 'errorMessage'), (message, index) => {
+      formValues[`${index}`].errorMessage = message[0];
+    });
+    setFormValues({...formValues});
+  }
+  return isError;
+};
+
+export const validateBusinessDetails = (formValues, setFormValues) => {
+  let payload = {};
+  map(formValues, (obj, key) =>
+    assign(payload, {
+      [`${key}`]: get(obj, 'value'),
+    }),
+  );
+  let validatorObj = new AuthValidator().validate(
+    payload,
+    'signup_business_details',
+    payload,
+  );
+  let isError = false;
+  if (get(validatorObj, 'error')) {
+    isError = true;
+    map(get(validatorObj, 'errorMessage'), (message, index) => {
+      formValues[`${index}`].errorMessage = message[0];
+    });
+    setFormValues({...formValues});
+  }
+  return isError;
+}

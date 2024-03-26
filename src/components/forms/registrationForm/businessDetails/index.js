@@ -1,24 +1,61 @@
 import {View, Text} from 'react-native';
 import InputPrimary from '../../../../common/inputPrimary';
-
-const BusinessDetails = () => {
+import get from 'lodash/get'
+const BusinessDetails = ({formValues, handleInput}) => {
   return (
     <View className="flex flex-col space-y-4 mx-4">
       <Text className="text-tertiary text-3xl">Enter Business Details</Text>
       <View>
-        <InputPrimary label="Company Name" />
-      </View>
-      <View>
-        <InputPrimary label="ABN Number" />
-      </View>
-      <View>
-        <InputPrimary 
-        label="BSB Number" 
-        errorMessage="savb kas sdv" 
+        <InputPrimary
+          label="Company Name"
+          Props={{
+            value:get(formValues, 'company_name.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'company_name');
+            },
+          }}
         />
       </View>
       <View>
-        <InputPrimary label="Account Number" />
+        <InputPrimary
+          label="Trade Name"
+          Props={{
+            value:get(formValues, 'trade_name.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'trade_name');
+            },
+          }}
+        />
+      </View>
+      <View>
+        <InputPrimary
+          label="ABN Number"
+          Props={{
+            value:get(formValues, 'abn_number.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'abn_number');
+            },
+          }}
+        />
+      </View>
+      <View>
+        <InputPrimary label="BSB Number" Props={{
+            value:get(formValues, 'abn_number.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'bsb_number');
+            },
+          }} />
+      </View>
+      <View>
+        <InputPrimary
+          label="Account Number"
+          Props={{
+            value:get(formValues, 'account_number.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'account_number');
+            },
+          }}
+        />
       </View>
     </View>
   );
