@@ -7,10 +7,12 @@ function initializeState() {
     accessToken: null,
     isLoggedIn: false,
     user: null,
+    showOnBoarding: false,
+    invitations: [],
   };
 }
 
-export function reduce(state = initializeState(), action) {
+export default function reduce(state = initializeState(), action) {
   switch (action.type) {
     case USER_LOGGED_IN:
       return {

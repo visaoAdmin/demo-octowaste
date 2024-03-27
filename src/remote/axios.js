@@ -3,8 +3,6 @@ import Config from 'react-native-config';
 import get from 'lodash/get';
 import Toast from 'react-native-toast-message';
 
-
-
 const instance = axios.create({
   baseURL: Config.API_URL,
   timeout: 30000,
@@ -51,6 +49,6 @@ instance.interceptors.response.use(
 
 export default instance;
 
-export function setAccessToken(axiosInstance, accessToken){
+export function setAccessToken(axiosInstance, accessToken) {
   axiosInstance.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
 }

@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {View, Text, Image} from 'react-native';
-// import {useDispatch} from 'react-redux';
+import {useDispatch} from 'react-redux';
 import AuthValidator from '../../utilities/validators/AuthValidors';
 
 import get from 'lodash/get';

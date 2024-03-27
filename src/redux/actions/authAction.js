@@ -22,12 +22,12 @@ export const signup =
       });
   };
 
-  export const login =
-  (payload) =>
+export const login =
+  payload =>
   (dispatch, getState, {api}) => {
     return api
       .post(LOGIN, payload)
-      .then((user) => {
+      .then(user => {
         api.defaults.headers.common.authorization = `Bearer ${get(
           user,
           'token',
@@ -37,13 +37,13 @@ export const signup =
           payload: user,
         });
       })
-      .catch((error) => {
+      .catch(error => {
         throw error;
       });
   };
 
 export const validaetRegistrationStep =
-  (payload,step) =>
+  (payload, step) =>
   (dispatch, getState, {api}) => {
     return api
       .post(`${VALIDATE_SIGNUP_1}/${step}`, payload)

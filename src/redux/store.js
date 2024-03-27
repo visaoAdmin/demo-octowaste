@@ -1,32 +1,25 @@
-import {applyMiddleware, compose} from 'redux';
-import {configureStore} from '@reduxjs/toolkit';
-import {createLogger} from 'redux-logger';
+import {createStore, applyMiddleware} from 'redux';
+import {persistStore, persistReducer} from 'redux-persist';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import thunk from 'redux-thunk';
+import logger from 'redux-logger';
+import rootReducer from './reducers'; // import your root reducer
+import axiosInstance from '../remote/axios';
 
-import persistStore from 'redux-persist/es/persistStore';
-import indexReducer from './reducers';
-import axiosInstance from './../remote/axios';
-
-const configureMiddlewares = () => {
-  const middlewares = [
-    thunk.withExtraArgument({
-      api: axiosInstance,
-    }),
-  ];
-  
-  if (process.env.NODE_ENV === 'development') {
-    const logger = createLogger();
-    middlewares.push(logger);
-  }
-
-  return middlewares;
+const persistConfig = {
+  key: 'Octawaste-app',
+  storage: AsyncStorage,
 };
 
-const middlewares = compose(applyMiddleware(...configureMiddlewares()));
-const store = configureStore(indexReducer, middlewares);
-const persistor = persistStore(store);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-export default {
-  store,
-  persistor,
-};
+// Apply middleware including thunk and logger
+const middleware = applyMiddleware(
+  thunk.withExtraArgument({
+    api: axiosInstance,
+  }),
+  logger,
+);
+
+export const store = createStore(persistedReducer, middleware);
+export const persistor = persistStore(store);
