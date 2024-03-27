@@ -30,8 +30,8 @@ const RegistrationScreen = ({navigation}) => {
 
   const [formValues, setFormValues] = useState({
     email: {value: undefined, errorMessage: null},
-    password: {value: undefined, errorMessage: null},
-    confirm_password: {value: undefined, errorMessage: null},
+    password: {value: undefined, errorMessage: null, secureText : true},
+    confirm_password: {value: undefined, errorMessage: null, secureText : true},
     business_type: {value: 'recycler', errorMessage: null},
     name: {value: undefined, errorMessage: null},
     phone: {value: undefined, errorMessage: null},
@@ -124,6 +124,7 @@ const RegistrationScreen = ({navigation}) => {
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
+      ...get(formValues,key),
       value,
       errorMessage: null,
     });
@@ -140,6 +141,7 @@ const RegistrationScreen = ({navigation}) => {
               registration={registration}
               setRegistration={setRegistration}
               formValues={formValues}
+              setFormValues={setFormValues}
               handleInput={handleInput}
             />
           );

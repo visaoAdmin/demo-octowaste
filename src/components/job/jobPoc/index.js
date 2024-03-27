@@ -4,34 +4,140 @@ import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
+import JobValidator from '../../../utilities/validators/jobsValidator';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
-const JobPoc = () => {
-  const [visible, setVisible] = useState(false);
-  const toggleModal = () => {
-    setVisible(!visible);
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+const personContactInitialValue = {
+  name: {value: undefined, errorMessage: null},
+  phone: {value: undefined, errorMessage: null},
+};
+
+const JobPoc = ({job, setJob}) => {
+  const [personContact, setPersonContact] = useState({
+    data: {
+      name: {value: get(job, 'name'), errorMessage: null},
+      phone: {value: get(job, 'phone'), errorMessage: null},
+    },
+    edit: false,
+    visible: false,
+  });
+
+  const toggleModal = (edit = false) => {
+    if (edit) {
+      assign(personContact, {
+        data: {
+          name: {value: get(job, 'name'), errorMessage: null},
+          phone: {value: get(job, 'phone'), errorMessage: null},
+        },
+        edit: edit,
+        visible: !get(personContact, 'visible'),
+      });
+    } else {
+      assign(personContact, {
+        visible: !get(personContact, 'visible'),
+      });
+    }
+    setPersonContact({...personContact});
+  };
+
+  const handleInput = (value, key) => {
+    const obj = {};
+    assign(obj, {
+      value,
+      errorMessage: null,
+    });
+    get(personContact, 'data')[`${key}`] = obj;
+    setPersonContact({...personContact});
+  };
+
+  const onSave = () => {
+    let payload = {};
+    map(get(personContact, 'data'), (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    let validatorObj = new JobValidator().validate(
+      payload,
+      'person-contact',
+      payload,
+    );
+    if (get(validatorObj, 'error')) {
+      map(get(validatorObj, 'errorMessage'), (message, index) => {
+        get(personContact, 'data')[`${index}`].errorMessage = message[0];
+      });
+      setPersonContact({...personContact});
+    } else {
+      assign(job, {
+        name: get(personContact, 'data.name.value'),
+        phone: get(personContact, 'data.phone.value'),
+      });
+
+      setPersonContact({
+        data: personContactInitialValue,
+        edit: false,
+        visible: false,
+      });
+      setJob({...job});
+    }
   };
 
   return (
     <View>
-      <JobEntitySection label="Person of contact" onClickIcon={toggleModal} />
+      <JobEntitySection
+        label="Person of contact"
+        onClickIcon={toggleModal}
+        icon={
+          get(job, 'name') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }>
+        <View className="p-4">
+          <Text className="text-tertiaryLight text-base">{get(job, 'name')}</Text>
+          <Text className="text-tertiaryLight">{get(job, 'phone')}</Text>
+        </View>
+      </JobEntitySection>
       <Overlay
-        visible={visible}
+        visible={get(personContact, 'visible')}
         toggle={toggleModal}
         footer={
           <ButtonPrimary
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
+            onClick={() => onSave()}
           />
         }>
         <Text className="mb-4 text-base	font-normal text-textprimary">
           Add person of contact
         </Text>
-        <InputPrimary label={'Name'} extraProps={{}} />
+        <InputPrimary
+          label={'Name'}
+          errorMessage={get(personContact, 'data.name.errorMessage') || null}
+          Props={{
+            value: get(personContact, 'data.name.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'name');
+            },
+          }}
+        />
         <InputPrimary
           label={'Contact Number'}
-          extraProps={{
+          errorMessage={get(personContact, 'data.phone.errorMessage') || null}
+          Props={{
             keyboardType: 'phone-pad',
+            value: get(personContact, 'data.phone.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'phone');
+            },
           }}
         />
       </Overlay>

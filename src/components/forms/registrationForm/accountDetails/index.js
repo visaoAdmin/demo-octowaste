@@ -1,8 +1,9 @@
 import {View, Text} from 'react-native';
 import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get';
+import assign from 'lodash/assign'
 
-const AccountDetails = ({formValues, handleInput}) => {
+const AccountDetails = ({formValues,setFormValues, handleInput}) => {
   return (
     <View className="mx-4 flex flex-col space-y-4">
       <Text className="text-tertiary text-3xl">Setup Account</Text>
@@ -21,10 +22,17 @@ const AccountDetails = ({formValues, handleInput}) => {
       <View>
         <InputPrimary
           label="Setup Password"
+          rightIcon={get(formValues,'password.secureText') ? "eye-off":  "eye"}
+          onClickRightIcon={() => {
+            assign(get(formValues, 'password'), {
+              secureText: !get(formValues, 'password.secureText'),
+            });
+            setFormValues({...formValues})
+          }}
           errorMessage={get(formValues, 'password.errorMessage') || null}
           Props={{
             value:get(formValues, 'password.value') || null,
-            secureTextEntry: true,
+            secureTextEntry: get(formValues, 'password.secureText'),
             onChangeText: text => {
               handleInput(text.trim().toLowerCase(), 'password');
             },
@@ -34,10 +42,17 @@ const AccountDetails = ({formValues, handleInput}) => {
       <View>
         <InputPrimary
           label="Confirm Password"
+          rightIcon={get(formValues,'confirm_password.secureText') ? "eye-off":  "eye"}
+          onClickRightIcon={() => {
+            assign(get(formValues, 'confirm_password'), {
+              secureText: !get(formValues, 'confirm_password.secureText'),
+            });
+            setFormValues({...formValues})
+          }}
           errorMessage={get(formValues, 'confirm_password.errorMessage') || null}
           Props={{
             value:get(formValues, 'confirm_password.value') || null,
-            secureTextEntry: true,
+            secureTextEntry: get(formValues, 'confirm_password.secureText'),
             onChangeText: text => {
               handleInput(text.trim().toLowerCase(), 'confirm_password');
             },

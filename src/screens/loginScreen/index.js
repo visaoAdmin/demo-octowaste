@@ -11,22 +11,21 @@ import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { REGISTRATION_SCREEN } from '../../constants/routes';
-
-
+// import Icon from 'react-native-vector-icons/Feather';
+import {REGISTRATION_SCREEN} from '../../constants/routes';
 
 const LoginScreen = ({navigation}) => {
   // const dispatch = useDispatch();
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
     email: {value: undefined, errorMessage: null},
-    password: {value: undefined, errorMessage: null},
+    password: {value: undefined, errorMessage: null, secureText: true},
   });
 
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
+      ...get(formValues,key),
       value,
       errorMessage: null,
     });
@@ -34,8 +33,8 @@ const LoginScreen = ({navigation}) => {
     setFormValues({...formValues});
   };
 
-  const onLogin = (payload) => {
-    console.log('payload -->',payload)
+  const onLogin = payload => {
+    console.log('payload -->', payload);
     // setLoading(true);
     // dispatch(login(payload))
     //   .then(() => {
@@ -89,9 +88,16 @@ const LoginScreen = ({navigation}) => {
             <InputPrimary
               label="Password"
               errorMessage={get(formValues, 'password.errorMessage') || null}
+              rightIcon={get(formValues,'password.secureText') ? "eye-off":  "eye"}
+              onClickRightIcon={() => {
+                assign(get(formValues, 'password'), {
+                  secureText: !get(formValues, 'password.secureText'),
+                });
+                setFormValues({...formValues})
+              }}
               Props={{
                 value: get(formValues, 'password.value') || null,
-                secureTextEntry: true,
+                secureTextEntry: get(formValues, 'password.secureText'),
                 onChangeText: text => {
                   handleInput(text.trim().toLowerCase(), 'password');
                 },
@@ -107,13 +113,17 @@ const LoginScreen = ({navigation}) => {
             />
           </View>
           <View>
-            <ButtonPrimary title="Forgot Password ?" type="text"  />
+            <ButtonPrimary title="Forgot Password ?" type="text" />
           </View>
         </View>
         <View className="basis-1/6">
-          <ButtonPrimary title="Create new account" type="text" onClick={() => {
-                navigation.navigate(REGISTRATION_SCREEN);
-              }} />
+          <ButtonPrimary
+            title="Create new account"
+            type="text"
+            onClick={() => {
+              navigation.navigate(REGISTRATION_SCREEN);
+            }}
+          />
         </View>
       </View>
     </View>

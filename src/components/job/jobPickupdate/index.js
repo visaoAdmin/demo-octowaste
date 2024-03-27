@@ -14,6 +14,14 @@ const JobPickUpDate = () => {
     visible: false,
     type: 'date',
   });
+  const [dateTime, setDateTime] = useState({
+    data: {
+      date: {value: undefined, errorMessage: null},
+      time: {value: undefined, errorMessage: null},
+    },
+    edit: false,
+    visible: false,
+  });
   const toggleModal = () => {
     setVisible(!visible);
   };
@@ -27,7 +35,17 @@ const JobPickUpDate = () => {
 
   return (
     <View>
-      <JobEntitySection label="Pick-up Date & Time" onClickIcon={toggleModal} />
+      <JobEntitySection label="Pick-up Date & Time" onClickIcon={toggleModal}>
+        <View>
+          <View className="p-4">
+            <Text>date</Text>
+          </View>
+          <View className="border  border-selectedprimary" />
+          <View className="p-4">
+            <Text>time</Text>
+          </View>
+        </View>
+      </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
