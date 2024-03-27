@@ -5,24 +5,27 @@ import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 
-import get from 'lodash/get'
-import assign from 'lodash/assign'
+import get from 'lodash/get';
+import assign from 'lodash/assign';
 
-const JobAdditionalInfo = ({job, setJob} ) => {
+const JobAdditionalInfo = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
   const toggleModal = () => {
     setVisible(!visible);
   };
-  const [comments, setComments] = useState(get(job,'comments'))
+  const [comments, setComments] = useState(get(job, 'comments.value'));
 
   return (
     <View>
-      <JobEntitySection label="Additional comments" onClickIcon={toggleModal} >
-        <View className="p-4">
-        <Text>{get(job,'comments')}</Text>
+      <JobEntitySection label="Additional comments" onClickIcon={toggleModal}>
+        <View className="p-5">
+          <Text>
+            {get(job, 'comments.value')
+              ? get(job, 'comments.value')
+              : 'Add details'}
+          </Text>
         </View>
-        
-        </JobEntitySection>
+      </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
@@ -31,12 +34,12 @@ const JobAdditionalInfo = ({job, setJob} ) => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
-            onClick={()=>{
-              assign(job,{
-                comments : comments
-              })
-              setJob({...job})
-              setVisible(false)
+            onClick={() => {
+              assign(get(job, 'comments'), {
+                value: comments,
+              });
+              setJob({...job});
+              setVisible(false);
             }}
           />
         }>
@@ -50,7 +53,7 @@ const JobAdditionalInfo = ({job, setJob} ) => {
             numberOfLines: 4,
             value: comments || null,
             onChangeText: text => {
-              setComments(text)
+              setComments(text);
             },
           }}
         />

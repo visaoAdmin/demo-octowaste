@@ -18,9 +18,10 @@ const JobPrice = ({job, setJob}) => {
 
   return (
     <View>
-      <JobEntitySection label="Price (AUD)" onClickIcon={toggleModal} >
+      <JobEntitySection label="Price (AUD)" onClickIcon={toggleModal} errorMessage={get(job,'price.errorMessage')}  >
+        
         <View className="p-4">
-          <Text>{get(job,'price')===0 ? undefined : get(job,'price')}</Text>
+         <Text>{get(job,'price.value') ? get(job,'price.value') : "Add job price"}</Text>
         </View>
         </JobEntitySection>
       <Overlay
@@ -31,8 +32,8 @@ const JobPrice = ({job, setJob}) => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
-            onClick={()=> {assign(job,{
-              price : price
+            onClick={()=> {assign(get(job,'price'),{
+              value : parseInt(price)
             })
             setJob({...job})
             setVisible(false)

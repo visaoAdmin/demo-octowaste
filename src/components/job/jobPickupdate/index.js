@@ -1,48 +1,117 @@
 import {useState} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
-import get from 'lodash/get';
 import DatePicker from 'react-native-date-picker';
 
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
+import JobValidator from '../../../utilities/validators/jobsValidator';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
-const JobPickUpDate = () => {
+import moment from 'moment';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+const JobPickUpDate = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
-  const [clockVisible, setClockVisible] = useState({
-    visible: false,
-    type: 'date',
-  });
   const [dateTime, setDateTime] = useState({
     data: {
       date: {value: undefined, errorMessage: null},
       time: {value: undefined, errorMessage: null},
     },
-    edit: false,
+    type: 'date',
     visible: false,
+    edit: false,
   });
   const toggleModal = () => {
     setVisible(!visible);
   };
 
   const toggleClock = (visible, type) => {
-    setClockVisible({
-      visible,
-      type,
+    assign(dateTime, {
+      visible: visible,
+      type: type,
     });
+    setDateTime({...dateTime});
+  };
+
+  const closeModal = () => {
+    assign(dateTime, {
+      visible: !get(dateTime, 'visible'),
+    });
+    setDateTime({...dateTime});
+  };
+
+  const onDateTimeConfirm = d => {
+    if (get(dateTime, 'type') === 'date') {
+      assign(get(dateTime, 'data.date'), {
+        value: moment(d).format('YYYY-MM-DD'),
+      });
+    } else {
+      assign(get(dateTime, 'data.time'), {
+        value: moment(d).format('HH:mm'),
+      });
+    }
+  };
+
+  const onSave = () => {
+    let payload = {};
+    map(get(dateTime, 'data'), (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    let validatorObj = new JobValidator().validate(
+      payload,
+      'date-time',
+      payload,
+    );
+
+    if (get(validatorObj, 'error')) {
+      map(get(dateTime, 'data'), (obj, key) => {
+        get(dateTime, 'data')[`${key}`].errorMessage = null;
+      });
+      map(get(validatorObj, 'errorMessage'), (message, index) => {
+        get(dateTime, 'data')[`${index}`].errorMessage = message[0];
+      });
+      setDateTime({...dateTime});
+      return;
+    }
+    assign(job, {
+      date: {value: get(dateTime, 'data.date.value'), errorMessage: null},
+      time: {value: get(dateTime, 'data.time.value'), errorMessage: null},
+    });
+    setJob({...job});
+    toggleModal();
   };
 
   return (
     <View>
-      <JobEntitySection label="Pick-up Date & Time" onClickIcon={toggleModal}>
+      <JobEntitySection
+        label="Pick-up Date & Time"
+        onClickIcon={toggleModal}
+        icon={
+          get(job, 'name.value') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }>
         <View>
           <View className="p-4">
-            <Text>date</Text>
+            <Text>
+              {get(job, 'date.value') ? get(job, 'date.value') : 'date'}
+            </Text>
           </View>
           <View className="border  border-selectedprimary" />
           <View className="p-4">
-            <Text>time</Text>
+            <Text>
+              {get(job, 'time.value') ? get(job, 'time.value') : 'time'}
+            </Text>
           </View>
         </View>
       </JobEntitySection>
@@ -54,13 +123,10 @@ const JobPickUpDate = () => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
+            onClick={() => onSave()}
           />
         }>
-        <Text
-          onPress={() => {
-            setClockVisible(true);
-          }}
-          className="mb-4 text-base	font-normal text-textprimary">
+        <Text className="mb-4 text-base	font-normal text-textprimary">
           Pick-up detailss
         </Text>
         <TouchableOpacity
@@ -69,7 +135,9 @@ const JobPickUpDate = () => {
           }}>
           <InputPrimary
             label={'Select Date'}
-            extraProps={{
+            errorMessage={get(dateTime, 'data.date.errorMessage') || null}
+            Props={{
+              value: get(dateTime, 'data.date.value') || null,
               disabled: true,
             }}
           />
@@ -79,22 +147,31 @@ const JobPickUpDate = () => {
             toggleClock(true, 'time');
           }}>
           <InputPrimary
-            extraProps={{
+            Props={{
+              value: get(dateTime, 'data.time.value') || null,
               disabled: true,
             }}
             label={'Select Time'}
+            errorMessage={get(dateTime, 'data.time.errorMessage') || null}
           />
         </TouchableOpacity>
         <DatePicker
           modal
-          mode={get(clockVisible, 'type')}
-          open={get(clockVisible, 'visible')}
-          date={new Date()}
-          onConfirm={() => {
-            setClockVisible(false);
+          mode={get(dateTime, 'type')}
+          open={get(dateTime, 'visible')}
+          date={
+            get(job, 'date.value')
+              ? get(dateTime, 'type') === 'date'
+                ? moment(get(job, 'date.value'), 'YYYY-MM-DD').toDate()
+                : moment(get(job, 'time.value'), 'HH:mm').toDate()
+              : new Date()
+          }
+          onConfirm={d => {
+            onDateTimeConfirm(d);
+            closeModal();
           }}
           onCancel={() => {
-            setClockVisible(false);
+            closeModal();
           }}
         />
       </Overlay>

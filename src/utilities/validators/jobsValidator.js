@@ -6,6 +6,12 @@ export default class JobValidator extends BaseValidator {
     let rules = {};
 
     switch (type) {
+      case 'create-job-step1':
+        rules = {
+          items: 'required',
+          price: 'required|numeric',
+        };
+        break;
       case 'person-contact':
         rules = {
           name: 'required',

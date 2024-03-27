@@ -17,14 +17,14 @@ const JobItem = ({job, setJob}) => {
   const [formValues, setFormValues] = useState({
     data: getitemsInitialValues(false, {}),
     visible: false,
-    edit : false
+    edit: false,
   });
 
   const toggleModal = () => {
-    assign(formValues,{
-      data : {},
-      visible : !get(formValues,'visible')
-    })
+    assign(formValues, {
+      data: {},
+      visible: !get(formValues, 'visible'),
+    });
     setFormValues({...formValues});
   };
 
@@ -34,37 +34,37 @@ const JobItem = ({job, setJob}) => {
       value,
       errorMessage: null,
     });
-    get(formValues,'data')[`${key}`] = obj;
+    get(formValues, 'data')[`${key}`] = obj;
     setFormValues({...formValues});
-    console.log('check fomr calues-->',formValues)
+    console.log('check fomr calues-->', formValues);
   };
 
   const onSaveItem = () => {
     const validationSuccess = true; // check validation here
     if (validationSuccess) {
       let payload = {};
-      map(get(formValues,'data'), (obj, key) =>
+      map(get(formValues, 'data'), (obj, key) =>
         assign(payload, {
           [`${key}`]: get(obj, 'value'),
         }),
       );
-      job.items.push(payload);
+      job.items.value.push(payload);
 
-      assign(formValues,{
-        visible : false
-      })
+      assign(formValues, {
+        visible: false,
+      });
       setJob({...job});
     }
   };
 
   const onEdit = index => {
-    const currentItem = get(job, 'items')[index];
-    assign(formValues,{
-      data : getitemsInitialValues(true, currentItem),
+    const currentItem = get(job, 'items.value')[index];
+    assign(formValues, {
+      data: getitemsInitialValues(true, currentItem),
       visible: true,
-      edit : true
-    })
-    setFormValues(formValues)
+      edit: true,
+    });
+    setFormValues(formValues);
   };
 
   const renderJobItems = useCallback(
@@ -87,29 +87,33 @@ const JobItem = ({job, setJob}) => {
               <Icon name="delete-outline" size={24} />
             </View>
           </View>
-          {index + 1 < get(job, 'items').length && (
+          {index + 1 < get(job, 'items.value').length && (
             <View className="border  border-selectedprimary" />
           )}
         </View>
       );
     },
-    [get(job, 'items',[]).length],
+    [get(job, 'items.value', []).length],
   );
-
-  console.log('check formvalues-->',formValues)
 
   return (
     <View>
-      <JobEntitySection label="Items" onClickIcon={toggleModal}>
-        <FlatList
-          data={get(job, 'items')}
-          renderItem={({item, index}) => renderJobItems(item, index)}
-          keyExtractor={item => item.id}
-        />
+      <JobEntitySection label="Items" onClickIcon={toggleModal} errorMessage={get(job,'items.errorMessage')} >
+        {get(job, 'items.value', []).length > 0 ? (
+          <FlatList
+            data={get(job, 'items.value')}
+            renderItem={({item, index}) => renderJobItems(item, index)}
+            keyExtractor={item => item.id}
+          />
+        ) : (
+          <View className="p-5">
+            <Text>Add items</Text>
+          </View>
+        )}
       </JobEntitySection>
 
       <Overlay
-        visible={get(formValues,'visible')}
+        visible={get(formValues, 'visible')}
         toggle={toggleModal}
         footer={
           <ButtonPrimary

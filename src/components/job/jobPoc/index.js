@@ -19,8 +19,8 @@ const personContactInitialValue = {
 const JobPoc = ({job, setJob}) => {
   const [personContact, setPersonContact] = useState({
     data: {
-      name: {value: get(job, 'name'), errorMessage: null},
-      phone: {value: get(job, 'phone'), errorMessage: null},
+      name: {value: get(job, 'name.value'), errorMessage: null},
+      phone: {value: get(job, 'phone.value'), errorMessage: null},
     },
     edit: false,
     visible: false,
@@ -30,8 +30,8 @@ const JobPoc = ({job, setJob}) => {
     if (edit) {
       assign(personContact, {
         data: {
-          name: {value: get(job, 'name'), errorMessage: null},
-          phone: {value: get(job, 'phone'), errorMessage: null},
+          name: {value: get(job, 'name.value'), errorMessage: null},
+          phone: {value: get(job, 'phone.value'), errorMessage: null},
         },
         edit: edit,
         visible: !get(personContact, 'visible'),
@@ -73,8 +73,8 @@ const JobPoc = ({job, setJob}) => {
       setPersonContact({...personContact});
     } else {
       assign(job, {
-        name: get(personContact, 'data.name.value'),
-        phone: get(personContact, 'data.phone.value'),
+        ['name.value']: get(personContact, 'data.name.value'),
+        ['phone.value']: get(personContact, 'data.phone.value'),
       });
 
       setPersonContact({
@@ -92,7 +92,7 @@ const JobPoc = ({job, setJob}) => {
         label="Person of contact"
         onClickIcon={toggleModal}
         icon={
-          get(job, 'name') && (
+          get(job, 'name.value') && (
             <Icon
               name="mode-edit"
               size={24}
@@ -101,8 +101,8 @@ const JobPoc = ({job, setJob}) => {
           )
         }>
         <View className="p-4">
-          <Text className="text-tertiaryLight text-base">{get(job, 'name')}</Text>
-          <Text className="text-tertiaryLight">{get(job, 'phone')}</Text>
+          <Text className="text-tertiaryLight text-base">{get(job, 'name.value')}</Text>
+          <Text className="text-tertiaryLight">{get(job, 'phone.value')}</Text>
         </View>
       </JobEntitySection>
       <Overlay
