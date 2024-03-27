@@ -98,7 +98,10 @@ const JobItem = ({job, setJob}) => {
 
   return (
     <View>
-      <JobEntitySection label="Items" onClickIcon={toggleModal} errorMessage={get(job,'items.errorMessage')} >
+      <JobEntitySection
+        label="Items"
+        onClickIcon={toggleModal}
+        errorMessage={get(job, 'items.errorMessage')}>
         {get(job, 'items.value', []).length > 0 ? (
           <FlatList
             data={get(job, 'items.value')}
@@ -203,7 +206,7 @@ const JobItem = ({job, setJob}) => {
           </View>
         </View>
 
-        <View className="flex flex-row ">
+        {/* <View className="flex flex-row ">
           <View className="basis-5/6  ">
             <InputPrimary
               label={'Serial No.'}
@@ -221,7 +224,7 @@ const JobItem = ({job, setJob}) => {
         </View>
         <View className="px-10">
           <ButtonPrimary title="+ Add panel number" type="secondary" />
-        </View>
+        </View> */}
       </Overlay>
     </View>
   );

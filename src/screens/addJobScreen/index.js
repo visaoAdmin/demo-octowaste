@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
-
+import {Menu, Button, Divider} from 'react-native-paper';
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 import JobItem from '../../components/job/jobItem';
@@ -16,10 +16,37 @@ import map from 'lodash/map';
 import assign from 'lodash/assign';
 import get from 'lodash/get';
 
+const Test = () => {
+  const [visible, setVisible] = useState(false);
+
+  const openMenu = () => setVisible(true);
+
+  const closeMenu = () => setVisible(false);
+
+  return (
+    <View
+      style={{
+        paddingTop: 50,
+        flexDirection: 'row',
+        justifyContent: 'center',
+      }}>
+      <Menu
+        visible={visible}
+        onDismiss={closeMenu}
+        anchor={<Button onPress={openMenu}>Show menu</Button>}>
+        <Menu.Item onPress={() => {}} title="Item 1" />
+        <Menu.Item onPress={() => {}} title="Item 2" />
+        <Divider />
+        <Menu.Item onPress={() => {}} title="Item 3" />
+      </Menu>
+    </View>
+  );
+};
+
 const AddJobScreen = () => {
   const [step, setStep] = useState(1);
-  const currentDate = new Date()
-  console.log('check -->',currentDate)
+  const currentDate = new Date();
+  console.log('check -->', currentDate);
   const [job, setJob] = useState({
     items: {value: [], errorMessage: null},
     price: {value: undefined, errorMessage: null},
@@ -40,7 +67,11 @@ const AddJobScreen = () => {
           [`${key}`]: get(obj, 'value'),
         }),
       );
-      let validatorObj = new JobValidator().validate(payload, 'create-job-step1', payload);
+      let validatorObj = new JobValidator().validate(
+        payload,
+        'create-job-step1',
+        payload,
+      );
       if (get(validatorObj, 'error')) {
         map(job, (obj, key) => {
           job[`${key}`].errorMessage = null;
@@ -53,7 +84,7 @@ const AddJobScreen = () => {
     }
   };
 
-  console.log('check job->',job)
+  console.log('check job->', job);
 
   return (
     <View className="flex-column   bg-white">
