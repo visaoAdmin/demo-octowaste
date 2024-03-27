@@ -15,7 +15,7 @@
     "@react-navigation/bottom-tabs": "^6.5.20",
     "@react-navigation/native": "^6.1.17",
     "@react-navigation/native-stack": "^6.9.26",
-    "@reduxjs/toolkit": "^2.2.1",
+    "@reduxjs/toolkit": "^2.2.2",
     "axios": "^1.6.8",
     "deprecated-react-native-prop-types": "^5.0.0",
     "lodash": "^4.17.21",
