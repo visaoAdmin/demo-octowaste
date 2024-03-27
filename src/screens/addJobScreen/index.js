@@ -29,6 +29,8 @@ const Test = () => {
         paddingTop: 50,
         flexDirection: 'row',
         justifyContent: 'center',
+        position: 'relative',
+        zIndex: 1,
       }}>
       <Menu
         visible={visible}
@@ -87,7 +89,10 @@ const AddJobScreen = () => {
   console.log('check job->', job);
 
   return (
-    <View className="flex-column   bg-white">
+    <View className="flex-column   bg-white" style={{
+      position: 'relative',
+      zIndex: 1,
+    }}>
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />

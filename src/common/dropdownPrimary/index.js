@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {View} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
 
@@ -6,11 +7,16 @@ const DropDownPrimary = ({label, list, value, onSelectValue}) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
   return (
-    <PaperProvider style={{position: 'relative'}}>
+    <PaperProvider>
       <DropDown
         label={label}
         mode={'outlined'}
-        dropDownStyle={{position: 'absolute', top: 0, left: 0, zIndex: 1000}}
+        dropDownStyle={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          zIndex: 999,
+        }}
         visible={showDropDown}
         showDropDown={() => setShowDropDown(true)}
         onDismiss={() => setShowDropDown(false)}
