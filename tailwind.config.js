@@ -12,7 +12,10 @@ module.exports = {
         selectedprimary: '#D2E8D4',
         textprimary: '#4F6353',
         overlaybackground: 'rgba(0, 0, 0, 0.5)',
-        label:"#00210E"
+        label:"#00210E",
+        tagAccepted:"#BEEAF6",
+        tagPending:"#FFDAD6",
+        tagComplete:"#B1F1C1",
       },
       flexBasis: {
         '70p': '70%',
