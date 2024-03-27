@@ -71,3 +71,7 @@ export const validateBusinessDetails = (formValues, setFormValues) => {
   }
   return isError;
 }
+
+export const getSignupPayload=(payload)=>{
+    console.log('check payload->',payload)
+}

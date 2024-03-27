@@ -12,7 +12,7 @@ const RegistrationFooter = ({registration,onNext, onSkip}) => {
             title="Next"
             type="primary"
             onClick={() => {
-              onNext()
+              onNext(get(registration,'screen')+1)
             }}
           />
         </View>
@@ -25,7 +25,7 @@ const RegistrationFooter = ({registration,onNext, onSkip}) => {
             <ButtonPrimary title="Skip" type="secondary" onClick={() => {onSkip()}} />
           </View>
           <View className=" flex-1 m-4">
-            <ButtonPrimary title="Submit" type="primary" onClick={() => {onNext()}} />
+            <ButtonPrimary title="Submit" type="primary" onClick={() => {onNext(get(registration,'screen'))}} />
           </View>
         </View>
       </View>

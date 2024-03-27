@@ -13,9 +13,10 @@ import ButtonPrimary from '../../common/buttonPrimary';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 // import Icon from 'react-native-vector-icons/Feather';
 import {REGISTRATION_SCREEN} from '../../constants/routes';
+import { login } from '../../redux/actions/authAction';
 
 const LoginScreen = ({navigation}) => {
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
     email: {value: undefined, errorMessage: null},
@@ -34,15 +35,15 @@ const LoginScreen = ({navigation}) => {
   };
 
   const onLogin = payload => {
-    console.log('payload -->', payload);
-    // setLoading(true);
-    // dispatch(login(payload))
-    //   .then(() => {
-    //     setLoading(false);
-    //   })
-    //   .catch(() => {
-    //     setLoading(false);
-    //   });
+    console.log('payload  -->', payload);
+    setLoading(true);
+    dispatch(login(payload))
+      .then(() => {
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
   };
 
   const validateLogin = () => {

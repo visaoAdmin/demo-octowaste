@@ -26,7 +26,7 @@ export default class AuthValidator extends BaseValidator {
 
       case 'signup_business_details':
         rules = {
-          name: 'required',
+          company_name: 'required',
         };
         break;
         case 'signup_user_details':

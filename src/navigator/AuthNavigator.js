@@ -26,7 +26,7 @@ const OnBoardkNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={ADD_JOB_SCREEN}>
+      initialRouteName={WELCOME_SCREEN}>
       <Stack.Screen name={PROFILE_SCREEN} component={ProfileScreen} />
       <Stack.Screen
         name={BUSINESS_PROFILE_SCREEN}

@@ -25,6 +25,7 @@ export const signup =
 export const login =
   payload =>
   (dispatch, getState, {api}) => {
+    console.log('--->',api)
     return api
       .post(LOGIN, payload)
       .then(user => {
