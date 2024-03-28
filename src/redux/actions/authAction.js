@@ -21,10 +21,6 @@ export const login =
     return api
       .post(LOGIN, payload)
       .then(user => {
-        console.log('check token-->',get(
-          user,
-          'token',
-        ))
         api.defaults.headers.common.authorization = `Bearer ${get(
           user,
           'token',

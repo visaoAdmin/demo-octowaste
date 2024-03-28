@@ -1,6 +1,7 @@
 import {useState} from 'react';
+import {TouchableOpacity} from  'react-native'
 import DropDown from 'react-native-paper-dropdown';
-import {PaperProvider} from 'react-native-paper';
+import {PaperProvider,Menu, Divider} from 'react-native-paper';
 
 const DropDownPrimary = ({label, list, value, onSelectValue}) => {
   const [showDropDown, setShowDropDown] = useState(false);
@@ -28,6 +29,8 @@ const DropDownPrimary = ({label, list, value, onSelectValue}) => {
 };
 
 export default DropDownPrimary;
+
+
 
 // const Test2 = () => {
 //   const [showDropDown, setShowDropDown] = useState(false);
@@ -64,31 +67,31 @@ export default DropDownPrimary;
 //     </PaperProvider>
 //   );
 // };
-// const Test = () => {
-//   const [visible, setVisible] = useState(false);
+const Test = () => {
+  const [visible, setVisible] = useState(false);
 
-//   const openMenu = () => setVisible(true);
+  const openMenu = () => setVisible(true);
 
-//   const closeMenu = () => setVisible(false);
+  const closeMenu = () => setVisible(false);
 
-//   return (
-//     <PaperProvider>
-//       <Menu
-//         visible={visible}
-//         onDismiss={closeMenu}
-//         contentStyle={{backgroundColor: 'green'}}
-//         style={{position: 'absolute', top: 100}}
-//         anchorPosition="top"
-//         anchor={
-//           <TouchableOpacity onPress={openMenu}>
-//             <Text>Show menu</Text>
-//           </TouchableOpacity>
-//         }>
-//         <Menu.Item onPress={() => {}} title="Item 1" />
-//         <Menu.Item onPress={() => {}} title="Item 2" />
-//         <Divider />
-//         <Menu.Item onPress={() => {}} title="Item 3" />
-//       </Menu>
-//     </PaperProvider>
-//   );
-// };
+  return (
+    <PaperProvider>
+      <Menu
+        visible={visible}
+        onDismiss={closeMenu}
+        contentStyle={{backgroundColor: 'green'}}
+        style={{position: 'absolute', top: 100}}
+        anchorPosition="top"
+        anchor={
+          <TouchableOpacity onPress={openMenu}>
+            <Text>Show menu</Text>
+          </TouchableOpacity>
+        }>
+        <Menu.Item onPress={() => {}} title="Item 1" />
+        <Menu.Item onPress={() => {}} title="Item 2" />
+        <Divider />
+        <Menu.Item onPress={() => {}} title="Item 3" />
+      </Menu>
+    </PaperProvider>
+  );
+};

@@ -4,6 +4,7 @@ import TabBar from '../common/tabBar';
 import ProfileScreen from '../screens/profileScreen';
 import DashboardScreen from '../screens/dashboardScreen';
 import JobListingScreen from '../screens/jobListingScreen'
+import TestScreen from '../screens/testScreen';
 
 const Tab = createBottomTabNavigator();
 const Test = ({label}) => {
@@ -18,7 +19,7 @@ function MyTabs() {
       backBehavior="initialRoute">
       <Tab.Screen name="Home" component={DashboardScreen} />
       <Tab.Screen name="Jobs" component={JobListingScreen} />
-      <Tab.Screen name="Calendar" component={Test} />
+      <Tab.Screen name="Calendar" component={TestScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );

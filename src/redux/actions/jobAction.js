@@ -1,4 +1,4 @@
-import {VALIDATE_JOB} from '../../constants/apis';
+import {VALIDATE_JOB, JOBS_CONFIG} from '../../constants/apis';
 
 export const validateJobStep =
   (payload, step) =>
@@ -13,11 +13,11 @@ export const validateJobStep =
       });
   };
 
-  export const getJobsConfig =
-  (payload, step) =>
+export const getJobsConfig =
+  () =>
   (dispatch, getState, {api}) => {
     return api
-      .post(`${VALIDATE_JOB}/${step}`, payload)
+      .get(JOBS_CONFIG)
       .then(result => {
         return result;
       })
