@@ -7,3 +7,4 @@ export const COLOR_LIGHT_GREY = '#C8C8C8';
 export const COLOR_LIGHT_GREY_1 = '#F8FAFC';
 export const COLOR_BACKGROUND_PRIMARY = '#EBEFE8';
 export const COLOR_SELECTED_PRIMARY = '#D2E8D4';
+export const COLOR_LABEL = '#00210E';

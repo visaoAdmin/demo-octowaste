@@ -50,7 +50,7 @@ const JobCard = () => {
         </View>
       </View>
       <View className="basis-1/12 bg-selectedprimary px-5 rounded-b-lg justify-center">
-        <Text className="text-label text-xs font-normal">Hello3</Text>
+        <Text className="text-label text-xs font-normal">Pickup by : Desiree Renner </Text>
       </View>
     </View>
   );

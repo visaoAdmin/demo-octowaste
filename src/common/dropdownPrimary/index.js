@@ -1,5 +1,4 @@
 import {useState} from 'react';
-import {View} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
 

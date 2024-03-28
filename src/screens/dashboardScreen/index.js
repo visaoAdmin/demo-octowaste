@@ -14,7 +14,6 @@ const StatsCard = () => {
 };
 
 const DashboardScreen = ({navigation}) => {
-    
   return (
     <View className="bg-white flex flex-1">
       <View className="basis-1/12 flex-row justify-between items-center px-5">

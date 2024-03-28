@@ -9,14 +9,17 @@ import {LogBox} from 'react-native';
 import {
   DefaultTheme,
   Provider as PaperProvider,
-  Text,
 } from 'react-native-paper';
 import {Provider as StoreProvider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
 
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
-import {COLOR_PRIMARY} from './src/styles/style-constants';
+import {
+  COLOR_PRIMARY,
+  COLOR_SELECTED_PRIMARY,
+  COLOR_LABEL
+} from './src/styles/style-constants';
 import {store, persistor} from './src/redux/store';
 
 const theme = {
@@ -25,6 +28,8 @@ const theme = {
   colors: {
     ...DefaultTheme.colors,
     primary: COLOR_PRIMARY,
+    secondaryContainer: COLOR_SELECTED_PRIMARY,
+    onSecondaryContainer:COLOR_LABEL
   },
 };
 
