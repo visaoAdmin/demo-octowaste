@@ -14,6 +14,8 @@ import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 // import Icon from 'react-native-vector-icons/Feather';
 import {REGISTRATION_SCREEN} from '../../constants/routes';
 import { login } from '../../redux/actions/authAction';
+import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
+import Loader from '../../common/Loader';
 
 const LoginScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -22,6 +24,7 @@ const LoginScreen = ({navigation}) => {
     email: {value: undefined, errorMessage: null},
     password: {value: undefined, errorMessage: null, secureText: true},
   });
+  const [registrationPending, setRegistrationPending] = useState(false)
 
   const handleInput = (value, key) => {
     const obj = {};
@@ -41,7 +44,8 @@ const LoginScreen = ({navigation}) => {
       .then(() => {
         setLoading(false);
       })
-      .catch(() => {
+      .catch((error) => {
+        if(get(error,'code')===1) setRegistrationPending(true)
         setLoading(false);
       });
   };
@@ -66,6 +70,7 @@ const LoginScreen = ({navigation}) => {
 
   return (
     <View className="bg-white h-full ">
+      {/* <Loader loading={loading} /> */}
       <View className="mx-4 flex flex-col">
         <View className=" basis-1/6  justify-center items-center">
           <Image source={LogoImage} resizeMode="cover" />
@@ -127,6 +132,7 @@ const LoginScreen = ({navigation}) => {
           />
         </View>
       </View>
+      {registrationPending && <SuccessRegistration visible={registrationPending} navigation={navigation} />}
     </View>
   );
 };

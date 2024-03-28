@@ -1,6 +1,105 @@
+import axios from 'axios';
+import get from 'lodash/get'
+import assign from 'lodash/assign'
+
 export const truncateText = (input, length) => {
   if (input.length > length) {
     return `${input.substring(0, length)}...`;
   }
   return input;
+};
+
+export const extractAddress = (place) => {
+  const address = {
+    city: '',
+    suburb: '',
+    postal_code: '',
+    country: '',
+    address_1: '',
+    address_2: '',
+    state: '',
+  };
+
+  if (!Array.isArray(place?.address_components)) {
+    return address;
+    
+  }
+
+  place.address_components.forEach((component) => {
+    const types = get(component, 'types');
+    const value = get(component, 'long_name');
+
+    if (types.includes('subpremise')) {
+      address.address_1 = value;
+    }
+
+    if (types.includes('street_number')) {
+      address.address_1 = address.address_1
+        ? `${address.address_1}, ${value}`
+        : value;
+    }
+
+    if (types.includes('premise')) {
+      address.address_1 = address.address_1
+        ? `${address.address_1}, ${value}`
+        : value;
+    }
+
+    if (types.includes('route')) {
+      address.address_2 = address.address_2
+        ? `${address.address_2},${value}`
+        : value;
+    }
+
+    if (types.includes('sublocality')) {
+      address.address_2 = address.address_2
+        ? `${address.address_2},${value}`
+        : value;
+    }
+
+    if (types.includes('locality')) {
+      address.suburb = value;
+    }
+
+    if (types.includes('administrative_area_level_2')) {
+      address.city = value;
+    }
+    if (types.includes('administrative_area_level_1')) {
+      address.state = value;
+    }
+
+    if (types.includes('postal_code')) {
+      address.postal_code = value;
+    }
+
+    if (types.includes('country')) {
+      address.country = value;
+    }
+  });
+
+  assign(address, {
+    place_id: get(place, 'place_id'),
+    lat: get(place, 'geometry.location.lat'),
+    lng: get(place, 'geometry.location.lng'),
+  });
+
+  return address;
+};
+
+export const getGeoCodeFromPlaceId = async (placeId) => {
+  const url = `/maps/api/geocode/json?key=AIzaSyBkI-06vKH5kXSORRkO_Rn6jFXGIwFMRcw&place_id=${placeId}`;
+  const instance = axios.create({
+    baseURL: 'https://maps.googleapis.com',
+    timeout: 1000,
+  });
+
+  return instance
+    .get(url)
+    .then(response => response.data)
+    .then(result => {
+      return get(result, 'results.0');
+    })
+    .catch(error => {
+      throw error;
+    });
 };

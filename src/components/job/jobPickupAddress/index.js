@@ -1,21 +1,87 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
-import {Searchbar} from 'react-native-paper';
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 import AddressPicker from '../../addressPicker';
+import {extractAddress} from '../../../utilities/helpers';
+import JobValidator from '../../../utilities/validators/jobsValidator';
 
-const JobPickUpAddress = () => {
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+const JobPickUpAddress = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
   const toggleModal = () => {
     setVisible(!visible);
   };
 
+  const [formValues, setFormValues] = useState({
+    address_1: {value: undefined, errorMessage: null},
+    address_2: {value: undefined, errorMessage: null},
+    postal_code: {value: undefined, errorMessage: null},
+    suburb: {value: undefined, errorMessage: null},
+    city: {value: undefined, errorMessage: null},
+  });
+
+  const onSuccess = location => {
+    const address = extractAddress(location);
+    assign(formValues, {
+      address_1: {value: get(address, 'address_1'), errorMessage: null},
+      address_2: {value: get(address, 'address_2'), errorMessage: null},
+      postal_code: {value: get(address, 'postal_code'), errorMessage: null},
+      suburb: {value: get(address, 'suburb'), errorMessage: null},
+      city: {value: get(address, 'city'), errorMessage: null},
+    });
+    setFormValues({...formValues});
+  };
+
+  const handleInput = (value, key) => {
+    const obj = {};
+    assign(obj, {
+      ...get(formValues, key),
+      value,
+      errorMessage: null,
+    });
+    formValues[`${key}`] = obj;
+    setFormValues({...formValues});
+  };
+
+  const onSave = () => {
+    let payload = {};
+    map(formValues, (obj, key) =>
+      assign(payload, {
+        [`${key}`]: get(obj, 'value'),
+      }),
+    );
+    let validatorObj = new JobValidator().validate(payload, 'address', payload);
+    if (get(validatorObj, 'error')) {
+      map(get(validatorObj, 'errorMessage'), (message, index) => {
+        formValues[`${index}`].errorMessage = message[0];
+      });
+      setFormValues({...formValues});
+      return;
+    }
+    assign(job, {
+      pickup_address: payload,
+    });
+    setJob({...job});
+    toggleModal()
+  };
+
   return (
     <View>
-      <JobEntitySection label="Pick-up address" onClickIcon={toggleModal} />
+      <JobEntitySection label="Pick-up address" onClickIcon={toggleModal}>
+        <View className="p-5">
+          <Text>
+            {get(job, 'pickup_address.value')
+              ? get(job, 'pickup_address.value')
+              : 'Add your address details'}
+          </Text>
+        </View>
+      </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
@@ -23,18 +89,69 @@ const JobPickUpAddress = () => {
           <ButtonPrimary
             title="Save"
             type="primary"
-            extraProps={{className: 'w-full'}}
+            Props={{className: 'w-full'}}
+            onClick={onSave}
           />
         }>
         <Text className="mb-4 text-base	font-normal text-textprimary">
           Add Pick-up address
         </Text>
-        <AddressPicker/>
-        <InputPrimary label={'Address 1'} extraProps={{}} />
-        <InputPrimary label={'Address 2'} extraProps={{}} />
-        <InputPrimary label={'Postal code'} extraProps={{}} />
-        <InputPrimary label={'Suburb'} extraProps={{}} />
-        <InputPrimary label={'City'} extraProps={{}} />
+        <AddressPicker onSuccess={onSuccess} />
+        <InputPrimary
+          label={'Address 1'}
+          errorMessage={get(formValues, 'address_1.errorMessage') || null}
+          Props={{
+            key:"1",
+            value: get(formValues, 'address_1.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'address_1');
+            },
+          }}
+        />
+        <InputPrimary
+          label={'Address 2'}
+          errorMessage={get(formValues, 'address_2.errorMessage') || null}
+          Props={{
+            key:"2",
+            value: get(formValues, 'address_2.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'address_2');
+            },
+          }}
+        />
+        <InputPrimary
+          label={'Postal code'}
+          errorMessage={get(formValues, 'postal_code.errorMessage') || null}
+          Props={{
+            key:"3",
+            value: get(formValues, 'postal_code.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'postal_code');
+            },
+          }}
+        />
+        <InputPrimary
+          label={'Suburb'}
+          errorMessage={get(formValues, 'suburb.errorMessage') || null}
+          Props={{
+            key:"4",
+            value: get(formValues, 'suburb.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'suburb');
+            },
+          }}
+        />
+        <InputPrimary
+          label={'City'}
+          errorMessage={get(formValues, 'city.errorMessage') || null}
+          Props={{
+            key:"5",
+            value: get(formValues, 'city.value') || null,
+            onChangeText: text => {
+              handleInput(text, 'city');
+            },
+          }}
+        />
       </Overlay>
     </View>
   );

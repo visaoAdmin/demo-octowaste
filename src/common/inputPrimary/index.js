@@ -4,10 +4,18 @@ import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import {TextInput} from 'react-native-paper';
 import styles from './styles';
 
-
 const InputPrimary = props => {
-  const {label, errorMessage, edit, leftIcon, rightIcon, Props, style,onClickLeftIcon,onClickRightIcon} =
-    props;
+  const {
+    label,
+    errorMessage,
+    edit,
+    leftIcon,
+    rightIcon,
+    Props,
+    style,
+    onClickLeftIcon,
+    onClickRightIcon,
+  } = props;
   return (
     <View className="space-y-0">
       <TextInput
@@ -18,12 +26,20 @@ const InputPrimary = props => {
           },
         }}
         style={[styles.textStyle, style]}
-        left={leftIcon && <TextInput.Icon name={leftIcon} onPress={onClickLeftIcon}  />}
-        right={rightIcon && <TextInput.Icon icon={rightIcon} onPress={onClickRightIcon} />}
+        left={
+          leftIcon && (
+            <TextInput.Icon name={leftIcon} onPress={onClickLeftIcon} />
+          )
+        }
+        right={
+          rightIcon && (
+            <TextInput.Icon icon={rightIcon} onPress={onClickRightIcon} />
+          )
+        }
         editable={edit}
         placeholderTextColor={COLOR_LIGHT_GREY}
         mode="outlined"
-        label={label}     
+        label={label}
       />
       <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
     </View>

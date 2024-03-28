@@ -82,7 +82,9 @@ const AddJobScreen = () => {
           job[`${index}`].errorMessage = message[0];
         });
         setJob({...job});
+        return
       }
+      setStep(2)
     }
   };
 
@@ -123,7 +125,7 @@ const AddJobScreen = () => {
         <View className="basis-5/6 pt-10 px-4 relative">
           <JobPoc job={job} setJob={setJob} />
           <JobPickUpDate job={job} setJob={setJob} />
-          <JobPickupAddress />
+          <JobPickupAddress job={job} setJob={setJob}/>
           <JobDropAddress />
         </View>
       )}

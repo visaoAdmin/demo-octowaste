@@ -1,4 +1,4 @@
-import {USER_LOGGED_IN} from '../../constants/actions';
+import {USER_LOGGED_IN, USER_LOGGED_OUT} from '../../constants/actions';
 import get from 'lodash/get';
 import axiosInstance from '../../remote/axios';
 
@@ -21,6 +21,8 @@ export default function reduce(state = initializeState(), action) {
         user: get(action, 'payload'),
         isLoggedIn: true,
       };
+      case USER_LOGGED_OUT:
+        return initializeState();
 
     case 'persist/REHYDRATE':
       const token = get(action.payload, 'userState.accessToken', null);

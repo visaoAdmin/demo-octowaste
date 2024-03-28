@@ -1,6 +1,7 @@
 import map from 'lodash/map';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
+import pick from 'lodash/pick';
 import AuthValidator from './validators/AuthValidors';
 
 export const validateAccountDetails = (formValues, setFormValues) => {
@@ -70,8 +71,28 @@ export const validateBusinessDetails = (formValues, setFormValues) => {
     setFormValues({...formValues});
   }
   return isError;
-}
+};
 
-export const getSignupPayload=(payload)=>{
-    console.log('check payload->',payload)
-}
+export const getSignupPayload = (payload, isSkip = false) => {
+  const signupPayload = {
+    ...pick(payload, [
+      'email',
+      'name',
+      'phone',
+      'password',
+      'confirm_password',
+    ]),
+    role: get(payload, 'business_type') !== 'recycler' ? 1 : 2,
+  };
+  return isSkip
+    ? signupPayload
+    : {
+        ...signupPayload,
+        organisation: {
+          name: get(payload, 'company_name'),
+          abn: get(payload, 'abn_number'),
+          bsb: get(payload, 'bsb_number'),
+          account_details: get(payload, 'account_number'),
+        },
+      };
+};

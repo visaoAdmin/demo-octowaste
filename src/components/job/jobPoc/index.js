@@ -100,10 +100,20 @@ const JobPoc = ({job, setJob}) => {
             />
           )
         }>
-        <View className="p-4">
-          <Text className="text-tertiaryLight text-base">{get(job, 'name.value')}</Text>
-          <Text className="text-tertiaryLight">{get(job, 'phone.value')}</Text>
-        </View>
+        {get(job, 'name.value') && get(job, 'phone.value') ? (
+          <View className="p-4">
+            <Text className="text-tertiaryLight text-base">
+              {get(job, 'name.value')}
+            </Text>
+            <Text className="text-tertiaryLight">
+              {get(job, 'phone.value')}
+            </Text>
+          </View>
+        ) : (
+          <View className="p-4">
+            <Text>Add PoC</Text>
+          </View>
+        )}
       </JobEntitySection>
       <Overlay
         visible={get(personContact, 'visible')}

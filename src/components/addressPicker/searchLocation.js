@@ -1,10 +1,9 @@
 import React from 'react';
-import {TouchableOpacity, View, StyleSheet} from 'react-native';
+import {TouchableOpacity, View, StyleSheet, ScrollView} from 'react-native';
 import get from 'lodash/get';
 import Icon from 'react-native-vector-icons/Feather';
 import {GooglePlacesAutocomplete} from 'react-native-google-places-autocomplete';
-
-const getGeoCodeFromPlaceId = () => {};
+import { getGeoCodeFromPlaceId } from '../../utilities/helpers';
 
 const SearchLocation = props => {
   const {onClose, onSuccess} = props;
@@ -31,7 +30,7 @@ const SearchLocation = props => {
           </TouchableOpacity>
         )}
         enableHighAccuracyLocation
-        onPress={data => {
+        onPress={(data) => {
           onSearch(data);
         }}
         query={{
@@ -43,6 +42,8 @@ const SearchLocation = props => {
           textInput: styles.textInput,
           predefinedPlacesDescription: styles.predefinedPlacesDescription,
         }}
+        // keepResultsAfterBlur={true}
+        listViewDisplayed={false}
       />
     </View>
   );

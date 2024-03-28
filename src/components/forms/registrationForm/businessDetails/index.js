@@ -8,6 +8,7 @@ const BusinessDetails = ({formValues, handleInput}) => {
       <View>
         <InputPrimary
           label="Company Name"
+          errorMessage={get(formValues, 'company_name.errorMessage') || null}
           Props={{
             value:get(formValues, 'company_name.value') || null,
             onChangeText: text => {

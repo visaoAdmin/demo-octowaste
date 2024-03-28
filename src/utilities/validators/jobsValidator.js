@@ -24,6 +24,15 @@ export default class JobValidator extends BaseValidator {
           time: 'required',
         };
         break;
+      case 'address':
+        rules = {
+          address_1: 'required',
+          address_2: 'required',
+          postal_code: 'required',
+          suburb: 'required',
+          city: 'required',
+        };
+        break;
     }
     return rules;
   }
