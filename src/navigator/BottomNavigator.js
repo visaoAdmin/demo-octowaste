@@ -2,7 +2,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {Text} from 'react-native';
 import TabBar from '../common/tabBar';
 import ProfileScreen from '../screens/profileScreen';
-import AddJobScreen from '../screens/addJobScreen';
+import DashboardScreen from '../screens/dashboardScreen';
 import JobListingScreen from '../screens/jobListingScreen'
 
 const Tab = createBottomTabNavigator();
@@ -16,7 +16,7 @@ function MyTabs() {
       tabBar={props => <TabBar {...props} />}
       screenOptions={({}) => ({headerShown: false})}
       backBehavior="initialRoute">
-      <Tab.Screen name="Home" component={Test} />
+      <Tab.Screen name="Home" component={DashboardScreen} />
       <Tab.Screen name="Jobs" component={JobListingScreen} />
       <Tab.Screen name="Calendar" component={Test} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
