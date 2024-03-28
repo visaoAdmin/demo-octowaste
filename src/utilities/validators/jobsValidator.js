@@ -12,6 +12,15 @@ export default class JobValidator extends BaseValidator {
           price: 'required|numeric',
         };
         break;
+      case 'create-job-step2':
+        rules = {
+          name: 'required',
+          phone: 'required|numeric|validate_phone',
+          date: 'required',
+          time: 'required',
+          pickup_address : 'required'
+        };
+        break;
       case 'person-contact':
         rules = {
           name: 'required',
@@ -33,6 +42,7 @@ export default class JobValidator extends BaseValidator {
           city: 'required',
         };
         break;
+       
     }
     return rules;
   }

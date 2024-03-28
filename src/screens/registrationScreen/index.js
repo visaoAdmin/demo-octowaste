@@ -18,7 +18,7 @@ import {
   validateAccountDetails,
   validateUserDetails,
   validateBusinessDetails,
-  getSignupPayload
+  getSignupPayload,
 } from '../../utilities/auth';
 
 import {validateRegistrationStep, signup} from '../../redux/actions/authAction';
@@ -29,12 +29,12 @@ const RegistrationScreen = ({navigation}) => {
   });
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
-  const [registrationSuccess, setRegistrationSuccess] = useState(false)
+  const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
   const [formValues, setFormValues] = useState({
     email: {value: undefined, errorMessage: null},
-    password: {value: undefined, errorMessage: null, secureText : true},
-    confirm_password: {value: undefined, errorMessage: null, secureText : true},
+    password: {value: undefined, errorMessage: null, secureText: true},
+    confirm_password: {value: undefined, errorMessage: null, secureText: true},
     business_type: {value: 'recycler', errorMessage: null},
     name: {value: undefined, errorMessage: null},
     phone: {value: undefined, errorMessage: null},
@@ -45,16 +45,14 @@ const RegistrationScreen = ({navigation}) => {
     account_number: {value: undefined, errorMessage: null},
   });
 
-  const onSignup = (payload) => {
+  const onSignup = payload => {
     setLoading(true);
     dispatch(signup(payload))
       .then(() => {
-        setRegistrationSuccess(true)
+        setRegistrationSuccess(true);
         setLoading(false);
-
       })
-      .catch((error) => {
-       
+      .catch(error => {
         map(get(error, 'errors'), (message, index) => {
           formValues[`${index}`].errorMessage = message[0];
         });
@@ -86,15 +84,15 @@ const RegistrationScreen = ({navigation}) => {
       });
   };
 
-  const onSkip=()=>{
+  const onSkip = () => {
     let payload = {};
     map(formValues, (obj, key) =>
       assign(payload, {
         [`${key}`]: get(obj, 'value'),
       }),
     );
-    onSignup(getSignupPayload(payload,true))
-  }
+    onSignup(getSignupPayload(payload, true));
+  };
 
   const onNext = () => {
     let payload = {};
@@ -103,7 +101,7 @@ const RegistrationScreen = ({navigation}) => {
         [`${key}`]: get(obj, 'value'),
       }),
     );
-    switch (get(registration,'screen')) {
+    switch (get(registration, 'screen')) {
       case 1:
         if (validateAccountDetails(formValues, setFormValues)) return;
         else onValidateStep(payload, 1);
@@ -130,7 +128,7 @@ const RegistrationScreen = ({navigation}) => {
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
-      ...get(formValues,key),
+      ...get(formValues, key),
       value,
       errorMessage: null,
     });
@@ -199,12 +197,21 @@ const RegistrationScreen = ({navigation}) => {
               {getregistrationForm(get(registration, 'screen'))}
             </View>
             <View>
-              <RegistrationFooter registration={registration} onNext={onNext} onSkip={onSkip} />
+              <RegistrationFooter
+                registration={registration}
+                onNext={onNext}
+                onSkip={onSkip}
+              />
             </View>
           </ScrollView>
         </View>
       </View>
-     {registrationSuccess && <SuccessRegistration visible={registrationSuccess} navigation={navigation} /> } 
+      {registrationSuccess && (
+        <SuccessRegistration
+          visible={registrationSuccess}
+          navigation={navigation}
+        />
+      )}
     </View>
   );
 };

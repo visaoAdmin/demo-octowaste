@@ -4,7 +4,7 @@ import BaseValidator from './BaseValidator';
 export default class AuthValidator extends BaseValidator {
   getRules(type, data = {}) {
     let rules = {};
- 
+
     switch (type) {
       case 'login':
         rules = {
@@ -23,18 +23,28 @@ export default class AuthValidator extends BaseValidator {
           )}`,
         };
         break;
+      case 'change_password':
+        rules = {
+          current_password: 'required',
+          new_password: 'required|min:6',
+          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+            data,
+            'new_password',
+          )}`,
+        };
+        break;
 
       case 'signup_business_details':
         rules = {
           company_name: 'required',
         };
         break;
-        case 'signup_user_details':
-          rules = {
-            name: 'required',
-            phone: 'required|numeric|validate_phone',
-          };
-          break;
+      case 'signup_user_details':
+        rules = {
+          name: 'required',
+          phone: 'required|numeric|validate_phone',
+        };
+        break;
 
       case 'sign-up':
         rules = {

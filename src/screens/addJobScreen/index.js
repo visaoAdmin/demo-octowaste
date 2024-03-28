@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
+import { useDispatch } from 'react-redux';
 import {View, Text} from 'react-native';
 import {Menu, Button, Divider} from 'react-native-paper';
 import BackIcon from '../../../assets/common/backArrow.svg';
@@ -11,6 +12,9 @@ import JobPickUpDate from '../../components/job/jobPickupdate';
 import JobPickupAddress from '../../components/job/jobPickupAddress';
 import JobDropAddress from '../../components/job/jobDropAddress';
 import JobValidator from '../../utilities/validators/jobsValidator';
+import { validatejobStep1 } from '../../utilities/jobs';
+import { validateJobStep, validatejobStep2 } from '../../redux/actions/jobAction';
+import Loader from '../../common/Loader';
 
 import map from 'lodash/map';
 import assign from 'lodash/assign';
@@ -46,9 +50,10 @@ const Test = () => {
 };
 
 const AddJobScreen = () => {
+  const dispatch = useDispatch()
   const [step, setStep] = useState(1);
-  const currentDate = new Date();
-  console.log('check -->', currentDate);
+  const [loading, setLoading] = useState(false)
+  const [jobConfig, setJobConfig] = useState(null)
   const [job, setJob] = useState({
     items: {value: [], errorMessage: null},
     price: {value: undefined, errorMessage: null},
@@ -61,40 +66,47 @@ const AddJobScreen = () => {
     dropoff_address: {value: undefined, errorMessage: null},
   });
 
-  const onClickSave = () => {
-    let payload = {};
-    if (step === 1) {
-      map(job, (obj, key) =>
-        assign(payload, {
-          [`${key}`]: get(obj, 'value'),
-        }),
-      );
-      let validatorObj = new JobValidator().validate(
-        payload,
-        'create-job-step1',
-        payload,
-      );
-      if (get(validatorObj, 'error')) {
-        map(job, (obj, key) => {
-          job[`${key}`].errorMessage = null;
-        });
-        map(get(validatorObj, 'errorMessage'), (message, index) => {
+  const onValidateJobStep = (payload, step) => {
+    setLoading(true);
+    dispatch(validateJobStep(payload, step))
+      .then(() => {
+        if(step===1) setStep(2)
+        setLoading(false);
+      })
+      .catch(error => {
+        map(get(error, 'errors'), (message, index) => {
           job[`${index}`].errorMessage = message[0];
         });
         setJob({...job});
-        return
-      }
-      setStep(2)
-    }
+        setLoading(false);
+      });
   };
 
-  console.log('check job->', job);
+  const onClickSave = () => {
+    switch(step){
+      case 1:
+        if(validatejobStep1(job,setJob)) return //validation on frontend
+        else  onValidateJobStep({},1) //make payload here and hit api (backend)
+      case 2:
+        if(validatejobStep2(job,setJob)) return //validation on frontend
+        else onValidateJobStep({},2) //make payload here and hit api (backend)
+    }
+    }
+
+    const fetchJobConfig=()=>{
+
+    }
+
+    useEffect(()=>{
+      fetchJobConfig()
+    },[])
 
   return (
     <View className="flex-column   bg-white" style={{
       position: 'relative',
       zIndex: 1,
     }}>
+      <Loader loading={loading} />
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />

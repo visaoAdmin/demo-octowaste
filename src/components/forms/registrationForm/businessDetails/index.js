@@ -3,7 +3,7 @@ import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get'
 const BusinessDetails = ({formValues, handleInput}) => {
   return (
-    <View className="flex flex-col space-y-4 mx-4">
+    <View className="flex flex-col space-y-4 mx-4"> 
       <Text className="text-tertiary text-3xl">Enter Business Details</Text>
       <View>
         <InputPrimary
@@ -41,7 +41,7 @@ const BusinessDetails = ({formValues, handleInput}) => {
       </View>
       <View>
         <InputPrimary label="BSB Number" Props={{
-            value:get(formValues, 'abn_number.value') || null,
+            value:get(formValues, 'bsb_number.value') || null,
             onChangeText: text => {
               handleInput(text, 'bsb_number');
             },

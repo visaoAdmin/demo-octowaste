@@ -8,6 +8,6 @@ import get from 'lodash/get'
 export default function MainNavigator() {
   const isLoggedIn = useSelector((state) => get(state, 'user.isLoggedIn'));
   return (
-    !isLoggedIn ? <SeekerNavigator/> :  <AuthNavigator />
+    isLoggedIn ? <SeekerNavigator/> :  <AuthNavigator />
   );
 }

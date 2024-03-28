@@ -1,6 +1,25 @@
+import Toast from 'react-native-toast-message';
 import axios from 'axios';
 import get from 'lodash/get'
 import assign from 'lodash/assign'
+
+
+export const showMessage = (
+  text1 = '',
+  type = 'success',
+  position = 'top',
+  visibilityTime = 2000,
+  text2 = '',
+) => {
+  Toast.show({
+    type,
+    position,
+    text1,
+    text2,
+    visibilityTime,
+    coverScreen: false,
+  });
+};
 
 export const truncateText = (input, length) => {
   if (input.length > length) {

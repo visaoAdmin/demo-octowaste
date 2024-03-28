@@ -1,4 +1,8 @@
+import {useState, useEffect} from 'react';
+import {useDispatch} from 'react-redux';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
+import map from 'lodash/map';
+import get from 'lodash/get';
 
 import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
@@ -7,6 +11,10 @@ import LockIcon from '../../../assets/common/lock.svg';
 import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
+import {getUserProfile} from '../../redux/actions/userAction';
+import {useIsFocused} from '@react-navigation/native';
+import Loader from '../../common/Loader';
+import { USER_LOGGED_OUT } from '../../constants/actions';
 
 import {
   BUSINESS_PROFILE_SCREEN,
@@ -14,9 +22,6 @@ import {
 } from '../../constants/routes';
 
 import styles from './styles';
-
-import map from 'lodash/map';
-import get from 'lodash/get';
 
 const ProfileButtons = ({icon, text, redirect}) => {
   return (
@@ -32,12 +37,15 @@ const ProfileButtons = ({icon, text, redirect}) => {
   );
 };
 
-const ProfileScreen = (props) => {
+const ProfileScreen = props => {
   const buttons = [
     {
       text: 'Business Profile',
       icon: <UserIcon width={35} height={35} />,
-      redirect: () => props.navigation.navigate(BUSINESS_PROFILE_SCREEN),
+      redirect: () =>
+        props.navigation.navigate(BUSINESS_PROFILE_SCREEN, {
+          profile: profile,
+        }),
     },
     {
       text: 'Change Password',
@@ -55,8 +63,37 @@ const ProfileScreen = (props) => {
       redirect: () => {},
     },
   ];
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
+  const [loading, setLoading] = useState(false);
+  const [profile, setProfile] = useState(null);
+
+  const fetchUserProfile = () => {
+    setLoading(true);
+    dispatch(getUserProfile())
+      .then(result => {
+        setProfile(result);
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
+  const onLogout=()=>{
+    dispatch({
+      type: USER_LOGGED_OUT,
+    });
+  }
+
+  useEffect(() => {
+    isFocused && fetchUserProfile();
+  }, [isFocused]);
+
   return (
     <View className="flex flex-col p-3 h-full space-y-1 bg-white">
+      <Loader loading={loading} />
       <View className="basis-10p justify-center">
         <Text className="text-3xl text-tertiary">Profile</Text>
       </View>
@@ -66,9 +103,9 @@ const ProfileScreen = (props) => {
         </View>
         <View className="basis-3/4  justify-center">
           <Text className="text-lg text-tertiary font-medium">
-            Ayush Parashar
+            {get(profile, 'name')}
           </Text>
-          <Text>ayush.parse34@gmail.com</Text>
+          <Text>{get(profile, 'email')}</Text>
         </View>
       </View>
       <View className="basis-3/6 pt-6">
@@ -86,6 +123,7 @@ const ProfileScreen = (props) => {
             title="logout"
             type="secondary"
             textStyle={styles.buttonText}
+            onClick={onLogout}
           />
         </View>
       </View>
