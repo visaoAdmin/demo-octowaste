@@ -33,7 +33,6 @@ const ButtonPrimary = props => {
 
   return (
     <Button
-      // {...extraProps}
       className="w-full"
       uppercase={false}
       leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
