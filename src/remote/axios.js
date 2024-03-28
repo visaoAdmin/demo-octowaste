@@ -2,7 +2,7 @@ import axios from 'axios';
 import Config from 'react-native-config';
 import get from 'lodash/get';
 import Toast from 'react-native-toast-message';
-
+console.log("Config.API_URL",Config.API_URL)
 const instance = axios.create({
   baseURL: Config.API_URL,
   timeout: 30000,
