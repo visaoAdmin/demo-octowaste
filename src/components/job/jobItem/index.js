@@ -1,24 +1,35 @@
-import {useCallback, useState} from 'react';
-import {View, Text, FlatList} from 'react-native';
+import {useCallback, useEffect, useState} from 'react';
+import { useDispatch } from 'react-redux';
+import {View, Text, FlatList, ScrollView} from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
-import JobEntitySection from '../jobEntitySection';
-import Overlay from '../../../common/overlay';
-import InputPrimary from '../../../common/inputPrimary';
-import PlusIcon from '../../../../assets/icons/common/plus.svg';
-import ButtonPrimary from '../../../common/buttonPrimary';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import {getitemsInitialValues} from '../../../utilities/jobs';
-
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
 
+import JobEntitySection from '../jobEntitySection';
+import Overlay from '../../../common/overlay';
+import InputPrimary from '../../../common/inputPrimary';
+import ButtonPrimary from '../../../common/buttonPrimary';
+import DropDownPrimary from '../../../common/dropdownPrimary';
+import PlusIcon from '../../../../assets/icons/common/plus.svg';
+
+import {getitemsInitialValues} from '../../../utilities/jobs';
+
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
+
+
+
+
 const JobItem = ({job, setJob}) => {
+  const dispatch = useDispatch()
   const [formValues, setFormValues] = useState({
     data: getitemsInitialValues(false, {}),
     visible: false,
     edit: false,
   });
+  const [loading, setLoading] = useState(false)
+  const [jobConfig, setJobConfig] = useState(null)
 
   const toggleModal = () => {
     assign(formValues, {
@@ -36,7 +47,6 @@ const JobItem = ({job, setJob}) => {
     });
     get(formValues, 'data')[`${key}`] = obj;
     setFormValues({...formValues});
-    console.log('check fomr calues-->', formValues);
   };
 
   const onSaveItem = () => {
@@ -66,6 +76,11 @@ const JobItem = ({job, setJob}) => {
     });
     setFormValues(formValues);
   };
+  const items = [
+    { label: 'Option 1', value: 'option1' },
+    { label: 'Option 2', value: 'option2' },
+    { label: 'Option 3', value: 'option3' },
+  ];
 
   const renderJobItems = useCallback(
     (item, index) => {
@@ -95,6 +110,22 @@ const JobItem = ({job, setJob}) => {
     },
     [get(job, 'items.value', []).length],
   );
+
+  // const fetchJobsConfig=()=>{
+  //   setLoading(true);
+  //   dispatch(getUserProfile())
+  //     .then(result => {
+  //       setJobConfig(result)
+  //       setLoading(false);
+  //     })
+  //     .catch(() => {
+  //       setLoading(false);
+  //     });
+  // }
+
+  // useEffect(()=>{
+
+  // },[])
 
   return (
     <View>
@@ -135,7 +166,8 @@ const JobItem = ({job, setJob}) => {
             },
           }}
         />
-        <DropDownPicker
+        <DropDownPrimary list={items} label={"select item type"} />
+        {/* <DropDownPicker
           value={'apple'}
           items={[
             {label: 'Apple', value: 'apple'},
@@ -144,7 +176,7 @@ const JobItem = ({job, setJob}) => {
           setOpen={() => {}}
           setValue={() => {}}
           setItems={() => {}}
-        />
+        /> */}
         <InputPrimary
           label={'Category'}
           Props={{

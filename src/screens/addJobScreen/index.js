@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react';
 import { useDispatch } from 'react-redux';
-import {View, Text} from 'react-native';
+import {View, Text, ScrollView} from 'react-native';
 import {Menu, Button, Divider} from 'react-native-paper';
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
@@ -107,6 +107,7 @@ const AddJobScreen = () => {
       zIndex: 1,
     }}>
       <Loader loading={loading} />
+     
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />
@@ -119,35 +120,35 @@ const AddJobScreen = () => {
           </Text>
         </View>
       </View>
-      {step === 2 && (
-        <View className="basis-5/6 pt-10 px-4 relative">
-          <View key="1">
+      {step === 1 && (
+        <View className="basis-5/6 pt-10 relative">
+          <ScrollView className="px-4" >
             <JobItem job={job} setJob={setJob} />
-          </View>
-          <View key="2">
             <JobPrice job={job} setJob={setJob} />
-          </View>
-          <View key="3">
             <JobAdditionalInfo job={job} setJob={setJob} />
-          </View>
+            </ScrollView>
         </View>
       )}
 
-      {step === 1 && (
-        <View className="basis-5/6 pt-10 px-4 relative">
+      {step === 2 && (
+        <View className="basis-5/6 pt-10  relative">
+           <ScrollView className="px-4" >
           <JobPoc job={job} setJob={setJob} />
           <JobPickUpDate job={job} setJob={setJob} />
           <JobPickupAddress job={job} setJob={setJob}/>
           <JobDropAddress />
+          </ScrollView>
         </View>
       )}
-      <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
+      
+      <View className="basis-1/12  justify-center px-4 border-t border-t-selectedprimary ">
         <ButtonPrimary
           title="Save"
           type="primary"
           onClick={() => onClickSave()}
         />
       </View>
+      
     </View>
   );
 };

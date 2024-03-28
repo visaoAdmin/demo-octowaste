@@ -4,7 +4,9 @@ import {
   StyleSheet,
   Dimensions,
   TouchableOpacity,
+  ScrollView,
 } from 'react-native';
+
 const {height: windowHeight} = Dimensions.get('window');
 
 const Overlay = ({children, visible, toggle, footer}) => {
@@ -20,7 +22,9 @@ const Overlay = ({children, visible, toggle, footer}) => {
             </TouchableOpacity>
           </View>
 
-          <View className="px-4 py-5 h-1/2">{children}</View>
+          <View className="px-4 py-5 h-1/2">
+            <ScrollView>{children}</ScrollView>
+          </View>
 
           <View className="h-20 absolute bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">
             {footer}

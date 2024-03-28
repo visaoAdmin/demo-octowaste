@@ -12,3 +12,16 @@ export const validateJobStep =
         throw error;
       });
   };
+
+  export const getJobsConfig =
+  (payload, step) =>
+  (dispatch, getState, {api}) => {
+    return api
+      .post(`${VALIDATE_JOB}/${step}`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
