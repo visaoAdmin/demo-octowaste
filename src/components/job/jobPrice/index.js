@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {View, Text} from 'react-native';
+import {View, Text,ScrollView} from 'react-native';
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
@@ -7,6 +7,7 @@ import ButtonPrimary from '../../../common/buttonPrimary';
 
 import get from 'lodash/get'
 import assign from 'lodash/assign'
+
 
 const JobPrice = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
@@ -18,12 +19,18 @@ const JobPrice = ({job, setJob}) => {
 
   return (
     <View>
-      <JobEntitySection label="Price (AUD)" onClickIcon={toggleModal} errorMessage={get(job,'price.errorMessage')}  >
-        
+      <JobEntitySection
+        label="Price (AUD)"
+        onClickIcon={toggleModal}
+        errorMessage={get(job, 'price.errorMessage')}>
         <View className="p-4">
-         <Text>{get(job,'price.value') ? get(job,'price.value') : "Add job price"}</Text>
+          <Text>
+            {get(job, 'price.value')
+              ? get(job, 'price.value')
+              : 'Add job price'}
+          </Text>
         </View>
-        </JobEntitySection>
+      </JobEntitySection>
       <Overlay
         visible={visible}
         toggle={toggleModal}
@@ -32,15 +39,16 @@ const JobPrice = ({job, setJob}) => {
             title="Save"
             type="primary"
             extraProps={{className: 'w-full'}}
-            onClick={()=> {assign(get(job,'price'),{
-              value : parseInt(price)
-            })
-            setJob({...job})
-            setVisible(false)
-          }
-          }
+            onClick={() => {
+              assign(get(job, 'price'), {
+                value: parseInt(price),
+              });
+              setJob({...job});
+              setVisible(false);
+            }}
           />
         }>
+          <ScrollView>
         <Text className="mb-4 text-base	font-normal text-textprimary">
           Enter Price for the job
         </Text>
@@ -51,10 +59,11 @@ const JobPrice = ({job, setJob}) => {
             placeholder: 'Enter Price (in AUD)',
             value: price || null,
             onChangeText: text => {
-              setPrice(text)
+              setPrice(text);
             },
           }}
         />
+        </ScrollView>
       </Overlay>
     </View>
   );
