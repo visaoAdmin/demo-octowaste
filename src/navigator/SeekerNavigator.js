@@ -1,12 +1,13 @@
 import React from 'react';
 
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import { HOME_SCREEN, BUSINESS_PROFILE_SCREEN, CHANGE_PASSWORD_SCREEN,NOTIFICATION_SCREEN, ADD_JOB_SCREEN} from '../constants/routes';
+import { HOME_SCREEN, BUSINESS_PROFILE_SCREEN, CHANGE_PASSWORD_SCREEN,NOTIFICATION_SCREEN, ADD_JOB_SCREEN,JOB_DETAILS_SCREEN} from '../constants/routes';
 import MyTabs from './BottomNavigator';
 import BusinessProfileScreen from '../screens/businessProfileScreen';
 import PasswordScreen from '../screens/changePasswordScreen';
 import NotificationScreen from '../screens/notificationScreen';
 import AddJobScreen from '../screens/addJobScreen';
+import JobDetailsScreen from '../screens/jobDetailsScreen';
 
 const OnBoardkNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -21,6 +22,7 @@ const OnBoardkNavigator = () => {
       <Stack.Screen name={CHANGE_PASSWORD_SCREEN} component={PasswordScreen} />
       <Stack.Screen name={NOTIFICATION_SCREEN} component={NotificationScreen} />
       <Stack.Screen name={ADD_JOB_SCREEN} component={AddJobScreen} />
+      <Stack.Screen name={JOB_DETAILS_SCREEN} component={JobDetailsScreen} />
     </Stack.Navigator>
   );
 };

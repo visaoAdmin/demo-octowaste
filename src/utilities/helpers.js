@@ -2,7 +2,7 @@ import Toast from 'react-native-toast-message';
 import axios from 'axios';
 import get from 'lodash/get'
 import assign from 'lodash/assign'
-
+import map from 'lodash/map'
 
 export const showMessage = (
   text1 = '',
@@ -28,6 +28,23 @@ export const truncateText = (input, length) => {
   return input;
 };
 
+export const getUrl = (apiPath, params = null) => {
+  let paramString = '';
+  let firstParam = true;
+  if (params) {
+    paramString += '?';
+    map(params, (value, key) => {
+      if (firstParam) {
+        paramString += `${key}=${value}`;
+        firstParam = false;
+      } else {
+        paramString += `&${key}=${value}`;
+      }
+    });
+  }
+  return `${apiPath}${paramString}`;
+};
+
 export const extractAddress = (place) => {
   const address = {
     city: '',
@@ -41,7 +58,6 @@ export const extractAddress = (place) => {
 
   if (!Array.isArray(place?.address_components)) {
     return address;
-    
   }
 
   place.address_components.forEach((component) => {
@@ -90,6 +106,7 @@ export const extractAddress = (place) => {
     if (types.includes('postal_code')) {
       address.postal_code = value;
     }
+    
 
     if (types.includes('country')) {
       address.country = value;
@@ -121,4 +138,19 @@ export const getGeoCodeFromPlaceId = async (placeId) => {
     .catch(error => {
       throw error;
     });
+};
+
+export const getAddress = (addressObj) => {
+  const add1 = get(addressObj, 'address_1') ? get(addressObj, 'address_1') : '';
+  const add2 = get(addressObj, 'address_2')
+    ? `, ${get(addressObj, 'address_2')}`
+    : '';
+  const postalCode = get(addressObj, 'postal_code')
+    ? `, ${get(addressObj, 'postal_code')}`
+    : '';
+  const suburb = get(addressObj, 'suburb')
+    ? `, ${get(addressObj, 'suburb')}`
+    : '';
+
+  return `${add1}${add2}${suburb}${postalCode}`;
 };

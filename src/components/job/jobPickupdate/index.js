@@ -48,10 +48,12 @@ const JobPickUpDate = ({job, setJob}) => {
     if (get(dateTime, 'type') === 'date') {
       assign(get(dateTime, 'data.date'), {
         value: moment(d).format('YYYY-MM-DD'),
+        errorMessage: null
       });
     } else {
       assign(get(dateTime, 'data.time'), {
         value: moment(d).format('HH:mm'),
+        errorMessage: null
       });
     }
   };
@@ -68,11 +70,10 @@ const JobPickUpDate = ({job, setJob}) => {
       'date-time',
       payload,
     );
-
+    map(get(dateTime, 'data'), (obj, key) => {
+      get(dateTime, 'data')[`${key}`].errorMessage = null;
+    });
     if (get(validatorObj, 'error')) {
-      map(get(dateTime, 'data'), (obj, key) => {
-        get(dateTime, 'data')[`${key}`].errorMessage = null;
-      });
       map(get(validatorObj, 'errorMessage'), (message, index) => {
         get(dateTime, 'data')[`${index}`].errorMessage = message[0];
       });
@@ -90,10 +91,11 @@ const JobPickUpDate = ({job, setJob}) => {
   return (
     <View>
       <JobEntitySection
+      errorMessage={get(job,'date.errorMessage')? "Pick-up Date & Time are required.":""}
         label="Pick-up Date & Time"
         onClickIcon={toggleModal}
         icon={
-          get(job, 'name.value') && (
+          get(job, 'date.value') && (
             <Icon
               name="mode-edit"
               size={24}

@@ -4,6 +4,7 @@ import DropDownPrimary from '../../common/dropdownPrimary';
 import { Menu, PaperProvider, Divider } from 'react-native-paper';
 import IconSvg from '../../../assets/images/logo.svg';
 import { useState } from 'react';
+import AddressPicker from '../../components/addressPicker'
 
 const TestScreen = () => {
   const items = [
@@ -28,6 +29,7 @@ const TestScreen = () => {
           onSelectValue={val =>console.log('onclick value-->',val)}
         />
         {/* <PaperProvider> */}
+        <AddressPicker />
       <Menu
         visible={menu}
         onDismiss={toggleMenu}

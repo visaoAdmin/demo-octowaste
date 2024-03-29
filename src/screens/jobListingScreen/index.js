@@ -1,8 +1,20 @@
+import {useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
+import {useDispatch} from 'react-redux';
 import {Chip, FAB} from 'react-native-paper';
+import {useIsFocused} from '@react-navigation/native';
+
+import get from 'lodash/get';
+import isEmpty from 'lodash/isEmpty';
+import assign from 'lodash/assign';
+
 import {COLOR_TERTIARY_LIGHT} from '../../styles/style-constants';
 import {ADD_JOB_SCREEN} from '../../constants/routes';
 import JobCard from '../../components/jobCard';
+import Loader from '../../common/Loader';
+import {getJobs} from '../../redux/actions/jobAction';
+import Action from '../../common/action';
+import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 
 const FilterChip = ({selected, label}) => {
   return (
@@ -19,10 +31,62 @@ const FilterChip = ({selected, label}) => {
   );
 };
 
+const Actions = ({navigation, job}) => {
+  return (
+    <>
+      <Action title="More Info1" extraClass="mr-3" />
+      <Action
+        title="View details"
+        onClick={() =>
+          navigation.navigate(JOB_DETAILS_SCREEN, {
+            navigation: navigation,
+            jobId: get(job, 'id'),
+          })
+        }
+      />
+    </>
+  );
+};
+
 const JobListingScreen = props => {
+  const isFocused = useIsFocused();
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+  const [jobs, setJobs] = useState({
+    data: [],
+    pagination: {per_page: 10, current_page: 1},
+    filter: 'all',
+  });
+
+  const fetchJobs = (page = 1, filter) => {
+    const params = {
+      page: page,
+      limit: get(jobs, 'pagination.per_page'),
+      order: filter,
+    };
+    setLoading(true);
+    dispatch(getJobs(params))
+      .then(result => {
+        assign(jobs, {
+          data: get(result, 'data'),
+          pagination: get(result, 'meta.pagination'),
+        });
+        setJobs({...jobs});
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    isFocused && fetchJobs(1, get(jobs, 'filter'));
+  }, [isFocused]);
+
   return (
     <>
       <View className="flex flex-col bg-white">
+        <Loader loading={loading} />
         <View className=" basis-1/12 bg-red px-5 justify-center">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
         </View>
@@ -38,10 +102,36 @@ const JobListingScreen = props => {
 
         <View className="basis-10/12 ">
           <FlatList
-            data={[1, 2, 4, 5]}
+            data={get(jobs, 'data')}
             className="px-5"
             contentContainerStyle={{paddingBottom: 10}}
-            renderItem={({item}) => <JobCard item={item} />}
+            renderItem={({item}) => (
+              <JobCard
+                job={item}
+                navigation={props.navigation}
+                actions={<Actions navigation={props.navigation} job={item} />}
+              />
+            )}
+            keyExtractor={item => get(item, 'id')}
+            onEndReachedThreshold={0.3}
+            onEndReached={() => {
+              if (
+                get(jobs, 'pagination.current_page') <
+                get(jobs, 'pagination.total_pages')
+              ) {
+                fetchJobs(
+                  get(jobs, 'pagination.current_page') + 1,
+                  get(jobs, 'filter'),
+                );
+              }
+            }}
+            ListFooterComponent={
+              loading && !isEmpty(get(jobs, 'data')) ? (
+                <View className="h-20 bg-white">
+                  <Loader loading={loading} />
+                </View>
+              ) : null
+            }
           />
         </View>
       </View>
@@ -54,7 +144,11 @@ const JobListingScreen = props => {
           bottom: 0,
         }}
         className="bg-backgroundprimary"
-        onPress={() => props.navigation.navigate(ADD_JOB_SCREEN)}
+        onPress={() =>
+          props.navigation.navigate(ADD_JOB_SCREEN, {
+            navigation: props.navigation,
+          })
+        }
       />
     </>
   );
