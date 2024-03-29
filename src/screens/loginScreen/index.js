@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import {View, Text, Image} from 'react-native';
 import {useDispatch} from 'react-redux';
-import AuthValidator from '../../utilities/validators/AuthValidors';
 
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -10,12 +9,11 @@ import map from 'lodash/map';
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
-import RightArrowIcon from '../../../assets/common/rightArrow.svg';
-// import Icon from 'react-native-vector-icons/Feather';
 import {REGISTRATION_SCREEN} from '../../constants/routes';
-import { login } from '../../redux/actions/authAction';
+import {login} from '../../redux/actions/authAction';
 import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
 import Loader from '../../common/Loader';
+import AuthValidator from '../../utilities/validators/AuthValidors';
 
 const LoginScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -24,12 +22,12 @@ const LoginScreen = ({navigation}) => {
     email: {value: undefined, errorMessage: null},
     password: {value: undefined, errorMessage: null, secureText: true},
   });
-  const [registrationPending, setRegistrationPending] = useState(false)
+  const [registrationPending, setRegistrationPending] = useState(false);
 
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
-      ...get(formValues,key),
+      ...get(formValues, key),
       value,
       errorMessage: null,
     });
@@ -38,14 +36,13 @@ const LoginScreen = ({navigation}) => {
   };
 
   const onLogin = payload => {
-    console.log('payload  -->', payload);
     setLoading(true);
     dispatch(login(payload))
       .then(() => {
         setLoading(false);
       })
-      .catch((error) => {
-        if(get(error,'code')===1) setRegistrationPending(true)
+      .catch(error => {
+        if (get(error, 'code') === 1) setRegistrationPending(true);
         setLoading(false);
       });
   };
@@ -70,7 +67,7 @@ const LoginScreen = ({navigation}) => {
 
   return (
     <View className="bg-white h-full ">
-      {/* <Loader loading={loading} /> */}
+      <Loader loading={loading} />
       <View className="mx-4 flex flex-col">
         <View className=" basis-1/6  justify-center items-center">
           <Image source={LogoImage} resizeMode="cover" />
@@ -94,12 +91,14 @@ const LoginScreen = ({navigation}) => {
             <InputPrimary
               label="Password"
               errorMessage={get(formValues, 'password.errorMessage') || null}
-              rightIcon={get(formValues,'password.secureText') ? "eye-off":  "eye"}
+              rightIcon={
+                get(formValues, 'password.secureText') ? 'eye-off' : 'eye'
+              }
               onClickRightIcon={() => {
                 assign(get(formValues, 'password'), {
                   secureText: !get(formValues, 'password.secureText'),
                 });
-                setFormValues({...formValues})
+                setFormValues({...formValues});
               }}
               Props={{
                 value: get(formValues, 'password.value') || null,
@@ -132,7 +131,12 @@ const LoginScreen = ({navigation}) => {
           />
         </View>
       </View>
-      {registrationPending && <SuccessRegistration visible={registrationPending} navigation={navigation} />}
+      {registrationPending && (
+        <SuccessRegistration
+          visible={registrationPending}
+          navigation={navigation}
+        />
+      )}
     </View>
   );
 };

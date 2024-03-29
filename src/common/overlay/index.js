@@ -21,12 +21,11 @@ const Overlay = ({children, visible, toggle, footer}) => {
               <View className="w-8 h-1 rounded-full bg-textprimary" />
             </TouchableOpacity>
           </View>
-
-          <View className="px-4 py-5">
-            <ScrollView>{children}</ScrollView>
+          <View className=" py-5 h-5/6">
+            <ScrollView className="px-4">{children}</ScrollView>
           </View>
 
-          <View className="h-20  bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">
+          <View className="h-20 bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">
             {footer}
           </View>
         </View>

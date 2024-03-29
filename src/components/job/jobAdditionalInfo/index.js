@@ -1,5 +1,7 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
@@ -17,7 +19,18 @@ const JobAdditionalInfo = ({job, setJob}) => {
 
   return (
     <View>
-      <JobEntitySection label="Additional comments" onClickIcon={toggleModal}>
+      <JobEntitySection
+        label="Additional comments"
+        onClickIcon={toggleModal}
+        icon={
+          get(job, 'comments.value') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }>
         <View className="p-5">
           <Text>
             {get(job, 'comments.value')

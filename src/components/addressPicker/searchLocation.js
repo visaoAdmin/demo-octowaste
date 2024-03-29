@@ -1,5 +1,5 @@
 import React from 'react';
-import {TouchableOpacity, View, StyleSheet, ScrollView} from 'react-native';
+import {TouchableOpacity, View, StyleSheet} from 'react-native';
 import get from 'lodash/get';
 import Icon from 'react-native-vector-icons/Feather';
 import {GooglePlacesAutocomplete} from 'react-native-google-places-autocomplete';
@@ -18,7 +18,7 @@ const SearchLocation = props => {
   };
 
   return (
-    <View className="bg-backgroundprimary h-full">
+    <View className="bg-backgroundprimary h-full" >
       <GooglePlacesAutocomplete
         currentLocation={true}
         currentLocationLabel="you point"
@@ -29,21 +29,20 @@ const SearchLocation = props => {
             <Icon name="arrow-left" size={25} style={styles.backIcon} />
           </TouchableOpacity>
         )}
-        enableHighAccuracyLocation
         onPress={(data) => {
           onSearch(data);
         }}
         query={{
           key: 'AIzaSyBkI-06vKH5kXSORRkO_Rn6jFXGIwFMRcw',
           language: 'en',
+          keepResultsAfterBlur: true
         }}
         styles={{
           textInputContainer: styles.textInputContainer,
           textInput: styles.textInput,
           predefinedPlacesDescription: styles.predefinedPlacesDescription,
         }}
-        // keepResultsAfterBlur={true}
-        listViewDisplayed={false}
+        keepResultsAfterBlur={true}
       />
     </View>
   );

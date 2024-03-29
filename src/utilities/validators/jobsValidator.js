@@ -18,7 +18,21 @@ export default class JobValidator extends BaseValidator {
           phone: 'required|numeric|validate_phone',
           date: 'required',
           time: 'required',
-          pickup_address : 'required'
+          pickup_address: 'required',
+        };
+        break;
+      case 'job-item':
+        rules = {
+          item_type: 'required',
+          brand: 'required',
+          category: 'required',
+          package_type: 'required',
+          quantity: 'required|numeric',
+          weight: 'required|numeric',
+          width: 'required|numeric',
+          length: 'required|numeric',
+          height: 'required|numeric',
+          serial_number: 'required',
         };
         break;
       case 'person-contact':
@@ -42,7 +56,6 @@ export default class JobValidator extends BaseValidator {
           city: 'required',
         };
         break;
-       
     }
     return rules;
   }

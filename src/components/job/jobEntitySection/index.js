@@ -7,6 +7,7 @@ const JobEntitySection = ({
   icon,
   children,
   errorMessage,
+  isIcon = true,
 }) => {
   return (
     <View className="mb-7 space-y-2">
@@ -17,9 +18,11 @@ const JobEntitySection = ({
           <Text className="text-textprimary text-base font-medium">
             {label}
           </Text>
-          <TouchableOpacity onPress={onClickIcon} className=" px-1.5 py-2">
-            {icon ? icon : <PlusIcon />}
-          </TouchableOpacity>
+          {isIcon && (
+            <TouchableOpacity onPress={onClickIcon} className=" px-1.5 py-2">
+              {icon ? icon : <PlusIcon />}
+            </TouchableOpacity>
+          )}
         </View>
         <View className="">{children}</View>
       </View>

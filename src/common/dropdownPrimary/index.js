@@ -2,7 +2,7 @@ import {useState} from 'react';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
 
-const DropDownPrimary = ({label, list, value, onSelectValue}) => {
+const DropDownPrimary = ({label, list, value, onSelectValue, disabled=false}) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
   return (
@@ -17,78 +17,17 @@ const DropDownPrimary = ({label, list, value, onSelectValue}) => {
           zIndex: 999,
         }}
         visible={showDropDown}
-        showDropDown={() => setShowDropDown(true)}
+        showDropDown={() =>setShowDropDown(true)}
         onDismiss={() => setShowDropDown(false)}
         value={value}
         setValue={onSelectValue}
         list={list}
+        inputProps={{
+          disabled: disabled,
+        }}
       />
     </PaperProvider>
   );
 };
 
 export default DropDownPrimary;
-
-// const Test2 = () => {
-//   const [showDropDown, setShowDropDown] = useState(false);
-//   const [gender, setGender] = useState('');
-
-// const genderList = [
-//   {
-//     label: 'Male',
-//     value: 'male',
-//   },
-//   {
-//     label: 'Female',
-//     value: 'female',
-//   },
-//   {
-//     label: 'Others',
-//     value: 'others',
-//   },
-// ];
-
-//   return (
-//     <PaperProvider>
-//       <DropDown
-//         label={'Gender'}
-//         mode={'outlined'}
-//         dropDownStyle={{backgroundColor: 'red', position: 'absolute', top: 0}}
-//         visible={showDropDown}
-//         showDropDown={() => setShowDropDown(true)}
-//         onDismiss={() => setShowDropDown(false)}
-//         value={gender}
-//         setValue={setGender}
-//         list={genderList}
-//       />
-//     </PaperProvider>
-//   );
-// };
-// const Test = () => {
-//   const [visible, setVisible] = useState(false);
-
-//   const openMenu = () => setVisible(true);
-
-//   const closeMenu = () => setVisible(false);
-
-//   return (
-//     <PaperProvider>
-//       <Menu
-//         visible={visible}
-//         onDismiss={closeMenu}
-//         contentStyle={{backgroundColor: 'green'}}
-//         style={{position: 'absolute', top: 100}}
-//         anchorPosition="top"
-//         anchor={
-//           <TouchableOpacity onPress={openMenu}>
-//             <Text>Show menu</Text>
-//           </TouchableOpacity>
-//         }>
-//         <Menu.Item onPress={() => {}} title="Item 1" />
-//         <Menu.Item onPress={() => {}} title="Item 2" />
-//         <Divider />
-//         <Menu.Item onPress={() => {}} title="Item 3" />
-//       </Menu>
-//     </PaperProvider>
-//   );
-// };

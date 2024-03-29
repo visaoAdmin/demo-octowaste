@@ -1,16 +1,16 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 import AddressPicker from '../../addressPicker';
-import {extractAddress} from '../../../utilities/helpers';
+import {extractAddress, getAddress} from '../../../utilities/helpers';
 import JobValidator from '../../../utilities/validators/jobsValidator';
-
-import get from 'lodash/get';
-import assign from 'lodash/assign';
-import map from 'lodash/map';
 
 const JobPickUpAddress = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
@@ -24,6 +24,10 @@ const JobPickUpAddress = ({job, setJob}) => {
     postal_code: {value: undefined, errorMessage: null},
     suburb: {value: undefined, errorMessage: null},
     city: {value: undefined, errorMessage: null},
+    state: {value: undefined, errorMessage: null},
+    lat: {value: undefined, errorMessage: null},
+    lng: {value: undefined, errorMessage: null},
+    place_id: {value: undefined, errorMessage: null},
   });
 
   const onSuccess = location => {
@@ -33,7 +37,11 @@ const JobPickUpAddress = ({job, setJob}) => {
       address_2: {value: get(address, 'address_2'), errorMessage: null},
       postal_code: {value: get(address, 'postal_code'), errorMessage: null},
       suburb: {value: get(address, 'suburb'), errorMessage: null},
+      state: {value: get(address, 'state'), errorMessage: null},
       city: {value: get(address, 'city'), errorMessage: null},
+      lat: {value: get(address, 'lat'), errorMessage: null},
+      lng: {value: get(address, 'lng'), errorMessage: null},
+      place_id: {value: get(address, 'place_id'), errorMessage: null},
     });
     setFormValues({...formValues});
   };
@@ -64,20 +72,24 @@ const JobPickUpAddress = ({job, setJob}) => {
       setFormValues({...formValues});
       return;
     }
-    assign(job, {
-      pickup_address: payload,
+    assign(get(job, 'pickup_address'), {
+      value: payload,
+      errorMessage: null,
     });
     setJob({...job});
-    toggleModal()
+    toggleModal();
   };
 
   return (
     <View>
-      <JobEntitySection label="Pick-up address" onClickIcon={toggleModal}>
+      <JobEntitySection
+        label="Pick-up address"
+        onClickIcon={toggleModal}
+        errorMessage={get(job, 'pickup_address.errorMessage')}>
         <View className="p-5">
           <Text>
             {get(job, 'pickup_address.value')
-              ? get(job, 'pickup_address.value')
+              ? getAddress(get(job, 'pickup_address.value'))
               : 'Add your address details'}
           </Text>
         </View>
@@ -101,7 +113,7 @@ const JobPickUpAddress = ({job, setJob}) => {
           label={'Address 1'}
           errorMessage={get(formValues, 'address_1.errorMessage') || null}
           Props={{
-            key:"1",
+            key: '1',
             value: get(formValues, 'address_1.value') || null,
             onChangeText: text => {
               handleInput(text, 'address_1');
@@ -112,7 +124,7 @@ const JobPickUpAddress = ({job, setJob}) => {
           label={'Address 2'}
           errorMessage={get(formValues, 'address_2.errorMessage') || null}
           Props={{
-            key:"2",
+            key: '2',
             value: get(formValues, 'address_2.value') || null,
             onChangeText: text => {
               handleInput(text, 'address_2');
@@ -123,7 +135,7 @@ const JobPickUpAddress = ({job, setJob}) => {
           label={'Postal code'}
           errorMessage={get(formValues, 'postal_code.errorMessage') || null}
           Props={{
-            key:"3",
+            key: '3',
             value: get(formValues, 'postal_code.value') || null,
             onChangeText: text => {
               handleInput(text, 'postal_code');
@@ -134,7 +146,7 @@ const JobPickUpAddress = ({job, setJob}) => {
           label={'Suburb'}
           errorMessage={get(formValues, 'suburb.errorMessage') || null}
           Props={{
-            key:"4",
+            key: '4',
             value: get(formValues, 'suburb.value') || null,
             onChangeText: text => {
               handleInput(text, 'suburb');
@@ -145,7 +157,7 @@ const JobPickUpAddress = ({job, setJob}) => {
           label={'City'}
           errorMessage={get(formValues, 'city.errorMessage') || null}
           Props={{
-            key:"5",
+            key: '5',
             value: get(formValues, 'city.value') || null,
             onChangeText: text => {
               handleInput(text, 'city');

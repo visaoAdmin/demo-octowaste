@@ -1,5 +1,3 @@
-import {useState} from 'react';
-import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
@@ -17,7 +15,6 @@ const ChangePasswordForm = ({
   formValues,
   setFormValues,
 }) => {
-  
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
@@ -36,13 +33,11 @@ const ChangePasswordForm = ({
         [`${key}`]: get(obj, 'value'),
       }),
     );
-    console.log('check payload->',payload)
     let validatorObj = new AuthValidator().validate(
       payload,
       'change_password',
       payload,
     );
-    console.log('check validation-->',validatorObj)
     if (get(validatorObj, 'error')) {
       map(formValues, (obj, key) => {
         formValues[`${key}`].errorMessage = null;

@@ -73,8 +73,14 @@ const JobPoc = ({job, setJob}) => {
       setPersonContact({...personContact});
     } else {
       assign(job, {
-        ['name.value']: get(personContact, 'data.name.value'),
-        ['phone.value']: get(personContact, 'data.phone.value'),
+        name: {
+          value: get(personContact, 'data.name.value'),
+          errorMessage: null,
+        },
+        phone: {
+          value: get(personContact, 'data.phone.value'),
+          errorMessage: null,
+        },
       });
 
       setPersonContact({
@@ -91,6 +97,9 @@ const JobPoc = ({job, setJob}) => {
       <JobEntitySection
         label="Person of contact"
         onClickIcon={toggleModal}
+        errorMessage={
+          get(job, 'name.errorMessage') && 'The Person of contact are required.'
+        }
         icon={
           get(job, 'name.value') && (
             <Icon

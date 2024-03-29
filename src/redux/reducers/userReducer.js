@@ -33,11 +33,6 @@ export default function reduce(state = initializeState(), action) {
       };
 
     case 'persist/REHYDRATE':
-      console.log(
-        'in persist--9>',
-        get(action.payload, 'user.accessToken', null),
-        action.payload,
-      );
       const token = get(action.payload, 'user.accessToken', null);
       if (token) {
         axiosInstance.defaults.headers.common.authorization = token

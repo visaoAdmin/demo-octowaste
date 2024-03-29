@@ -1,12 +1,16 @@
 import get from 'lodash/get';
 import map from 'lodash/map';
 import assign from 'lodash/assign';
+import compact from 'lodash/compact';
+import pick from 'lodash/pick'
+import moment from 'moment';
 import JobValidator from './validators/jobsValidator';
 
 export const getitemsInitialValues = (edit, item) => {
   const itemInitialValue = {
     item_type: {
-      value: edit ? get(item, 'item_type') : undefined,
+      value: edit ? get(item, 'type') : undefined,
+      name: edit ? get(item, 'type_name','') : undefined,
       errorMessage: null,
     },
     brand: {value: edit ? get(item, 'brand') : undefined, errorMessage: null},
@@ -15,19 +19,40 @@ export const getitemsInitialValues = (edit, item) => {
       errorMessage: null,
     },
     quantity: {
-      value: edit ? get(item, 'quantity') : undefined,
+      value: edit ? get(item, 'qty') : '',
       errorMessage: null,
     },
     package_type: {
-      value: edit ? get(item, 'package_type') : undefined,
+      value: edit ? get(item, 'packaging_type') : undefined,
       errorMessage: null,
     },
-    width: {value: edit ? get(item, 'width') : undefined, errorMessage: null},
-    height: {value: edit ? get(item, 'height') : undefined, errorMessage: null},
-    length: {value: edit ? get(item, 'length') : undefined, errorMessage: null},
-    serial_number: {
-      value: edit ? get(item, 'serial_number') : undefined,
+    dimension: {
+      value: edit ? get(item, 'package_dimension.size') : ['', '', ''],
       errorMessage: null,
+      show: true,
+      unit: edit ? get(item, 'package_dimension,unit') : 1,
+    },
+    weight: {
+      value: edit ? get(item, 'weight.value') : '',
+      errorMessage: null,
+      unit: edit ? get(item, 'weight.unit') : 1,
+    },
+    width: {
+      value: edit ? get(item, 'package_dimension.size.0') : '',
+      errorMessage: null,
+    },
+    height: {
+      value: edit ? get(item, 'package_dimension.size.1') : '',
+      errorMessage: null,
+    },
+    length: {
+      value: edit ? get(item, 'package_dimension.size.2') : '',
+      errorMessage: null,
+    },
+    serial_number: {
+      value: edit ? get(item, 'serial_no') : [''],
+      errorMessage: null,
+      show: true,
     },
   };
   return itemInitialValue;
@@ -83,4 +108,153 @@ export const validatejobStep2 = (job, setJob) => {
     setJob({...job});
   }
   return isError;
+};
+
+export const validatejobitem = (formValues, setFormValues) => {
+  let payload = {};
+  console;
+  map(get(formValues, 'data'), (obj, key) => {
+    if (key === 'serial_number') {
+      assign(payload, {
+        [`${key}`]: compact(get(obj, 'value')),
+      });
+      return;
+    }
+    assign(payload, {
+      [`${key}`]: get(obj, 'value'),
+    });
+  });
+
+  let validatorObj = new JobValidator().validate(payload, 'job-item', payload);
+  let isError = false;
+  if (get(validatorObj, 'error')) {
+    isError = true;
+
+    map(get(formValues, 'data'), (obj, key) => {
+      get(formValues, 'data')[`${key}`].errorMessage = null;
+    });
+    map(get(validatorObj, 'errorMessage'), (message, index) => {
+      get(formValues, 'data')[`${index}`].errorMessage = message[0];
+    });
+    setFormValues({...formValues});
+  }
+
+  return isError;
+};
+
+export const getItemPayload = item => {
+  return {
+    type: get(item, 'item_type.value'),
+    type_name: get(item, 'item_type.name'),
+    serial_no: get(item, 'serial_number.value'),
+    brand: get(item, 'brand.value'),
+    category: get(item, 'category.value'),
+    packaging_type: get(item, 'package_type.value'),
+    qty: get(item, 'quantity.value'),
+    weight: {
+      unit: get(item, 'weight.unit'),
+      value: get(item, 'weight.value'),
+    },
+    package_dimension: {
+      unit: get(item, 'dimension.unit'),
+      size: get(item, 'dimension.value'),
+    },
+  };
+};
+
+export const getJobStep1Payload = job => {
+  return {
+    price: get(job, 'price.value'),
+    items: get(job, 'items.value'),
+  };
+};
+export const getJobStep2Payload = job => {
+  const pickupAddress ={}
+  const dropOffAddress ={}
+   map(get(job,'pickup_address.value'),(value,key)=>{
+    pickupAddress[key] = value
+  })
+   map(get(job,'drop_off_address.value'),(value,key)=>{
+    dropOffAddress[key] = value
+  })
+  return {
+    ...pick(pickupAddress,['place_id','suburb','postal_code','state','lat','lng']),
+    pick_up_address : pickupAddress,
+    drop_of_address : dropOffAddress,
+    contact_person_details : {
+      name : get(job,'name.value'),
+      phone : get(job,'phone.value')
+    },
+    pickup_date : moment(`${get(job,'date.value')} ${get(job,'time.value')}`).format('YYYY-MM-DD HH:mm:ss')
+  };
+};
+
+export const jobDetailsPayload = {
+  price: 12,
+  items: [
+    {
+      type: 2,
+      serial_no: ['123', '456'],
+      brand: 'brand',
+      category: 'category',
+      packaging_type: 'category',
+      qty: 2,
+      weight: {
+        unit: 2,
+        value: 30,
+      },
+      package_dimension: {
+        unit: 1,
+        size: [12, 12, 12],
+      },
+    },
+    {
+      type: 1,
+      serial_no: ['123', '456'],
+      brand: 'brand',
+      category: 'category',
+      packaging_type: 'category',
+      qty: 2,
+      weight: {
+        unit: 2,
+        value: 30,
+      },
+      package_dimension: {
+        unit: 1,
+        size: [12, 12, 12],
+      },
+    },
+  ],
+  place_id: '123321213',
+  suburb: 'SYDNEY',
+  postal_code: '67543876',
+  state: 'NSW',
+  lat: '51.44',
+  lng: '51.67',
+  pick_up_address: {
+    address_1: 'hose no',
+    address_2: 'street',
+    place_id: '123321213',
+    suburb: 'SYDNEY',
+    postal_code: '67543876',
+    state: 'NSW',
+    lat: '51.44',
+    lng: '51.67',
+  },
+  drop_of_address: {
+    address_1: 'hose no',
+    address_2: 'street',
+    place_id: '123321213',
+    suburb: 'SYDNEY',
+    postal_code: '67543876',
+    state: 'NSW',
+    lat: '51.44',
+    lng: '51.67',
+  },
+  contact_person_details: {
+    name: 'Nikhil',
+    phone: '9123312213',
+  },
+  comments:
+    'The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural ',
 };

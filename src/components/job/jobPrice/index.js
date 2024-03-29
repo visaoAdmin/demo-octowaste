@@ -4,6 +4,8 @@ import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 
 import get from 'lodash/get'
 import assign from 'lodash/assign'
@@ -22,7 +24,17 @@ const JobPrice = ({job, setJob}) => {
       <JobEntitySection
         label="Price (AUD)"
         onClickIcon={toggleModal}
-        errorMessage={get(job, 'price.errorMessage')}>
+        errorMessage={get(job, 'price.errorMessage')}
+        icon={
+          get(job, 'price.value') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }
+        >
         <View className="p-4">
           <Text>
             {get(job, 'price.value')
@@ -42,6 +54,7 @@ const JobPrice = ({job, setJob}) => {
             onClick={() => {
               assign(get(job, 'price'), {
                 value: parseInt(price),
+                errorMessage : null
               });
               setJob({...job});
               setVisible(false);
