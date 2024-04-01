@@ -8,7 +8,7 @@ import get from 'lodash/get';
 import isEmpty from 'lodash/isEmpty';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
-import omit from 'lodash/omit'
+import omit from 'lodash/omit';
 
 import {COLOR_TERTIARY_LIGHT} from '../../styles/style-constants';
 import Loader from '../../common/Loader';
@@ -16,8 +16,8 @@ import {getUsers} from '../../redux/actions/userAction';
 import Action from '../../common/action';
 import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 import UserCard from '../../components/userCard';
-import { userFilters } from '../../utilities/user';
-
+import {userFilters} from '../../utilities/user';
+import Users from '../../../assets/common/users.svg';
 
 const FilterChip = ({selected, label, value, onClick}) => {
   return (
@@ -53,6 +53,15 @@ const SeekerActions = ({navigation, job}) => {
   );
 };
 
+const EmptyList = () => {
+  return (
+    <View className="justify-center items-center h-full flex-1">
+      <Users />
+      <Text className="text-3xl text-textprimary">No users</Text>
+    </View>
+  );
+};
+
 const AdminActions = ({navigation, job}) => {
   return (
     <>
@@ -78,7 +87,7 @@ const UserListingScreen = props => {
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const [users, setUsers] = useState({
     data: [],
-    pagination: {per_page: 3, current_page: 1},
+    pagination: {per_page: 5, current_page: 1},
     status: 0,
   });
 
@@ -88,21 +97,19 @@ const UserListingScreen = props => {
       limit: get(users, 'pagination.per_page'),
       status: status,
     };
-    if(status===2){
-      params = omit(params,['status'])
+    if (status === 2) {
+      params = omit(params, ['status']);
     }
     setLoading(true);
     dispatch(getUsers(params))
       .then(result => {
         assign(users, {
-          data: page === 1
-          ? get(result, 'data')
-          : [
-              ...get(users, 'data', []),
-              ...get(result, 'data'),
-            ],
+          data:
+            page === 1
+              ? get(result, 'data')
+              : [...get(users, 'data', []), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
-          status : status
+          status: status,
         });
         setUsers({...users});
         setLoading(false);
@@ -116,18 +123,25 @@ const UserListingScreen = props => {
   };
 
   const onChangeFilter = val => {
-    setInitialLoader(true)
-    fetchUsers(1, val)
+    setInitialLoader(true);
+    assign(users, {
+      data: [],
+    });
+    fetchUsers(1, val);
   };
 
+  const onRefresh=()=>{
+    fetchUsers(1, get(users, 'status'))
+  }
+
   useEffect(() => {
-    isFocused && fetchUsers(1, get(users, 'status'));
+    isFocused && onRefresh();
   }, [isFocused]);
 
   return (
     <>
       <View className="flex flex-col bg-white">
-       {initialLoader &&  <Loader loading={loading} /> }
+        {initialLoader && <Loader loading={loading} />}
         <View className=" basis-1/12 bg-red px-5 justify-center">
           <Text className="text-2xl font-normal text-label">Users</Text>
         </View>
@@ -146,44 +160,48 @@ const UserListingScreen = props => {
         </View>
 
         <View className="basis-10/12 ">
-          <FlatList
-            data={get(users, 'data')}
-            className="px-5"
-            contentContainerStyle={{paddingBottom: 10}}
-            renderItem={({item}) => (
-              <UserCard
-                user={item}
-                navigation={props.navigation}
-                actions={
-                  role === 1 ? (
-                    <AdminActions navigation={props.navigation} job={item} />
-                  ) : (
-                    <SeekerActions navigation={props.navigation} job={item} />
-                  )
+          {get(users, 'data').length > 0 ? (
+            <FlatList
+              data={get(users, 'data')}
+              className="px-5"
+              contentContainerStyle={{paddingBottom: 10}}
+              renderItem={({item}) => (
+                <UserCard
+                  user={item}
+                  navigation={props.navigation}
+                  actions={
+                    role === 1 ? (
+                      <AdminActions navigation={props.navigation} job={item} />
+                    ) : (
+                      <SeekerActions navigation={props.navigation} job={item} />
+                    )
+                  }
+                  onRefresh={onRefresh}
+                />
+              )}
+              keyExtractor={item => get(item, 'id')}
+              onEndReached={() => {
+                if (
+                  get(users, 'pagination.current_page') <
+                  get(users, 'pagination.total_pages') - 1
+                ) {
+                  fetchUsers(
+                    get(users, 'pagination.current_page') + 1,
+                    get(users, 'status'),
+                  );
                 }
-              />
-            )}
-            keyExtractor={item => get(item, 'id')}
-            // onEndReachedThreshold={0.9}
-            onEndReached={() => {
-              if (
-                get(users, 'pagination.current_page') <
-                get(users, 'pagination.total_pages')-1
-              ) {
-                fetchUsers(
-                  get(users, 'pagination.current_page') + 1,
-                  get(users, 'status'),
-                );
+              }}
+              ListFooterComponent={
+                loading && !isEmpty(get(users, 'data')) ? (
+                  <View className="h-20 bg-white">
+                    <Loader loading={loading} />
+                  </View>
+                ) : null
               }
-            }}
-            ListFooterComponent={
-              loading && !isEmpty(get(users, 'data')) ? (
-                <View className="h-20 bg-white">
-                  <Loader loading={loading} />
-                </View>
-              ) : null
-            }
-          />
+            />
+          ) : (
+            <EmptyList />
+          )}
         </View>
       </View>
     </>

@@ -44,6 +44,10 @@ const JobDetailsScreen = ({route}) => {
             unit: get(item, 'weight.unit.value'),
           },
           serial_number: get(item, 'serial_no'),
+          package_dimension: {
+            size: get(item, 'package_dimension.size'),
+            unit: get(item, 'package_dimension.unit.value'),
+          },
         }));
         assign(jobDetails, {
           data: result,

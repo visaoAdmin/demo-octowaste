@@ -2,15 +2,16 @@ import get from 'lodash/get';
 import map from 'lodash/map';
 import assign from 'lodash/assign';
 import compact from 'lodash/compact';
-import pick from 'lodash/pick'
+import pick from 'lodash/pick';
 import moment from 'moment';
+import find from 'lodash/find'
 import JobValidator from './validators/jobsValidator';
 
 export const getitemsInitialValues = (edit, item) => {
   const itemInitialValue = {
     item_type: {
       value: edit ? get(item, 'type') : undefined,
-      name: edit ? get(item, 'type_name','') : undefined,
+      name: edit ? get(item, 'type_name', '') : undefined,
       errorMessage: null,
     },
     brand: {value: edit ? get(item, 'brand') : undefined, errorMessage: null},
@@ -30,7 +31,7 @@ export const getitemsInitialValues = (edit, item) => {
       value: edit ? get(item, 'package_dimension.size') : ['', '', ''],
       errorMessage: null,
       show: true,
-      unit: edit ? get(item, 'package_dimension,unit') : 1,
+      unit: edit ? get(item, 'package_dimension.unit') : 1,
     },
     weight: {
       value: edit ? get(item, 'weight.value') : '',
@@ -113,7 +114,7 @@ export const validatejobStep2 = (job, setJob) => {
 export const validatejobitem = (formValues, setFormValues) => {
   let payload = {};
   console;
-  map(get(formValues, 'data'), (obj, key) => {
+  map(formValues, (obj, key) => {
     if (key === 'serial_number') {
       assign(payload, {
         [`${key}`]: compact(get(obj, 'value')),
@@ -124,17 +125,16 @@ export const validatejobitem = (formValues, setFormValues) => {
       [`${key}`]: get(obj, 'value'),
     });
   });
-
   let validatorObj = new JobValidator().validate(payload, 'job-item', payload);
   let isError = false;
   if (get(validatorObj, 'error')) {
     isError = true;
 
     map(get(formValues, 'data'), (obj, key) => {
-      get(formValues, 'data')[`${key}`].errorMessage = null;
+      formValues[`${key}`].errorMessage = null;
     });
     map(get(validatorObj, 'errorMessage'), (message, index) => {
-      get(formValues, 'data')[`${index}`].errorMessage = message[0];
+      formValues[`${index}`].errorMessage = message[0];
     });
     setFormValues({...formValues});
   }
@@ -169,23 +169,32 @@ export const getJobStep1Payload = job => {
   };
 };
 export const getJobStep2Payload = job => {
-  const pickupAddress ={}
-  const dropOffAddress ={}
-   map(get(job,'pickup_address.value'),(value,key)=>{
-    pickupAddress[key] = value
-  })
-   map(get(job,'drop_off_address.value'),(value,key)=>{
-    dropOffAddress[key] = value
-  })
+  const pickupAddress = {};
+  const dropOffAddress = {};
+  map(get(job, 'pickup_address.value'), (value, key) => {
+    pickupAddress[key] = value;
+  });
+  map(get(job, 'drop_off_address.value'), (value, key) => {
+    dropOffAddress[key] = value;
+  });
   return {
-    ...pick(pickupAddress,['place_id','suburb','postal_code','state','lat','lng']),
-    pick_up_address : pickupAddress,
-    drop_of_address : dropOffAddress,
-    contact_person_details : {
-      name : get(job,'name.value'),
-      phone : get(job,'phone.value')
+    ...pick(pickupAddress, [
+      'place_id',
+      'suburb',
+      'postal_code',
+      'state',
+      'lat',
+      'lng',
+    ]),
+    pick_up_address: pickupAddress,
+    drop_of_address: dropOffAddress,
+    contact_person_details: {
+      name: get(job, 'name.value'),
+      phone: get(job, 'phone.value'),
     },
-    pickup_date : moment(`${get(job,'date.value')} ${get(job,'time.value')}`).format('YYYY-MM-DD HH:mm:ss')
+    pickup_date: moment(
+      `${get(job, 'date.value')} ${get(job, 'time.value')}`,
+    ).format('YYYY-MM-DD HH:mm:ss'),
   };
 };
 
@@ -207,3 +216,22 @@ export const jobFilters = [
     value: 0,
   },
 ];
+
+export const getDimensionUnitName = (
+  dimensionsUnits,
+  selectedDimensionsUnit,
+) => {
+  const selectedDimension = find(
+    dimensionsUnits,
+    unit => get(unit, 'value') === selectedDimensionsUnit,
+  );
+  return get(selectedDimension, 'name');
+};
+
+export const getWeightUnitName = (weightUnits, selectedWeightUnit) => {
+  const selectedWeight = find(
+    weightUnits,
+    unit => get(unit, 'value') === selectedWeightUnit,
+  );
+  return get(selectedWeight, 'name');
+};

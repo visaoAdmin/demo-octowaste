@@ -9,3 +9,4 @@ export const BUSINESS_PROFILE = '/business-profile'
 export const JOBS_CONFIG = '/jobs/config'
 export const JOBS = '/jobs'
 export const USERS = '/users'
+export const USERS_STATUS = "/users-status"

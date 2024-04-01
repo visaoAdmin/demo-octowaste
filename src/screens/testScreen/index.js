@@ -26,7 +26,6 @@ const TestScreen = () => {
       <DropDownPrimary
           list={items}
           label={'select item type'}
-          onSelectValue={val =>console.log('onclick value-->',val)}
         />
         {/* <PaperProvider> */}
         <AddressPicker />

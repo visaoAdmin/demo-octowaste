@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {StyleSheet} from 'react-native';
+import {StyleSheet, Text} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
 import {COLOR_PRIMARY,COLOR_BACKGROUND_PRIMARY,theme} from '../../styles/style-constants';
@@ -10,6 +10,7 @@ const DropDownPrimary = ({
   value,
   onSelectValue,
   disabled = false,
+  errorMessage
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
@@ -36,6 +37,7 @@ const DropDownPrimary = ({
         setValue={onSelectValue}
         list={list}
       />
+       <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
     </PaperProvider>
   );
 };

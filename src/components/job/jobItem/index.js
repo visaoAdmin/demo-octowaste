@@ -1,60 +1,64 @@
 import {useCallback, useEffect, useState} from 'react';
+import {useDispatch} from 'react-redux';
 import {View, Text, FlatList} from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import pullAt from 'lodash/pullAt';
+import map from 'lodash/map';
 
 import JobEntitySection from '../jobEntitySection';
-import {getitemsInitialValues} from '../../../utilities/jobs';
-import {validatejobitem, getItemPayload} from '../../../utilities/jobs';
-import AddItem from '../../forms/job/itemForm';
+import AddItem from '../../forms/job/addItem';
+import Overlay from '../../../common/overlay';
+import {getJobsConfig} from '../../../redux/actions/jobAction';
+import Loader from '../../../common/Loader';
 
 const JobItem = ({job, setJob}) => {
-  const isFocused = useIsFocused();
-  const [formValues, setFormValues] = useState({
-    data: {},
+  const dispatch = useDispatch();
+
+  const [itemModal, setItemModal] = useState({
     visible: false,
     edit: false,
     editIndex: 0,
+    data: {},
+  });
+  const [loading, setLoading] = useState(false);
+  const [jobConfig, setJobConfig] = useState({
+    itemType: [],
+    weightUnits: [],
+    dimensionsUnits: [],
   });
 
-  const toggleModal = () => {
-    assign(formValues, {
-      data: getitemsInitialValues(false, {}),
-      visible: !get(formValues, 'visible'),
+  const toggleModal = (edit = false) => {
+    assign(itemModal, {
+      visible: !get(itemModal, 'visible'),
+      edit: edit,
     });
-
-    setFormValues({...formValues});
+    setItemModal({...itemModal});
   };
 
-  const onSaveItem = () => {
-    const isValidationfailed = validatejobitem(formValues, setFormValues);
-    if (!isValidationfailed) {
-      const payload = getItemPayload(get(formValues, 'data'));
-      if (get(formValues, 'edit')) {
-        assign(get(job, 'items.value'), {
-          [get(formValues, 'editIndex')]: payload,
-        });
-      } else {
-        job.items.value.push(payload);
-      }
-      setJob({...job});
-      toggleModal();
+  const onSuccess = value => {
+    if (get(itemModal, 'edit')) {
+      assign(get(job, 'items.value'), {
+        [get(itemModal, 'editIndex')]: value,
+      });
+    } else {
+      job.items.value.push(value);
     }
+    setJob({...job});
+    toggleModal();
   };
 
   const onEdit = index => {
     const currentItem = get(job, 'items.value')[index];
-    assign(formValues, {
-      data: getitemsInitialValues(true, currentItem),
+    assign(itemModal, {
       visible: true,
       edit: true,
       editIndex: index,
+      data: currentItem,
     });
-    setFormValues({...formValues});
+    setItemModal({...itemModal});
   };
 
   const renderJobItems = useCallback(
@@ -94,20 +98,44 @@ const JobItem = ({job, setJob}) => {
     [get(job, 'items.value', []).length],
   );
 
-  useEffect(() => {
-    if (isFocused) {
-      assign(formValues, {
-        data: getitemsInitialValues(false, {}),
+  const fetchJobsConfig = () => {
+    setLoading(true);
+    dispatch(getJobsConfig())
+      .then(result => {
+        assign(jobConfig, {
+          itemType: map(get(result, 'item_types'), (item, key) => ({
+            ...item,
+            label: get(item, 'name'),
+            key: key,
+          })),
+          weightUnits: map(get(result, 'weight_units'), (item, key) => ({
+            ...item,
+            key: key,
+            label: get(item, 'name'),
+          })),
+          dimensionsUnits: map(get(result, 'dimensions_units'), item => ({
+            ...item,
+            label: get(item, 'name'),
+          })),
+        });
+        setJobConfig({...jobConfig});
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
       });
-      setFormValues({...formValues});
-    }
-  }, [isFocused]);
+  };
+
+  useEffect(() => {
+    fetchJobsConfig();
+  }, []);
 
   return (
     <View>
+      <Loader loading={loading} />
       <JobEntitySection
         label="Items"
-        onClickIcon={toggleModal}
+        onClickIcon={() => toggleModal()}
         errorMessage={get(job, 'items.errorMessage')}>
         {get(job, 'items.value', []).length > 0 ? (
           <FlatList
@@ -122,14 +150,17 @@ const JobItem = ({job, setJob}) => {
         )}
       </JobEntitySection>
 
-      {get(formValues, 'visible') && (
-        <AddItem
-          formValues={formValues}
-          setFormValues={setFormValues}
-          toggleModal={toggleModal}
-          onSaveItem={onSaveItem}
-          lable="Add item details"
-        />
+      {get(itemModal, 'visible') && (
+        <Overlay visible={get(itemModal, 'visible')} toggle={toggleModal}>
+          <AddItem
+            toggleModal={toggleModal}
+            lable="Add item details"
+            jobConfig={jobConfig}
+            onSuccess={onSuccess}
+            itemModal={itemModal}
+            footer
+          />
+        </Overlay>
       )}
     </View>
   );

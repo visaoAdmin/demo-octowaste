@@ -1,5 +1,3 @@
-import {useEffect, useState} from 'react';
-import {useDispatch} from 'react-redux';
 import {View, Text, TouchableOpacity} from 'react-native';
 
 import get from 'lodash/get';
@@ -8,86 +6,47 @@ import find from 'lodash/find';
 import map from 'lodash/map';
 import pullAt from 'lodash/pullAt';
 
-import Overlay from '../../../../common/overlay';
 import InputPrimary from '../../../../common/inputPrimary';
 import ButtonPrimary from '../../../../common/buttonPrimary';
 import DropDownPrimary from '../../../../common/dropdownPrimary';
 import PlusIcon from '../../../../../assets/icons/common/plus.svg';
+import {
+  getDimensionUnitName,
+  getWeightUnitName,
+} from '../../../../utilities/jobs';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import MenuPrimary from '../../../../common/menuPrimary';
-import {getJobsConfig} from '../../../../redux/actions/jobAction';
-import Loader from '../../../../common/Loader';
+import {validatejobitem} from '../../../../utilities/jobs';
+import {getItemPayload} from '../../../../utilities/jobs';
+import {useState} from 'react';
+import {getitemsInitialValues} from '../../../../utilities/jobs';
 
 const AddItem = ({
-  formValues,
-  setFormValues,
-  toggleModal,
-  onSaveItem,
   type = 'add',
   label,
+  jobConfig,
+  itemModal,
+  toggleModal,
+  onSuccess,
+  footer,
 }) => {
-  const dispatch = useDispatch();
   const isDisabled = type === 'view';
+
+
+  const [formValues, setFormValues] = useState(
+    getitemsInitialValues(get(itemModal, 'edit'), get(itemModal, 'data')),
+  );
+
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
-      ...get(formValues, `data.${key}`),
+      ...get(formValues, `${key}`),
       value,
       errorMessage: null,
     });
-    get(formValues, 'data')[`${key}`] = obj;
+    formValues[`${key}`] = obj;
     setFormValues({...formValues});
-  };
-
-  const [loading, setLoading] = useState(false);
-  const [jobConfig, setJobConfig] = useState({
-    itemType: [],
-    weightUnits: [],
-    dimensionsUnits: [],
-  });
-
-  const fetchJobsConfig = () => {
-    setLoading(true);
-    dispatch(getJobsConfig())
-      .then(result => {
-        assign(jobConfig, {
-          itemType: map(get(result, 'item_types'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            key: key,
-          })),
-          weightUnits: map(get(result, 'weight_units'), (item, key) => ({
-            ...item,
-            key: key,
-          })),
-          dimensionsUnits: map(get(result, 'dimensions_units'), item => ({
-            ...item,
-            label: get(item, 'name'),
-          })),
-        });
-        setJobConfig({...jobConfig});
-
-        setLoading(false);
-      })
-      .catch(() => {
-        setLoading(false);
-      });
-  };
-
-  const getDimensionUnitName = () => {
-    const selectedDimension = find(
-      get(jobConfig, 'dimensionsUnits'),
-      unit => get(unit, 'value') === get(formValues, 'data.dimension.unit'),
-    );
-    return get(selectedDimension, 'name');
-  };
-
-  const getWeightUnitName = () => {
-    const selectedWeight = find(
-      get(jobConfig, 'weightUnits'),
-      unit => get(unit, 'value') === get(formValues, 'data.weight.unit'),
-    );
-    return get(selectedWeight, 'name');
   };
 
   const onSelectDropDownValue = (val, key) => {
@@ -96,15 +55,16 @@ const AddItem = ({
         get(jobConfig, 'itemType'),
         item => get(item, 'value') === val,
       );
-      assign(get(formValues, `data.${key}`), {
+      assign(get(formValues, `${key}`), {
         value: val,
         name: get(selectedItemType, 'label'),
+        errorMessage: null,
       });
-      assign(get(formValues, `data.serial_number`), {
+      assign(get(formValues, `serial_number`), {
         show: get(selectedItemType, 'has_serial_number'),
         value: [''],
       });
-      assign(get(formValues, `data.dimension`), {
+      assign(get(formValues, `dimension`), {
         show: get(selectedItemType, 'has_size'),
         value: ['', '', ''],
       });
@@ -112,49 +72,43 @@ const AddItem = ({
     setFormValues({...formValues});
   };
 
-  useEffect(() => {
-    fetchJobsConfig();
-  }, []);
+  const onSaveItem = () => {
+    const isValidationfailed = validatejobitem(formValues, setFormValues);
+    if (!isValidationfailed) {
+      onSuccess(getItemPayload(formValues));
+    }
+  };
+
 
   return (
-    <Overlay
-      visible={get(formValues, 'visible')}
-      toggle={toggleModal}
-      footer={
-        <ButtonPrimary
-          title={type === 'add' ? 'Save' : 'Close'}
-          type="primary"
-          extraProps={{className: 'w-full'}}
-          onClick={type === 'add' ? onSaveItem : toggleModal}
-        />
-      }>
-      <Loader loading={loading} />
+    <>
       <View className="mb-3">
         <Text className="text-textprimary text-lg">{label}</Text>
       </View>
       <View className="space-y-3 ">
-        <View style={{zIndex: 1000}}>
+        {/* <View style={{zIndex: 1000}}>
           <MenuPrimary
             label={<Text>down arrow</Text>}
             menuItems={get(jobConfig, 'dimensionsUnits', [])}
             onSelectValue={val => console.log('check menu value-->', val)}
           />
-        </View>
+        </View> */}
         <View style={{zIndex: 999}}>
           <DropDownPrimary
             list={get(jobConfig, 'itemType', [])}
             label={'select item type'}
-            value={get(formValues, 'data.item_type.value')}
+            value={get(formValues, 'item_type.value')}
             onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
             disabled={true}
+            errorMessage={get(formValues, 'item_type.errorMessage', null)}
           />
         </View>
         <InputPrimary
           label={'Brand'}
-          errorMessage={get(formValues, 'data.brand.errorMessage') || null}
+          errorMessage={get(formValues, 'brand.errorMessage', null)}
           Props={{
             disabled: isDisabled,
-            value: get(formValues, 'data.brand.value') || null,
+            value: get(formValues, 'brand.value', null),
             onChangeText: text => {
               handleInput(text, 'brand');
             },
@@ -162,10 +116,10 @@ const AddItem = ({
         />
         <InputPrimary
           label={'Category'}
-          errorMessage={get(formValues, 'data.category.errorMessage') || null}
+          errorMessage={get(formValues, 'category.errorMessage', null)}
           Props={{
             disabled: isDisabled,
-            value: get(formValues, 'data.category.value') || null,
+            value: get(formValues, 'category.value', null),
             onChangeText: text => {
               handleInput(text, 'category');
             },
@@ -173,12 +127,10 @@ const AddItem = ({
         />
         <InputPrimary
           label={'Package Type'}
-          errorMessage={
-            get(formValues, 'data.package_type.errorMessage') || null
-          }
+          errorMessage={get(formValues, 'package_type.errorMessage', null)}
           Props={{
             disabled: isDisabled,
-            value: get(formValues, 'data.package_type.value') || null,
+            value: get(formValues, 'package_type.value', null),
             onChangeText: text => {
               handleInput(text, 'package_type');
             },
@@ -186,65 +138,79 @@ const AddItem = ({
         />
         <InputPrimary
           label={'Quantity'}
-          errorMessage={get(formValues, 'data.quantity.errorMessage') || null}
+          errorMessage={get(formValues, 'quantity.errorMessage', null)}
           Props={{
             disabled: isDisabled,
             keyboardType: 'numeric',
-            value:
-              get(formValues, 'data.quantity.value', '').toString() || null,
+            value: get(formValues, 'quantity.value', '').toString(),
             onChangeText: text => {
               handleInput(text, 'quantity');
             },
           }}
         />
-        <View className="flex-row space-x-4">
+        <View className="flex-row space-x-4 items-center">
           <Text className="text-sm font-normal text-label">
             Package weight :
           </Text>
-          <View className="flex-row space-x-2">
+          <View className="flex-row space-x-2 items-center">
             <Text className="text-sm font-normal text-label">
-              {getWeightUnitName()}
+              {getWeightUnitName(
+                get(jobConfig, 'weightUnits'),
+                get(formValues, 'weight.unit'),
+              )}
             </Text>
             <View style={{zIndex: 1000}}>
               <MenuPrimary
-                label={<Text>down arrow</Text>}
-                menuItems={get(jobConfig, 'dimensionsUnits', [])}
-                onSelectValue={val => console.log('check menu value-->', val)}
+                label={<Icon name="arrow-drop-down" size={40} />}
+                menuItems={get(jobConfig, 'weightUnits', [])}
+                onSelectValue={val => {
+                  assign(get(formValues, 'weight'), {
+                    unit: val,
+                  });
+                  setFormValues({...formValues});
+                }}
               />
             </View>
           </View>
         </View>
         <InputPrimary
           label={'Weight'}
-          errorMessage={get(formValues, 'data.weight.errorMessage') || null}
+          errorMessage={get(formValues, 'weight.errorMessage', null)}
           Props={{
             disabled: isDisabled,
             keyboardType: 'numeric',
-            value: String(get(formValues, 'data.weight.value')) || null,
+            value: String(get(formValues, 'weight.value', '')),
             onChangeText: text => {
               handleInput(text, 'weight');
             },
           }}
         />
 
-        {get(formValues, 'data.dimension.show') && (
+        {get(formValues, 'dimension.show') && (
           <>
-            <View className="flex-row space-x-4">
+            <View className="flex-row space-x-4 items-center">
               <Text className="text-sm font-normal text-label">
                 Package dimensions :
               </Text>
-              <View className="flex-row space-x-2">
-                <Text className="text-sm font-normal text-label">
-                  {getDimensionUnitName()}
+              <View className="flex-row space-x-2 items-center">
+                <Text className="text-sm font-normal text-label items-center justify-center">
+                  {getDimensionUnitName(
+                    get(jobConfig, 'dimensionsUnits'),
+                    get(formValues, 'dimension.unit'),
+                  )}
                 </Text>
-                <MenuPrimary
-                  label={
-                    // <AntIcon name="caretdown" size={20} onPress={() => {}} />
-                    <Text>down arrow</Text>
-                  }
-                  menuItems={get(jobConfig, 'dimensionsUnits', [])}
-                  onSelectValue={val => console.log('check menu value-->', val)}
-                />
+                <View style={{zIndex: 1000}}>
+                  <MenuPrimary
+                    label={<Icon name="arrow-drop-down" size={40} />}
+                    menuItems={get(jobConfig, 'dimensionsUnits', [])}
+                    onSelectValue={val => {
+                      assign(get(formValues, 'dimension'), {
+                        unit: val,
+                      });
+                      setFormValues({...formValues});
+                    }}
+                  />
+                </View>
               </View>
             </View>
 
@@ -252,18 +218,16 @@ const AddItem = ({
               <View className="basis-1/3 p-1">
                 <InputPrimary
                   label={'Width'}
-                  errorMessage={
-                    get(formValues, 'data.width.errorMessage') || null
-                  }
+                  errorMessage={get(formValues, 'width.errorMessage', null)}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
                       String(
-                        get(get(formValues, 'data.dimension.value', []), '0'),
+                        get(get(formValues, 'dimension.value', []), '0'),
                       ) || null,
                     onChangeText: text => {
-                      assign(get(formValues, 'data.dimension.value'), {
+                      assign(get(formValues, 'dimension.value'), {
                         0: text,
                       });
                       handleInput(text, 'width');
@@ -274,18 +238,16 @@ const AddItem = ({
               <View className=" basis-1/3 p-1">
                 <InputPrimary
                   label={'Length'}
-                  errorMessage={
-                    get(formValues, 'data.length.errorMessage') || null
-                  }
+                  errorMessage={get(formValues, 'length.errorMessage', null)}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
                       String(
-                        get(get(formValues, 'data.dimension.value', []), '1'),
+                        get(get(formValues, 'dimension.value', []), '1'),
                       ) || null,
                     onChangeText: text => {
-                      assign(get(formValues, 'data.dimension.value'), {
+                      assign(get(formValues, 'dimension.value'), {
                         1: text,
                       });
                       handleInput(text, 'length');
@@ -296,18 +258,16 @@ const AddItem = ({
               <View className=" basis-1/3 p-1">
                 <InputPrimary
                   label={'Height'}
-                  errorMessage={
-                    get(formValues, 'data.height.errorMessage') || null
-                  }
+                  errorMessage={get(formValues, 'height.errorMessage', null)}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
                       String(
-                        get(get(formValues, 'data.dimension.value', []), '2'),
+                        get(get(formValues, 'dimension.value', []), '2'),
                       ) || null,
                     onChangeText: text => {
-                      assign(get(formValues, 'data.dimension.value'), {
+                      assign(get(formValues, 'dimension.value'), {
                         2: text,
                       });
                       handleInput(text, 'height');
@@ -320,29 +280,28 @@ const AddItem = ({
           </>
         )}
 
-        {get(formValues, 'data.serial_number.show') && (
+        {get(formValues, 'serial_number.show') && (
           <>
             {map(
-              get(formValues, 'data.serial_number.value', []),
+              get(formValues, 'serial_number.value', []),
               (serial, index) => (
                 <View className="flex flex-row ">
                   <View className="basis-5/6  ">
                     <InputPrimary
                       label={'Serial No.'}
                       errorMessage={
-                        get(formValues, 'data.serial_number.errorMessage') ||
-                        null
+                        get(formValues, 'serial_number.errorMessage') || null
                       }
                       Props={{
                         key: index,
                         disabled: isDisabled,
                         value:
                           get(
-                            get(formValues, 'data.serial_number.value', []),
+                            get(formValues, 'serial_number.value', []),
                             index,
                           ) || null,
                         onChangeText: text => {
-                          assign(get(formValues, 'data.serial_number.value'), {
+                          assign(get(formValues, 'serial_number.value'), {
                             [index]: text,
                           });
                           setFormValues({...formValues});
@@ -350,13 +309,13 @@ const AddItem = ({
                       }}
                     />
                   </View>
-                  {get(formValues, 'data.serial_number.value', []).length > 0 &&
+                  {get(formValues, 'serial_number.value', []).length > 0 &&
                     !isDisabled && (
                       <View className="basis-1/6 justify-center items-end pr-3 pb-3">
                         <TouchableOpacity
                           onPress={() => {
                             pullAt(
-                              get(formValues, 'data.serial_number.value'),
+                              get(formValues, 'serial_number.value'),
                               index,
                             );
                             setFormValues({...formValues});
@@ -374,7 +333,7 @@ const AddItem = ({
                 disabled={isDisabled}
                 type="secondary"
                 onClick={() => {
-                  get(formValues, 'data.serial_number.value').push('');
+                  get(formValues, 'serial_number.value').push('');
                   setFormValues({...formValues});
                 }}
               />
@@ -382,7 +341,17 @@ const AddItem = ({
           </>
         )}
       </View>
-    </Overlay>
+      {footer && (
+        <View className="h-20 bottom-0 w-full justify-center items-center px-4 border-t-2 mt-2 border-selectedprimary">
+          <ButtonPrimary
+            title={type === 'add' ? 'Save' : 'Cancel'}
+            type="primary"
+            extraProps={{className: 'w-full'}}
+            onClick={type === 'add' ? onSaveItem : toggleModal}
+          />
+        </View>
+      )}
+    </>
   );
 };
 
