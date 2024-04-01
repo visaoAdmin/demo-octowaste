@@ -1,36 +1,41 @@
 import {useState} from 'react';
-import {TouchableOpacity,Text} from  'react-native'
-import {PaperProvider,Menu} from 'react-native-paper';
-import map from 'lodash/map'
-import get from 'lodash/get'
+import {TouchableOpacity} from 'react-native';
+import {PaperProvider, Menu} from 'react-native-paper';
+import map from 'lodash/map';
+import get from 'lodash/get';
 
-
-const MenuPrimary=({label,menuItems,onSelectValue})=>{
-    const [showMenu, setShowMenu] = useState(false)
-    const toggleMenu=()=>{
-      setShowMenu(!showMenu)
-    }
-    return(
-        // <PaperProvider>
+const MenuPrimary = ({label, menuItems, onSelectValue}) => {
+  const [showMenu, setShowMenu] = useState(false);
+  const toggleMenu = () => {
+    setShowMenu(!showMenu);
+  };
+  return (
+    <PaperProvider>
       <Menu
-          visible={showMenu}
-          onDismiss={toggleMenu}
-          contentStyle={{backgroundColor: 'green', zIndex:100}}
-          style={{ top: 100}}
-          anchorPosition="top"
-          anchor={
-            <TouchableOpacity onPress={toggleMenu}>
-              {label}
-              {/* <Text>sdd</Text> */}
-            </TouchableOpacity>
-          }>
-            {map(menuItems,menuItem=>
-                <Menu.Item onPress={() =>onSelectValue(get(menuItem,'value')) } title={get(menuItem,'label')} />
-              )}
-          
-        </Menu>
-        //  </PaperProvider>
-    )
-  }
+        visible={showMenu}
+        onDismiss={toggleMenu}
+        style={{
+          zIndex: 999,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+        }}
+        anchorPosition="top"
+        anchor={
+          <TouchableOpacity onPress={toggleMenu}>{label}</TouchableOpacity>
+        }>
+        {map(menuItems, menuItem => (
+          <Menu.Item
+            onPress={() => {
+              onSelectValue(get(menuItem, 'value'));
+              toggleMenu();
+            }}
+            title={get(menuItem, 'label')}
+          />
+        ))}
+      </Menu>
+    </PaperProvider>
+  );
+};
 
-  export default MenuPrimary
+export default MenuPrimary;

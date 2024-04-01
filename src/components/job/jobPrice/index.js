@@ -1,23 +1,20 @@
 import {useState} from 'react';
-import {View, Text,ScrollView} from 'react-native';
+import {View, Text} from 'react-native';
 import JobEntitySection from '../jobEntitySection';
 import Overlay from '../../../common/overlay';
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-
-import get from 'lodash/get'
-import assign from 'lodash/assign'
-
+import get from 'lodash/get';
+import assign from 'lodash/assign';
 
 const JobPrice = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
-  const [price, setPrice] = useState(0)
+  const [price, setPrice] = useState(0);
   const toggleModal = () => {
     setVisible(!visible);
   };
-
 
   return (
     <View>
@@ -33,8 +30,7 @@ const JobPrice = ({job, setJob}) => {
               onPress={() => toggleModal(true)}
             />
           )
-        }
-        >
+        }>
         <View className="p-4">
           <Text>
             {get(job, 'price.value')
@@ -54,14 +50,13 @@ const JobPrice = ({job, setJob}) => {
             onClick={() => {
               assign(get(job, 'price'), {
                 value: parseInt(price),
-                errorMessage : null
+                errorMessage: null,
               });
               setJob({...job});
               setVisible(false);
             }}
           />
         }>
-          <ScrollView>
         <Text className="mb-4 text-base	font-normal text-textprimary">
           Enter Price for the job
         </Text>
@@ -76,7 +71,6 @@ const JobPrice = ({job, setJob}) => {
             },
           }}
         />
-        </ScrollView>
       </Overlay>
     </View>
   );

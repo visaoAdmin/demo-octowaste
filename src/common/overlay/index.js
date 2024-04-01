@@ -12,7 +12,7 @@ const {height: windowHeight} = Dimensions.get('window');
 const Overlay = ({children, visible, toggle, footer}) => {
   return (
     <Modal transparent visible={visible} className="m-0 ">
-      <View className="flex-1 h-full bg-overlaybackground bg-opacity-50 justify-end items-center">
+      <View className="flex-1  bg-overlaybackground bg-opacity-50 justify-end items-center">
         <View
           className="bg-white w-full rounded-t-3xl"
           style={styles.modalBody}>
@@ -21,7 +21,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
               <View className="w-8 h-1 rounded-full bg-textprimary" />
             </TouchableOpacity>
           </View>
-          <View className=" py-5 h-5/6">
+          <View className=" py-5">
             <ScrollView className="px-4">{children}</ScrollView>
           </View>
 

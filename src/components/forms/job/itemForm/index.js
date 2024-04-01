@@ -132,15 +132,23 @@ const AddItem = ({
       <View className="mb-3">
         <Text className="text-textprimary text-lg">{label}</Text>
       </View>
-      <View className="space-y-3">
-        <DropDownPrimary
-          list={get(jobConfig, 'itemType', [])}
-          label={'select item type'}
-          value={get(formValues, 'data.item_type.value')}
-          onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
-          disabled={true}
-        />
-
+      <View className="space-y-3 ">
+        <View style={{zIndex: 1000}}>
+          <MenuPrimary
+            label={<Text>down arrow</Text>}
+            menuItems={get(jobConfig, 'dimensionsUnits', [])}
+            onSelectValue={val => console.log('check menu value-->', val)}
+          />
+        </View>
+        <View style={{zIndex: 999}}>
+          <DropDownPrimary
+            list={get(jobConfig, 'itemType', [])}
+            label={'select item type'}
+            value={get(formValues, 'data.item_type.value')}
+            onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
+            disabled={true}
+          />
+        </View>
         <InputPrimary
           label={'Brand'}
           errorMessage={get(formValues, 'data.brand.errorMessage') || null}
@@ -197,14 +205,13 @@ const AddItem = ({
             <Text className="text-sm font-normal text-label">
               {getWeightUnitName()}
             </Text>
-            <MenuPrimary
-              label={
-                // <AntIcon name="caretdown" size={20} onPress={() => {}} />
-                <Text>down arrow</Text>
-              }
-              menuItems={get(jobConfig, 'dimensionsUnits', [])}
-              onSelectValue={val => console.log('check menu value-->', val)}
-            />
+            <View style={{zIndex: 1000}}>
+              <MenuPrimary
+                label={<Text>down arrow</Text>}
+                menuItems={get(jobConfig, 'dimensionsUnits', [])}
+                onSelectValue={val => console.log('check menu value-->', val)}
+              />
+            </View>
           </View>
         </View>
         <InputPrimary
@@ -252,10 +259,9 @@ const AddItem = ({
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
-                    String(get(
-                        get(formValues, 'data.dimension.value', []),
-                        '0',
-                      )) || null,
+                      String(
+                        get(get(formValues, 'data.dimension.value', []), '0'),
+                      ) || null,
                     onChangeText: text => {
                       assign(get(formValues, 'data.dimension.value'), {
                         0: text,
@@ -275,10 +281,9 @@ const AddItem = ({
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
-                    String(get(
-                        get(formValues, 'data.dimension.value', []),
-                        '1',
-                      )) || null,
+                      String(
+                        get(get(formValues, 'data.dimension.value', []), '1'),
+                      ) || null,
                     onChangeText: text => {
                       assign(get(formValues, 'data.dimension.value'), {
                         1: text,
@@ -298,10 +303,9 @@ const AddItem = ({
                     keyboardType: 'numeric',
                     disabled: isDisabled,
                     value:
-                    String(get(
-                        get(formValues, 'data.dimension.value', []),
-                        '2',
-                      )) || null,
+                      String(
+                        get(get(formValues, 'data.dimension.value', []), '2'),
+                      ) || null,
                     onChangeText: text => {
                       assign(get(formValues, 'data.dimension.value'), {
                         2: text,

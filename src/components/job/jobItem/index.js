@@ -18,7 +18,7 @@ const JobItem = ({job, setJob}) => {
     data: {},
     visible: false,
     edit: false,
-    editIndex: 0
+    editIndex: 0,
   });
 
   const toggleModal = () => {
@@ -121,6 +121,7 @@ const JobItem = ({job, setJob}) => {
           </View>
         )}
       </JobEntitySection>
+
       {get(formValues, 'visible') && (
         <AddItem
           formValues={formValues}

@@ -19,8 +19,8 @@ import {
 } from '../../utilities/jobs';
 import Loader from '../../common/Loader';
 import {HOME_SCREEN} from '../../constants/routes';
-import { showMessage } from '../../utilities/helpers';
-import { JOB_CREATED_SUCCESS } from '../../constants/messages';
+import {showMessage} from '../../utilities/helpers';
+import {JOB_CREATED_SUCCESS} from '../../constants/messages';
 
 const AddJobScreen = ({route}) => {
   const {navigation} = route.params;
@@ -45,7 +45,7 @@ const AddJobScreen = ({route}) => {
     dispatch(createJob(payload))
       .then(() => {
         setLoading(false);
-        showMessage(JOB_CREATED_SUCCESS)
+        showMessage(JOB_CREATED_SUCCESS);
         navigation.navigate(HOME_SCREEN);
       })
       .catch(() => {
@@ -111,6 +111,7 @@ const AddJobScreen = ({route}) => {
       {step === 1 && (
         <View className="basis-5/6 pt-5 relative">
           <ScrollView className="px-4 ">
+
             <View key="1">
               <JobItem job={job} setJob={setJob} />
             </View>

@@ -1,33 +1,63 @@
 import {useState} from 'react';
+import {StyleSheet} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
+import {COLOR_PRIMARY,COLOR_BACKGROUND_PRIMARY,theme} from '../../styles/style-constants';
 
-const DropDownPrimary = ({label, list, value, onSelectValue, disabled=false}) => {
+const DropDownPrimary = ({
+  label,
+  list,
+  value,
+  onSelectValue,
+  disabled = false,
+}) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
   return (
     <PaperProvider>
       <DropDown
         label={label}
-        mode={'outlined'}
-        dropDownStyle={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          zIndex: 999,
+        inputProps={{
+          style:{
+            backgroundColor:"white"
+          }
         }}
+        theme={theme}
+        mode={'outlined'}
+        dropDownStyle={style.dropDownStyle}
+        dropDownItemStyle={style.dropDownItemStyle}
+        activeColor='red'
+        dropDownItemSelectedTextStyle={style.dropDownItemSelectedTextStyle}
+        dropDownItemSelectedStyle={style.dropDownItemSelectedStyle}
         visible={showDropDown}
-        showDropDown={() =>setShowDropDown(true)}
+        showDropDown={() => setShowDropDown(true)}
         onDismiss={() => setShowDropDown(false)}
         value={value}
         setValue={onSelectValue}
         list={list}
-        inputProps={{
-          disabled: disabled,
-        }}
       />
     </PaperProvider>
   );
 };
+
+const style = StyleSheet.create({
+  dropDownStyle: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: 999,
+    backgroundColor: 'white',
+  },
+  dropDownItemStyle:{
+    backgroundColor:"white"
+  },
+  dropDownItemSelectedTextStyle:{
+    color:COLOR_PRIMARY
+  },
+  dropDownItemSelectedStyle:{
+    backgroundColor:COLOR_BACKGROUND_PRIMARY,
+    color:COLOR_PRIMARY
+  }
+});
 
 export default DropDownPrimary;
