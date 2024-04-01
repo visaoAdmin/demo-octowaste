@@ -8,3 +8,22 @@ export const getBusinessProfilePayload=(payload)=>{
         account_details : get(payload,'account_number')
     }
 }
+
+export const userFilters = [
+    {
+      name: 'All',
+      value: 2,
+    },
+    {
+      name: 'Rejected',
+      value: -1,
+    },
+    {
+      name: 'Approved',
+      value: 1,
+    },
+    {
+      name: 'Pending',
+      value: 0,
+    },
+  ];

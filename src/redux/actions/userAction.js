@@ -1,5 +1,7 @@
-import {BUSINESS_PROFILE, PROFILE} from '../../constants/apis';
+import {BUSINESS_PROFILE, PROFILE, USERS} from '../../constants/apis';
 import { UPDATE_PROFILE } from '../../constants/actions';
+import { getUrl } from '../../utilities/helpers';
+
 export const updateBusinessDetails =
   payload =>
   (dispatch, getState, {api}) => {
@@ -24,6 +26,19 @@ export const getUserProfile =
           payload: user,
         });
         return user;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+  export const getUsers =
+  (params) =>
+  (dispatch, getState, {api}) => {
+    return api
+      .get(getUrl(USERS,params))
+      .then(result => {
+        return result;
       })
       .catch(error => {
         throw error;

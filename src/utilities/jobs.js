@@ -189,72 +189,21 @@ export const getJobStep2Payload = job => {
   };
 };
 
-export const jobDetailsPayload = {
-  price: 12,
-  items: [
-    {
-      type: 2,
-      serial_no: ['123', '456'],
-      brand: 'brand',
-      category: 'category',
-      packaging_type: 'category',
-      qty: 2,
-      weight: {
-        unit: 2,
-        value: 30,
-      },
-      package_dimension: {
-        unit: 1,
-        size: [12, 12, 12],
-      },
-    },
-    {
-      type: 1,
-      serial_no: ['123', '456'],
-      brand: 'brand',
-      category: 'category',
-      packaging_type: 'category',
-      qty: 2,
-      weight: {
-        unit: 2,
-        value: 30,
-      },
-      package_dimension: {
-        unit: 1,
-        size: [12, 12, 12],
-      },
-    },
-  ],
-  place_id: '123321213',
-  suburb: 'SYDNEY',
-  postal_code: '67543876',
-  state: 'NSW',
-  lat: '51.44',
-  lng: '51.67',
-  pick_up_address: {
-    address_1: 'hose no',
-    address_2: 'street',
-    place_id: '123321213',
-    suburb: 'SYDNEY',
-    postal_code: '67543876',
-    state: 'NSW',
-    lat: '51.44',
-    lng: '51.67',
+export const jobFilters = [
+  {
+    name: 'All',
+    value: 2,
   },
-  drop_of_address: {
-    address_1: 'hose no',
-    address_2: 'street',
-    place_id: '123321213',
-    suburb: 'SYDNEY',
-    postal_code: '67543876',
-    state: 'NSW',
-    lat: '51.44',
-    lng: '51.67',
+  {
+    name: 'Upcoming',
+    value: -1,
   },
-  contact_person_details: {
-    name: 'Nikhil',
-    phone: '9123312213',
+  {
+    name: 'Past',
+    value: 1,
   },
-  comments:
-    'The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural ',
-};
+  {
+    name: 'Unfinished',
+    value: 0,
+  },
+];
