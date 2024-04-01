@@ -33,19 +33,20 @@ export default function ConfirmationModal({
           <View className="flex-row justify-end pb-4 px-4 mt-4 space-x-4">
             <View className="flex-1">
               <ButtonPrimary
-                title={labelYes}
+                title={labelNo}
                 type="secondary"
                 onClick={closeHandler}
               />
             </View>
-
             <View className="flex-1">
               <ButtonPrimary
-                title={labelNo}
+                title={labelYes}
                 type="primary"
                 onClick={onPressOk}
               />
             </View>
+
+            
           </View>
         )}
       </View>

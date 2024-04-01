@@ -1,7 +1,6 @@
 import {useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {Chip} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
 
 import get from 'lodash/get';
@@ -10,7 +9,6 @@ import assign from 'lodash/assign';
 import map from 'lodash/map';
 import omit from 'lodash/omit';
 
-import {COLOR_TERTIARY_LIGHT} from '../../styles/style-constants';
 import Loader from '../../common/Loader';
 import {getUsers} from '../../redux/actions/userAction';
 import Action from '../../common/action';
@@ -18,22 +16,7 @@ import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 import UserCard from '../../components/userCard';
 import {userFilters} from '../../utilities/user';
 import Users from '../../../assets/common/users.svg';
-
-const FilterChip = ({selected, label, value, onClick}) => {
-  return (
-    <Chip
-      mode="outlined"
-      selected={selected}
-      className="h-8 mx-1 justify-center items-center rounded-lg "
-      showSelectedOverlay={true}
-      selectedColor={COLOR_TERTIARY_LIGHT}
-      rippleColor="green"
-      onPress={() => onClick(value)}
-      showSelectedCheck={false}>
-      {label}
-    </Chip>
-  );
-};
+import FilterChip from '../../common/filterChip';
 
 const SeekerActions = ({navigation, job}) => {
   return (
@@ -152,7 +135,7 @@ const UserListingScreen = props => {
               <FilterChip
                 label={get(userFilter, 'name')}
                 selected={get(userFilter, 'value') === get(users, 'status')}
-                value={get(userFilter, 'value')}
+                value={'1'}
                 onClick={val => onChangeFilter(val)}
               />
             ))}

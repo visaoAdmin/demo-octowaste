@@ -166,8 +166,9 @@ const JobPickUpDate = ({job, setJob}) => {
               ? get(dateTime, 'type') === 'date'
                 ? moment(get(job, 'date.value'), 'YYYY-MM-DD').toDate()
                 : moment(get(job, 'time.value'), 'HH:mm').toDate()
-              : new Date()
+              : moment().add(1, 'days').toDate()
           }
+          minimumDate={moment().add(1, 'days').toDate()} 
           onConfirm={d => {
             onDateTimeConfirm(d);
             closeModal();

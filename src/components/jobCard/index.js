@@ -70,7 +70,7 @@ const JobCard = ({job,actions}) => {
         </View>
       </View>
 
-      <View className="basis-3/12  flex flex-row flex-1 justify-around px-5  items-center">
+      <View className="basis-3/12  flex flex-row flex-1 justify-between px-5  items-center">
         {actions}
       </View>
       <View className="basis-2/12 justify-end">

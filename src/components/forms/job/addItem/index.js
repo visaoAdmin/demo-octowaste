@@ -79,7 +79,6 @@ const AddItem = ({
     }
   };
 
-
   return (
     <>
       <View className="mb-3">

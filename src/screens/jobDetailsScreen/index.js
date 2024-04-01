@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
 import map from 'lodash/map';
@@ -14,18 +14,36 @@ import JobPickupAddress from '../../components/jobDetails/JobPickupAddress';
 import JobComment from '../../components/jobDetails/jobComment';
 import {HOME_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader';
-
-import {getJobsDetails} from '../../redux/actions/jobAction';
+import {showMessage} from '../../utilities/helpers';
+import {
+  getJobsDetails,
+  applyJob,
+  rejectJob,
+} from '../../redux/actions/jobAction';
+import {
+  JOB_ACCEPTED_SUCCESS,
+  JOB_REJECTED_SUCCESS,
+} from '../../constants/messages';
+import Overlay from '../../common/overlay';
+import SuccessIcon from '../../../assets/common/success.svg';
 
 import BackIcon from '../../../assets/common/backArrow.svg';
 
 const JobDetailsScreen = ({route}) => {
   const {navigation, jobId} = route.params;
+  const user = useSelector(state => get(state, 'user.user'));
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [jobDetails, setJobDetails] = useState({
     data: {},
     items: [],
+  });
+  const [jobAction, setJobAction] = useState({
+    visible: false,
+    heading: '',
+    subHeading: '',
+    onSuccess: () => {},
+    buttonText: '',
   });
 
   const fetchJobDetails = () => {
@@ -61,9 +79,76 @@ const JobDetailsScreen = ({route}) => {
       });
   };
 
+  const toggleActionModal = (
+    visible,
+    heading,
+    subHeading,
+    onSuccess,
+    buttonText,
+  ) => {
+    assign(jobAction, {
+      visible,
+      heading,
+      subHeading,
+      onSuccess,
+      buttonText,
+    });
+    setJobAction({...jobAction});
+  };
+
+  const onAcceptJob = () => {
+    const payload = {
+      uuid: jobId,
+      status: 1,
+    };
+    setLoading(true);
+    dispatch(applyJob(payload))
+      .then(() => {
+        showMessage(JOB_ACCEPTED_SUCCESS);
+        toggleActionModal(
+          true,
+          'Job Accepted',
+          'The Job will appear on the day of pick-up in the calendar section.',
+          () => toggleActionModal(false),
+          'Done',
+        );
+
+        fetchJobDetails();
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
+  const onRejectJob = () => {
+    const payload = {
+      uuid: jobId,
+    };
+    setLoading(true);
+    dispatch(rejectJob(payload))
+      .then(() => {
+        showMessage(JOB_REJECTED_SUCCESS);
+        toggleActionModal(
+          true,
+          'Job Rejected',
+          'The job has been declined. You can check from the plenty of other jobs on the jobs page.',
+          () => navigation.navigate(HOME_SCREEN),
+          'Check Jobs',
+        );
+        fetchJobDetails();
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
   useEffect(() => {
     fetchJobDetails();
   }, []);
+
+  console.log('check job details -->', jobDetails);
 
   return (
     <View
@@ -102,10 +187,72 @@ const JobDetailsScreen = ({route}) => {
           )}
         </ScrollView>
       </View>
-
-      <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
-        <ButtonPrimary title="Close" type="secondary" onClick={() => {}} />
-      </View>
+      {get(user, 'role.value') === 3 ? (
+        <View className="basis-1/12 flex-row justify-between space-x-2 items-center px-4 border-t border-t-selectedprimary ">
+          <View className="flex-1 w-full">
+            <ButtonPrimary
+              title="Back"
+              type="secondary"
+              onClick={() => {
+                navigation.navigate(HOME_SCREEN);
+              }}
+            />
+          </View>
+          
+            {get(jobDetails, 'data.status.value') === 0 && (
+              <View className="flex-1">
+              <ButtonPrimary
+                icon="check"
+                title={'Accept'}
+                type="primary"
+                onClick={onAcceptJob}
+              />
+              </View>
+            )}
+            {get(jobDetails, 'data.status.value') === 1 && (
+               <View className="flex-1">
+              <ButtonPrimary
+                icon="close-circle-outline"
+                title={'Reject'}
+                type="primary"
+                onClick={onRejectJob}
+              />
+              </View>
+            )}
+            {/* <ButtonPrimary leftIcon="check" title={get(jobDetails,'data.status.value')===1 ? "Reject" :  "Accept"} type="primary" onClick={get(jobDetails,'status.value')===1 ? onRejectJob : onAcceptJob } /> */}
+          
+        </View>
+      ) : (
+        <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
+          <ButtonPrimary
+            title="Close"
+            type="secondary"
+            onClick={() => {
+              navigation.navigate(HOME_SCREEN);
+            }}
+          />
+        </View>
+      )}
+      {get(jobAction, 'visible') && (
+        <Overlay
+          visible={get(jobAction, 'visible')}
+          toggle={() => toggleActionModal(false)}>
+          <View className="justify-center items-center p-5 space-y-3">
+            <SuccessIcon />
+            <Text className="text-xl text-textprimary">
+              {get(jobAction, 'heading')}
+            </Text>
+            <Text className="text-center">{get(jobAction, 'subHeading')}</Text>
+            <View className="flex-1 w-full pt-5">
+              <ButtonPrimary
+                title={get(jobAction, 'buttonText')}
+                type="primary"
+                onClick={get(jobAction, 'onSuccess')}
+              />
+            </View>
+          </View>
+        </Overlay>
+      )}
     </View>
   );
 };

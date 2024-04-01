@@ -1,5 +1,13 @@
-import {VALIDATE_JOB, JOBS_CONFIG, JOBS} from '../../constants/apis';
-import { getUrl } from '../../utilities/helpers';
+import {
+  VALIDATE_JOB,
+  JOBS_CONFIG,
+  JOBS,
+  APLLY_JOB,
+  REJECT_JOB,
+  MARK_JOB_COMPLETED,
+  MARK_JOB_STARTED,
+} from '../../constants/apis';
+import {getUrl} from '../../utilities/helpers';
 
 export const validateJobStep =
   (payload, step) =>
@@ -28,10 +36,10 @@ export const createJob =
   };
 
 export const getJobs =
-  (params) =>
+  params =>
   (dispatch, getState, {api}) => {
     return api
-      .get(getUrl(JOBS,params))
+      .get(getUrl(JOBS, params))
       .then(result => {
         return result;
       })
@@ -58,6 +66,58 @@ export const getJobsDetails =
   (dispatch, getState, {api}) => {
     return api
       .get(`${JOBS}/${id}`)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const applyJob =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(APLLY_JOB, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const rejectJob =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(REJECT_JOB, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const markJobStarted =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(MARK_JOB_STARTED, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const markJobCompleted =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(MARK_JOB_COMPLETED, payload)
       .then(result => {
         return result;
       })

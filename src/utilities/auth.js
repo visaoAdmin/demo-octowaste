@@ -82,7 +82,7 @@ export const getSignupPayload = (payload, isSkip = false) => {
       'password',
       'confirm_password',
     ]),
-    role: get(payload, 'business_type') !== 'recycler' ? 1 : 2,
+    role: get(payload, 'business_type') !== 'recycler' ? 2 : 3,
   };
   return isSkip
     ? signupPayload

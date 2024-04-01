@@ -29,10 +29,12 @@ const ButtonPrimary = props => {
     rightIcon,
     textStyle,
     contentStyle,
+    icon,
   } = props;
 
   return (
     <Button
+      icon={icon}
       className="w-full"
       uppercase={false}
       leading={props => leftIcon && <Icon name={leftIcon} {...props} />}

@@ -16,6 +16,6 @@ export default StyleSheet.create({
     borderRadius: 25,
   },
   contentStyle:{
-    height:50
+    height:43
   }
 });

@@ -1,45 +1,54 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {Chip, FAB} from 'react-native-paper';
+import {FAB} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
 
 import get from 'lodash/get';
 import isEmpty from 'lodash/isEmpty';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
+import omit from 'lodash/omit';
 
-import {COLOR_TERTIARY_LIGHT} from '../../styles/style-constants';
 import {ADD_JOB_SCREEN} from '../../constants/routes';
 import JobCard from '../../components/jobCard';
 import Loader from '../../common/Loader';
 import {getJobs} from '../../redux/actions/jobAction';
 import Action from '../../common/action';
 import {JOB_DETAILS_SCREEN} from '../../constants/routes';
-import {jobFilters} from '../../utilities/jobs';
+import {jobFilters, recyclerJobFilters} from '../../utilities/jobs';
+import MenuPrimary from '../../common/menuPrimary';
+import JobIcon from '../../../assets/common/users.svg';
+import RecyclerActions from '../../components/recyclerActions';
+import FilterChip from '../../common/filterChip';
 
-const FilterChip = ({selected, label}) => {
+const EmptyJobList = () => {
   return (
-    <Chip
-      mode="outlined"
-      selected={selected}
-      className="h-8 mx-1 justify-center items-center rounded-lg "
-      showSelectedOverlay={true}
-      selectedColor={COLOR_TERTIARY_LIGHT}
-      rippleColor="green"
-      showSelectedCheck={false}>
-      {label}
-    </Chip>
+    <View className="justify-center items-center h-full flex-1">
+      <JobIcon />
+      <Text className="text-xl text-textprimary">No Active job available </Text>
+      <Text>Your job will be appear here </Text>
+    </View>
   );
 };
 
 const SeekerActions = ({navigation, job}) => {
+  const moreItems = [
+    {
+      key: '1',
+      label: (
+        <View>
+          <Text>Delete</Text>
+        </View>
+      ),
+      value: 'delete',
+    },
+  ];
   return (
     <>
-      <Action title="More Info1" extraClass="mr-3 basis-1/2 " />
       <Action
         title="View details"
-        extraClass="basis-1/2 "
+        extraClass="mr-3 flex-1"
         onClick={() =>
           navigation.navigate(JOB_DETAILS_SCREEN, {
             navigation: navigation,
@@ -47,6 +56,18 @@ const SeekerActions = ({navigation, job}) => {
           })
         }
       />
+
+      <View className="flex-1">
+        <MenuPrimary
+          label={
+            <View style={{zIndex: 1000}}>
+              <Action title="More Options" extraClass=" " />
+            </View>
+          }
+          menuItems={moreItems}
+          onSelectValue={val => console.log('check menu value-->', val)}
+        />
+      </View>
     </>
   );
 };
@@ -74,6 +95,7 @@ const JobListingScreen = props => {
   const [loading, setLoading] = useState(false);
   const [initialLoader, setInitialLoader] = useState(true);
   const role = useSelector(state => get(state, 'user.user.role.value'));
+  const filters = role === 3 ? recyclerJobFilters : jobFilters;
   const [jobs, setJobs] = useState({
     data: [],
     pagination: {per_page: 3, current_page: 1},
@@ -81,17 +103,21 @@ const JobListingScreen = props => {
   });
 
   const fetchJobs = (page = 1, filter) => {
-    const params = {
+    let params = {
       page: page,
       limit: get(jobs, 'pagination.per_page'),
-      filter: filter,
+      [role === 3 ? 'status' : 'state']: filter,
     };
+    if (filter === 'all') {
+      params = omit(params, ['status', 'state']);
+    }
+
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
         assign(jobs, {
           data:
-            page === 1
+            page === 1 && get(jobs,'filter')!==filter
               ? get(result, 'data')
               : [...get(jobs, 'data', []), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
@@ -108,13 +134,41 @@ const JobListingScreen = props => {
       });
   };
 
+  const getActions = (role, item) => {
+    switch (role) {
+      case 1:
+        return <AdminActions navigation={props.navigation} job={item} />;
+      case 2:
+        return <SeekerActions navigation={props.navigation} job={item} />;
+      case 3:
+        return (
+          <RecyclerActions
+            navigation={props.navigation}
+            job={item}
+            onRefresh={onRefresh}
+            setLoading={setLoading}
+          />
+        );
+    }
+  };
+
   const onChangeFilter = val => {
     setInitialLoader(true);
+    assign(jobs,{
+      data : []
+    })
     fetchJobs(1, val);
   };
 
+  const onRefresh = useCallback(() => {
+    assign(jobs,{
+      data : []
+    })
+    fetchJobs(1, get(jobs, 'filter'));
+  }, [get(jobs, 'filter')]);
+
   useEffect(() => {
-    isFocused && fetchJobs(1, get(jobs, 'filter'));
+    isFocused && onRefresh();
   }, [isFocused]);
 
   return (
@@ -126,8 +180,8 @@ const JobListingScreen = props => {
         </View>
 
         <View className="basis-1/12 flex flex-row items-center pl-5">
-          <ScrollView horizontal>
-            {map(jobFilters, jobFilter => (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {map(filters, jobFilter => (
               <FilterChip
                 label={get(jobFilter, 'name')}
                 selected={get(jobFilter, 'value') === get(jobs, 'filter')}
@@ -139,61 +193,61 @@ const JobListingScreen = props => {
         </View>
 
         <View className="basis-10/12 ">
-          <FlatList
-            data={get(jobs, 'data')}
-            className="px-5"
-            contentContainerStyle={{paddingBottom: 10}}
-            renderItem={({item}) => (
-              <JobCard
-                job={item}
-                navigation={props.navigation}
-                actions={
-                  role === 1 ? (
-                    <AdminActions navigation={props.navigation} job={item} />
-                  ) : (
-                    <SeekerActions navigation={props.navigation} job={item} />
-                  )
+          {get(jobs, 'data', []).length > 0 ? (
+            <FlatList
+              data={get(jobs, 'data')}
+              className="px-5"
+              contentContainerStyle={{paddingBottom: 10}}
+              renderItem={({item}) => (
+                <JobCard
+                  job={item}
+                  navigation={props.navigation}
+                  actions={getActions(role, item)}
+                />
+              )}
+              keyExtractor={item => get(item, 'id')}
+              onEndReachedThreshold={0.3}
+              onEndReached={() => {
+                if (
+                  get(jobs, 'pagination.current_page') <
+                  get(jobs, 'pagination.total_pages')
+                ) {
+                  fetchJobs(
+                    get(jobs, 'pagination.current_page') + 1,
+                    get(jobs, 'filter'),
+                  );
                 }
-              />
-            )}
-            keyExtractor={item => get(item, 'id')}
-            onEndReachedThreshold={0.3}
-            onEndReached={() => {
-              if (
-                get(jobs, 'pagination.current_page') <
-                get(jobs, 'pagination.total_pages')
-              ) {
-                fetchJobs(
-                  get(jobs, 'pagination.current_page') + 1,
-                  get(jobs, 'filter'),
-                );
+              }}
+              ListFooterComponent={
+                loading && !isEmpty(get(jobs, 'data')) ? (
+                  <View className="h-20 bg-white">
+                    <Loader loading={loading} />
+                  </View>
+                ) : null
               }
-            }}
-            ListFooterComponent={
-              loading && !isEmpty(get(jobs, 'data')) ? (
-                <View className="h-20 bg-white">
-                  <Loader loading={loading} />
-                </View>
-              ) : null
-            }
-          />
+            />
+          ) : (
+            <EmptyJobList />
+          )}
         </View>
       </View>
-      <FAB
-        icon="plus"
-        style={{
-          position: 'absolute',
-          margin: 16,
-          right: 0,
-          bottom: 0,
-        }}
-        className="bg-backgroundprimary"
-        onPress={() =>
-          props.navigation.navigate(ADD_JOB_SCREEN, {
-            navigation: props.navigation,
-          })
-        }
-      />
+      {role === 2 && (
+        <FAB
+          icon="plus"
+          style={{
+            position: 'absolute',
+            margin: 16,
+            right: 0,
+            bottom: 0,
+          }}
+          className="bg-backgroundprimary"
+          onPress={() =>
+            props.navigation.navigate(ADD_JOB_SCREEN, {
+              navigation: props.navigation,
+            })
+          }
+        />
+      )}
     </>
   );
 };

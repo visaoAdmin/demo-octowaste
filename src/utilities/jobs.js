@@ -201,21 +201,46 @@ export const getJobStep2Payload = job => {
 export const jobFilters = [
   {
     name: 'All',
-    value: 2,
+    value: 'all',
   },
   {
     name: 'Upcoming',
-    value: -1,
+    value: "upcoming",
   },
   {
     name: 'Past',
-    value: 1,
+    value: "past",
   },
   {
     name: 'Unfinished',
-    value: 0,
+    value: "unfinished",
   },
 ];
+
+export const recyclerJobFilters= [
+  {
+    name: 'All',
+    value: 'all',
+  },
+  {
+    name: 'Pending',
+    value: 0,
+  },
+  {
+    name: 'Applied',
+    value: 1,
+  },
+  {
+    name: 'Started',
+    value: 2,
+  },
+  {
+    name: 'Completed',
+    value: 3,
+  },
+]
+
+
 
 export const getDimensionUnitName = (
   dimensionsUnits,

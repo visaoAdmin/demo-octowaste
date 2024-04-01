@@ -84,16 +84,6 @@ const RegistrationScreen = ({navigation}) => {
       });
   };
 
-  const onSkip = () => {
-    let payload = {};
-    map(formValues, (obj, key) =>
-      assign(payload, {
-        [`${key}`]: get(obj, 'value'),
-      }),
-    );
-    onSignup(getSignupPayload(payload, true));
-  };
-
   const onNext = () => {
     let payload = {};
     map(formValues, (obj, key) =>
@@ -200,7 +190,6 @@ const RegistrationScreen = ({navigation}) => {
               <RegistrationFooter
                 registration={registration}
                 onNext={onNext}
-                onSkip={onSkip}
               />
             </View>
           </ScrollView>
