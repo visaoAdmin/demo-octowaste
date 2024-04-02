@@ -2,7 +2,6 @@ import React from 'react';
 
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import { HOME_SCREEN, BUSINESS_PROFILE_SCREEN, CHANGE_PASSWORD_SCREEN,NOTIFICATION_SCREEN, ADD_JOB_SCREEN,JOB_DETAILS_SCREEN} from '../constants/routes';
-import MyTabs from './BottomNavigator';
 import BusinessProfileScreen from '../screens/businessProfileScreen';
 import PasswordScreen from '../screens/changePasswordScreen';
 import NotificationScreen from '../screens/notificationScreen';

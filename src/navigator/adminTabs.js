@@ -1,15 +1,11 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {Text} from 'react-native';
 import TabBar from '../common/tabBar';
 import ProfileScreen from '../screens/profileScreen';
 import DashboardScreen from '../screens/dashboardScreen';
 import JobListingScreen from '../screens/jobListingScreen'
-import TestScreen from '../screens/testScreen';
-import JobDetailsScreen from '../screens/jobDetailsScreen';
 import UserListingScreen from '../screens/userListingScreen';
 
-const Tab = createBottomTabNavigator();
-
+const Tab = createBottomTabNavigator();;
 
 function AdminTabs() {
   return (
