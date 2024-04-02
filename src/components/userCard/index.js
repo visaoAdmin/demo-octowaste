@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
 import {Avatar} from 'react-native-paper';
 import MaterialIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import OctIcon from 'react-native-vector-icons/Octicons';
+import FeatherIcon from 'react-native-vector-icons/Feather';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 
@@ -62,8 +62,8 @@ const UserCard = ({user, onRefresh}) => {
           <View className="basis-10/12 ">
             <View className="flex-row justify-between">
               <Text className="text-xl text-tertiary">{get(user,"name")}</Text>
-              <OctIcon
-                name="info"
+              <FeatherIcon
+                name="eye"
                 size={18}
                 onPress={() => {
                   toggleUserDetailsModal(user);
@@ -79,7 +79,7 @@ const UserCard = ({user, onRefresh}) => {
         </View>
         <View className="basis-1/4 h-full flex-row space-x-2 items-center p-2 justify-between">
           <View
-            className={`w-24 justify-center items-center h-5  rounded bg-tagPending`}>
+            className={`w-24 justify-center items-center h-5  rounded ${get(user, 'role.value')===3 ? "bg-[#c4c4fa]" :"bg-[#f4c1ae]"} `}>
             <Text className="text-xs text-label font-semibold leading-4">
               {get(user, 'role.name')}
             </Text>

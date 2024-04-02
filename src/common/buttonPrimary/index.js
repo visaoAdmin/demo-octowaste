@@ -2,6 +2,7 @@ import React from 'react';
 import {Text} from 'react-native';
 import {Button} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import styles from './styles';
 import {COLOR_PRIMARY} from '../../styles/style-constants';
 
@@ -30,11 +31,23 @@ const ButtonPrimary = props => {
     textStyle,
     contentStyle,
     icon,
+    libraryName,
   } = props;
+
+  const getIconLibrary = (icon, color,size) => {
+    switch (libraryName) {
+      case 'material':
+        return <MaterialIcon name={icon} color={color} size={size} />       
+      default:
+        return <Icon name={icon} color={color} size={size} />
+    }
+  };
 
   return (
     <Button
-      icon={icon}
+      icon={({color, size}) => (
+         getIconLibrary(icon, color, size)
+      )}
       className="w-full"
       uppercase={false}
       leading={props => leftIcon && <Icon name={leftIcon} {...props} />}

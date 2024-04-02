@@ -6,6 +6,7 @@ import pick from 'lodash/pick';
 import moment from 'moment';
 import find from 'lodash/find';
 import JobValidator from './validators/jobsValidator';
+import { SeekerJobCardFooter, RecyclerJobCardFooter, AdminJobCardFooter } from '../components/basic';
 
 export const getitemsInitialValues = (edit, item) => {
   const itemInitialValue = {
@@ -285,3 +286,16 @@ export const getSelectInputFields = jobConfig => [
     label: 'Package type',
   },
 ];
+
+
+export const getJobCardFooter=(role,job)=>{
+  switch(role){
+    case 1:
+      return <AdminJobCardFooter job={job} />
+    case 2 : 
+      return <SeekerJobCardFooter job={job} />
+    case 3:
+      return <RecyclerJobCardFooter job={job} />
+  } 
+
+}

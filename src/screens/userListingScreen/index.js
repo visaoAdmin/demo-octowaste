@@ -83,7 +83,10 @@ const UserListingScreen = props => {
   };
 
   useEffect(() => {
-    isFocused && onRefresh();
+    if(isFocused){
+      setInitialLoader(true)
+      onRefresh();
+    }
   }, [isFocused]);
 
   return (

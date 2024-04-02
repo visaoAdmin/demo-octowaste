@@ -6,10 +6,11 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 const {height: windowHeight} = Dimensions.get('window');
 
-const Overlay = ({children, visible, toggle,footer}) => {
+const Overlay = ({children, visible, toggle, footer}) => {
   return (
     <Modal transparent visible={visible} className="m-0 ">
       <View className="flex-1  bg-overlaybackground bg-opacity-50 justify-end items-center">
@@ -21,16 +22,18 @@ const Overlay = ({children, visible, toggle,footer}) => {
               <View className="w-8 h-1 rounded-full bg-textprimary" />
             </TouchableOpacity>
           </View>
-          <View className="py-2 basis-3/4 ">
-            <ScrollView className="px-4">{children}</ScrollView>
+          <View className="py-2 ">
+            <ScrollView className="px-4 basis-3/4">{children}</ScrollView>
           </View>
 
-        {footer && <View className="h-20 bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">
-            {footer}
-          </View>}
-          
+          {footer && (
+            <View className="h-20 bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">
+              {footer}
+            </View>
+          )}
         </View>
       </View>
+      <Toast />
     </Modal>
   );
 };

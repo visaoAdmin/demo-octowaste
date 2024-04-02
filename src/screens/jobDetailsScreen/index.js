@@ -210,9 +210,10 @@ const JobDetailsScreen = ({route}) => {
           {get(jobDetails, 'data.action.can_decline') && (
             <View className="flex-1">
               <ButtonPrimary
-                icon="close-circle-outline"
+                icon="do-not-disturb-alt"
+                libraryName ="material"
                 title={'Reject'}
-                type="primary"
+                type="secondary"
                 onClick={onRejectJob}
               />
             </View>

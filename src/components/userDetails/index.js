@@ -5,20 +5,43 @@ import {Avatar} from 'react-native-paper';
 import MaterialIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import OctIcon from 'react-native-vector-icons/Octicons';
 import get from 'lodash/get';
+import assign from 'lodash/assign';
 
 import ButtonPrimary from '../../common/buttonPrimary';
 import {updateUserStatus} from '../../redux/actions/userAction';
 import Loader from '../../common/Loader';
+import ConfirmationModal from '../../common/confirmationModal';
 
 const UserDetails = ({user, toggleModal, onRefresh}) => {
   const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(false);
 
-  const onUpdateUserStatus = status => {
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: '',
+    onOk: () => {},
+    status: undefined,
+  });
+
+  const toggleConfirmationModal = (
+    message = '',
+    onOk = () => {},
+    status = undefined,
+  ) => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+      message,
+      onOk,
+      status,
+    });
+    setConfirmationModal({...confirmationModal});
+  };
+
+  const onUpdateUserStatus = () => {
     const payload = {
       uuid: get(user, 'id'),
-      status,
+      status: get(confirmationModal, 'status'),
     };
     setLoading(true);
     dispatch(updateUserStatus(payload))
@@ -31,6 +54,8 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
         setLoading(false);
       });
   };
+
+  console.log('check user-->',user)
 
   return (
     <>
@@ -54,7 +79,7 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
           </View>
           <View className="flex-row items-center space-x-1">
             <OctIcon name="organization"></OctIcon>
-            <Text>Visao</Text>
+            <Text>{get(user,'organisation.name')}</Text>
           </View>
         </View>
         <Text>user details-</Text>
@@ -65,7 +90,13 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
             <ButtonPrimary
               title="Reject"
               type="secondary"
-              onClick={() => onUpdateUserStatus(-1)}
+              onClick={() =>
+                toggleConfirmationModal(
+                  'Are you sure you want to reject ?',
+                  onUpdateUserStatus,
+                  -1,
+                )
+              }
             />
           </View>
         )}
@@ -74,11 +105,29 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
             <ButtonPrimary
               title="Accept"
               type="primary"
-              onClick={() => onUpdateUserStatus(1)}
+              onClick={() =>
+                toggleConfirmationModal(
+                  'Are you sure you want to accept ?',
+                  onUpdateUserStatus,
+                  1,
+                )
+              }
             />
           </View>
         )}
       </View>
+      {get(confirmationModal, 'visible') && (
+        <ConfirmationModal
+          cancelHanlder={toggleConfirmationModal}
+          closeHandler={toggleConfirmationModal}
+          isVisible={get(confirmationModal, 'visible')}
+          onPressOk={get(confirmationModal, 'onOk')}
+          footerShow>
+          <Text className="text-label text-base">
+            {get(confirmationModal, 'message')}
+          </Text>
+        </ConfirmationModal>
+      )}
     </>
   );
 };

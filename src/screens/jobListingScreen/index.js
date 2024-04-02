@@ -27,10 +27,9 @@ const EmptyJobList = () => {
     <View className="justify-center items-center h-full flex-1 space-y-3">
       <JobIcon />
       <View className="items-center">
-      <Text className="text-xl text-label">No Active job available </Text>
-      <Text  className="text-textprimary">Your job will be appear here </Text>
+        <Text className="text-xl text-label">No Active job available </Text>
+        <Text className="text-textprimary">Your job will be appear here </Text>
       </View>
-      
     </View>
   );
 };
@@ -78,9 +77,10 @@ const JobListingScreen = props => {
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
+        console.log('check job-->11',result)
         assign(jobs, {
           data:
-            page === 1 && get(jobs, 'filter') !== filter
+            page === 1
               ? get(result, 'data')
               : [...get(jobs, 'data', []), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
@@ -117,6 +117,7 @@ const JobListingScreen = props => {
             job={item}
             onRefresh={onRefresh}
             setLoading={setLoading}
+            setInitialLoader={setInitialLoader}
           />
         );
     }
@@ -138,7 +139,10 @@ const JobListingScreen = props => {
   }, [get(jobs, 'filter')]);
 
   useEffect(() => {
-    isFocused && onRefresh();
+    if (isFocused) {
+      setInitialLoader(true);
+      onRefresh();
+    }
   }, [isFocused]);
 
   return (
@@ -172,7 +176,8 @@ const JobListingScreen = props => {
                 <JobCard
                   job={item}
                   navigation={props.navigation}
-                  actions={getActions(role, item)}
+                  actions={getActions(role, item, setInitialLoader)}
+                  role={role}
                 />
               )}
               keyExtractor={item => get(item, 'id')}

@@ -4,6 +4,7 @@ import get from 'lodash/get';
 import map from 'lodash/map';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
 import StatusTag from '../../common/statustags';
+import { getJobCardFooter } from '../../utilities/jobs';
 
 export const Action = ({title, extraClass, onClick}) => {
   return (
@@ -15,7 +16,7 @@ export const Action = ({title, extraClass, onClick}) => {
   );
 };
 
-const JobCard = ({job,actions}) => {
+const JobCard = ({job,actions, role}) => {
   return (
     <View className="border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-60 flex flex-col">
       <View className="basis-2/12 items-center flex flex-row">
@@ -75,12 +76,9 @@ const JobCard = ({job,actions}) => {
         {actions}
       </View>
       <View className="basis-2/12 justify-end">
-        <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
-          <Text className="text-label text-xs font-normal">
-            Pickup by : Desiree Renner{' '}
-          </Text>
-          <Icon name="phone" size={25} />
-        </View>
+
+
+        {getJobCardFooter(role,job)}
       </View>
     </View>
   );

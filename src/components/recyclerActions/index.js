@@ -11,7 +11,7 @@ import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import SuccessIcon from '../../../assets/common/success.svg';
 
-const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
+const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoader}) => {
   const dispatch = useDispatch();
 
   const [confirmationModal, setConfirmationModal] = useState({
@@ -42,6 +42,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
     const payload = {
       uuid: get(job, 'id'),
     };
+    setInitialLoader(true)
     setLoading(true);
     dispatch(markJobStarted(payload))
       .then(() => {
@@ -58,6 +59,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
     const payload = {
       uuid: get(job, 'id'),
     };
+    setInitialLoader(true)
     setLoading(true);
     dispatch(markJobCompleted(payload))
       .then(() => {
@@ -117,7 +119,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
           }
         />
       )}
-      {get(confirmationModal, 'visible') && (
+      {/* {get(confirmationModal, 'visible') && (
         <ConfirmationModal
           cancelHanlder={toggleConfirmationModal}
           closeHandler={toggleConfirmationModal}
@@ -126,7 +128,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
           footerShow>
           <Text>{get(confirmationModal, 'heading')}</Text>
         </ConfirmationModal>
-      )}
+      )} */}
       {get(confirmationModal, 'visible') && (
         <Overlay
           visible={get(confirmationModal, 'visible')}

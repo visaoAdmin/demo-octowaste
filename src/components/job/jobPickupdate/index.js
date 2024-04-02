@@ -50,6 +50,10 @@ const JobPickUpDate = ({job, setJob}) => {
         value: moment(d).format('YYYY-MM-DD'),
         errorMessage: null,
       });
+      assign(get(dateTime, 'data.time'), {
+        value: undefined,
+        errorMessage: null,
+      })
     } else {
       assign(get(dateTime, 'data.time'), {
         value: moment(d).format('HH:mm'),
@@ -87,6 +91,8 @@ const JobPickUpDate = ({job, setJob}) => {
     setJob({...job});
     toggleModal();
   };
+
+  console.log('tiem condition->',moment(get(dateTime, 'data.date.value')).isAfter(moment().add(1, 'days')))
 
   return (
     <View>
@@ -172,7 +178,13 @@ const JobPickUpDate = ({job, setJob}) => {
                 : moment(get(job, 'time.value'), 'HH:mm').toDate()
               : moment().add(1, 'days').toDate()
           }
-          minimumDate={moment().add(1, 'days').toDate()}
+          minimumDate={
+            get(dateTime, 'type') === 'date'
+              ? moment().add(1, 'days').toDate()
+              : moment(get(dateTime, 'data.date.value')).isAfter(moment().add(1, 'days'))
+              ? undefined
+              : moment().add(1, 'days').toDate()
+          }
           onConfirm={d => {
             onDateTimeConfirm(d);
             closeModal();
