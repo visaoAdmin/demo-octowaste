@@ -6,7 +6,7 @@ const JobPrice=({price})=>{
     return(
         <JobEntitySection label="Price (AUD)" isIcon={false}>
         <View className="p-4" >
-        <Text>{price}$</Text>
+        <Text className="text-sm text-tertiaryLight">$ {price}</Text>
         </View>
     </JobEntitySection>
     )

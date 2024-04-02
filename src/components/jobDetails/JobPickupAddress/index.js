@@ -18,7 +18,7 @@ const JobPickupAddress = ({pickupAddress, isIcon = true, label}) => {
         <View className="flex-row">
           <View className="basis-3/4 px-4 py-2 ">
             <View className="flex-row space-x-3 ">
-              <Text className="text-tertiaryLight">
+              <Text className="text-tertiaryLight text-sm">
                 {getAddress(pickupAddress)}
               </Text>
             </View>

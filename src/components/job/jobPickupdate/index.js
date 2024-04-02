@@ -48,12 +48,12 @@ const JobPickUpDate = ({job, setJob}) => {
     if (get(dateTime, 'type') === 'date') {
       assign(get(dateTime, 'data.date'), {
         value: moment(d).format('YYYY-MM-DD'),
-        errorMessage: null
+        errorMessage: null,
       });
     } else {
       assign(get(dateTime, 'data.time'), {
         value: moment(d).format('HH:mm'),
-        errorMessage: null
+        errorMessage: null,
       });
     }
   };
@@ -91,7 +91,11 @@ const JobPickUpDate = ({job, setJob}) => {
   return (
     <View>
       <JobEntitySection
-      errorMessage={get(job,'date.errorMessage')? "Pick-up Date & Time are required.":""}
+        errorMessage={
+          get(job, 'date.errorMessage')
+            ? 'Pick-up Date & Time are required.'
+            : ''
+        }
         label="Pick-up Date & Time"
         onClickIcon={toggleModal}
         icon={
@@ -105,13 +109,13 @@ const JobPickUpDate = ({job, setJob}) => {
         }>
         <View>
           <View className="p-4">
-            <Text>
+            <Text className="text-sm text-tertiaryLight">
               {get(job, 'date.value') ? get(job, 'date.value') : 'date'}
             </Text>
           </View>
           <View className="border  border-selectedprimary" />
           <View className="p-4">
-            <Text>
+            <Text className="text-sm text-tertiaryLight">
               {get(job, 'time.value') ? get(job, 'time.value') : 'time'}
             </Text>
           </View>
@@ -168,7 +172,7 @@ const JobPickUpDate = ({job, setJob}) => {
                 : moment(get(job, 'time.value'), 'HH:mm').toDate()
               : moment().add(1, 'days').toDate()
           }
-          minimumDate={moment().add(1, 'days').toDate()} 
+          minimumDate={moment().add(1, 'days').toDate()}
           onConfirm={d => {
             onDateTimeConfirm(d);
             closeModal();

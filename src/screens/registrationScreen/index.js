@@ -1,4 +1,4 @@
-import {View, ScrollView} from 'react-native';
+import {View, ScrollView, KeyboardAvoidingView,Platform} from 'react-native';
 import {useState, useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
@@ -126,8 +126,8 @@ const RegistrationScreen = ({navigation}) => {
     setFormValues({...formValues});
   };
 
-  const getregistrationForm = useCallback(
-    screen => {
+  const getregistrationForm = (
+    screen) => {
       switch (screen) {
         case 1:
           return (
@@ -167,11 +167,12 @@ const RegistrationScreen = ({navigation}) => {
             />
           );
       }
-    },
-    [get(registration, 'screen')],
-  );
+  
+    }
+
 
   return (
+    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"}>
     <View className="bg-white h-full">
       <Loader loading={loading} />
       <View className=" flex flex-col">
@@ -181,10 +182,12 @@ const RegistrationScreen = ({navigation}) => {
           navigation={navigation}
         />
 
-        <View className="basis-5/6 grow h-full">
-          <ScrollView contentContainerStyle={{flexGrow: 1}} style={{flex: 1}}>
+        <View className="basis-5/6 grow h-full" >
+          <ScrollView contentContainerStyle={{flexGrow: 1}} >
             <View style={{flex: 1}}>
+            
               {getregistrationForm(get(registration, 'screen'))}
+              
             </View>
             <View>
               <RegistrationFooter
@@ -202,6 +205,7 @@ const RegistrationScreen = ({navigation}) => {
         />
       )}
     </View>
+    </KeyboardAvoidingView>
   );
 };
 

@@ -9,11 +9,11 @@ const JobPickUpdate = ({pickupDate}) => {
     <JobEntitySection label="Pick-up date & time" isIcon={false}>
       <View>
         <View className="p-4">
-          <Text>{date}</Text>
+          <Text className="text-sm text-tertiaryLight">{date}</Text>
         </View>
         <View className="border  border-selectedprimary" />
         <View className="p-4">
-          <Text>{time}</Text>
+          <Text className="text-sm text-tertiaryLight">{time}</Text>
         </View>
       </View>
     </JobEntitySection>

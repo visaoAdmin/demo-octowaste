@@ -103,7 +103,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
           }
         />
       )}
-      {get(job, 'action.can_job_marked_completed') === 2 && (
+      {get(job, 'action.can_job_marked_completed') && (
         <Action
           title="Mark Done"
           extraClass="flex-1"

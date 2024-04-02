@@ -8,7 +8,6 @@ import get from 'lodash/get';
 import Icon from 'react-native-vector-icons/AntDesign';
 import JobEntitySection from '../../job/jobEntitySection';
 import {COLOR_PRIMARY} from '../../../styles/style-constants';
-import {getitemsInitialValues} from '../../../utilities/jobs';
 import AddItem from '../../forms/job/addItem';
 import Loader from '../../../common/Loader';
 import Overlay from '../../../common/overlay';
@@ -44,27 +43,34 @@ const JobItemDetails = ({jobItems}) => {
       return (
         <View className="py-1">
           <View className="flex-row">
-            <View className="basis-3/5 px-4 py-2 ">
+            <View className="basis-3/5 px-4 py-2 space-y-1">
               <View className="flex-row space-x-3 ">
-                <Text className="text-tertiaryLight">{get(item, 'type')}</Text>
-                <Text className="text-tertiaryLight">{get(item, 'brand')}</Text>
+                <Text className="text-tertiaryLight text-sm">
+                  {get(item, 'type')}
+                </Text>
+                <Text>|</Text>
+                <Text className="text-tertiaryLight text-sm">
+                  {get(item, 'brand')}
+                </Text>
               </View>
               <View>
-                <Text className="text-tertiaryLight">{get(item, 'qty')}</Text>
+                <Text className="text-tertiaryLight text-xs">
+                  {get(item, 'qty')} items
+                </Text>
               </View>
             </View>
 
-            <View className="basis-2/5 flex-row items-center justify-center space-x-3">
+            <TouchableOpacity
+              className="basis-2/5 flex-row items-center justify-center space-x-3"
+              onPress={() => toggleModal(item)}>
               <Icon
                 name="eye"
                 size={24}
                 onPress={() => {}}
                 color={COLOR_PRIMARY}
               />
-              <TouchableOpacity onPress={() => toggleModal(item)}>
-                <Text className="text-primary">View Details</Text>
-              </TouchableOpacity>
-            </View>
+              <Text className="text-primary">View Details</Text>
+            </TouchableOpacity>
           </View>
           {index + 1 < jobItems.length && (
             <View className="border  border-selectedprimary" />
@@ -72,7 +78,7 @@ const JobItemDetails = ({jobItems}) => {
         </View>
       );
     },
-    [jobItems.length,itemModal],
+    [jobItems.length, itemModal],
   );
 
   const fetchJobsConfig = () => {
@@ -109,6 +115,7 @@ const JobItemDetails = ({jobItems}) => {
 
   return (
     <>
+    <Loader loading={loading} />
       <JobEntitySection label="Items" isIcon={false}>
         {jobItems.length > 0 ? (
           <FlatList
@@ -126,7 +133,7 @@ const JobItemDetails = ({jobItems}) => {
         <Overlay visible={get(itemModal, 'visible')} toggle={toggleModal}>
           <AddItem
             toggleModal={toggleModal}
-            lable="Item details"
+            label="Item details"
             jobConfig={jobConfig}
             onSuccess={() => {}}
             itemModal={itemModal}

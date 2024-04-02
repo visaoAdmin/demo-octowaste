@@ -1,5 +1,7 @@
+import {useCallback, useState} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
-
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import EntypoIcon from 'react-native-vector-icons/Entypo';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import find from 'lodash/find';
@@ -9,17 +11,14 @@ import pullAt from 'lodash/pullAt';
 import InputPrimary from '../../../../common/inputPrimary';
 import ButtonPrimary from '../../../../common/buttonPrimary';
 import DropDownPrimary from '../../../../common/dropdownPrimary';
-import PlusIcon from '../../../../../assets/icons/common/plus.svg';
 import {
   getDimensionUnitName,
   getWeightUnitName,
 } from '../../../../utilities/jobs';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import MenuPrimary from '../../../../common/menuPrimary';
 import {validatejobitem} from '../../../../utilities/jobs';
 import {getItemPayload} from '../../../../utilities/jobs';
-import {useCallback, useState} from 'react';
 import {
   getitemsInitialValues,
   getSelectInputFields,
@@ -104,14 +103,15 @@ const AddItem = ({
 
   return (
     <>
-      <View className="mb-3">
-        <Text className="text-textprimary text-lg">{label}</Text>
+      <View className="mb-4">
+        <Text className="text-label text-lg">{label}</Text>
       </View>
       <View className="space-y-3 ">
         <View style={{zIndex: 999}}>
           <DropDownPrimary
             list={get(jobConfig, 'itemType', [])}
-            label={'select item type'}
+            label={'Item'}
+            placeholder="Select item type"
             value={get(formValues, 'item_type.value')}
             onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
             disabled={true}
@@ -182,7 +182,7 @@ const AddItem = ({
                 get(formValues, 'weight.unit'),
               )}
             </Text>
-            <View style={{zIndex: 1000}}>
+            <View style={{zIndex: 100}}>
               <MenuPrimary
                 label={<Icon name="arrow-drop-down" size={40} />}
                 menuItems={get(jobConfig, 'weightUnits', [])}
@@ -222,7 +222,7 @@ const AddItem = ({
                     get(formValues, 'dimension.unit'),
                   )}
                 </Text>
-                <View style={{zIndex: 1000}}>
+                <View style={{zIndex: 90}}>
                   <MenuPrimary
                     label={<Icon name="arrow-drop-down" size={40} />}
                     menuItems={get(jobConfig, 'dimensionsUnits', [])}
@@ -332,7 +332,7 @@ const AddItem = ({
                       }}
                     />
                   </View>
-                  {get(formValues, 'serial_number.value', []).length > 0 &&
+                  {get(formValues, 'serial_number.value', []).length > 1 &&
                     !isDisabled && (
                       <View className="basis-1/6 justify-center items-end pr-3 pb-3">
                         <TouchableOpacity
@@ -343,7 +343,7 @@ const AddItem = ({
                             );
                             setFormValues({...formValues});
                           }}>
-                          <PlusIcon width={14} height={14} />
+                          <EntypoIcon name="cross" size={30} />
                         </TouchableOpacity>
                       </View>
                     )}

@@ -3,7 +3,7 @@ import {View, Text, Image} from 'react-native';
 import Modal from 'react-native-modal';
 import ButtonPrimary from '../../../../common/buttonPrimary';
 import userImage from '../../../../../assets/images/user.png';
-import { WELCOME_SCREEN } from '../../../../constants/routes';
+import { LOGIN_SCREEN } from '../../../../constants/routes';
 
 const SuccessRegistration = ({visible, navigation}) => {
   return (
@@ -24,7 +24,7 @@ const SuccessRegistration = ({visible, navigation}) => {
             <Text className="text-sm">Please check back in sometime.</Text>
           </View>
           <View className="basis-3/12 mx-5 mt-2">
-            <ButtonPrimary title="Done" type="primary" onClick={()=>navigation.navigate(WELCOME_SCREEN)} />
+            <ButtonPrimary title="Done" type="primary" onClick={()=>navigation.navigate(LOGIN_SCREEN)} />
           </View>
         </View>
       </Modal>

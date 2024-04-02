@@ -32,7 +32,7 @@ const JobAdditionalInfo = ({job, setJob}) => {
           )
         }>
         <View className="p-5">
-          <Text>
+          <Text className="text-sm text-label">
             {get(job, 'comments.value')
               ? get(job, 'comments.value')
               : 'Add details'}

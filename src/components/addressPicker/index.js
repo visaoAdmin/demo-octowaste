@@ -17,7 +17,9 @@ export const LocationModal = ({
     <Modal
       isVisible={get(locationModal, 'visible')}
       animationIn="slideInRight"
-      animationOut="slideOutRight">
+      animationOut="slideOutRight"
+      className="p-0 m-0"
+      >
       <SafeAreaView >
         <SearchLocation
           onClose={toggleLocationModal}

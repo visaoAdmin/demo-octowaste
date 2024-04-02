@@ -1,4 +1,5 @@
 import {View, Text, TouchableOpacity} from 'react-native';
+import Icon from 'react-native-vector-icons/FontAwesome';
 import get from 'lodash/get';
 import map from 'lodash/map';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
@@ -74,10 +75,11 @@ const JobCard = ({job,actions}) => {
         {actions}
       </View>
       <View className="basis-2/12 justify-end">
-        <View className="bg-selectedprimary px-5 rounded-b-lg justify-center h-8">
+        <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
           <Text className="text-label text-xs font-normal">
             Pickup by : Desiree Renner{' '}
           </Text>
+          <Icon name="phone" size={25} />
         </View>
       </View>
     </View>

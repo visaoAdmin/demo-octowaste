@@ -9,12 +9,12 @@ const JobPoc = ({contact}) => {
     <JobEntitySection label="Person of contact" isIcon={false}>
       <View className="py-1">
         <View className="flex-row">
-          <View className="basis-3/4 px-4 py-2 ">
-            <View className="flex-row space-x-3 ">
-              <Text className="text-tertiaryLight">{get(contact, 'name')}</Text>
+          <View className="basis-3/4 px-4 py-2 space-y-1">
+            <View className="flex-row">
+              <Text className="text-tertiaryLight text-sm">{get(contact, 'name')}</Text>
             </View>
             <View>
-              <Text className="text-tertiaryLight">{get(contact, 'phone')}</Text>
+              <Text className="text-tertiaryLight text-xs">{get(contact, 'phone')}</Text>
             </View>
           </View>
 

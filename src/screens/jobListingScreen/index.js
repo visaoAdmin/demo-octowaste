@@ -24,10 +24,13 @@ import SeekerActions from '../../components/seekerActions';
 
 const EmptyJobList = () => {
   return (
-    <View className="justify-center items-center h-full flex-1">
+    <View className="justify-center items-center h-full flex-1 space-y-3">
       <JobIcon />
-      <Text className="text-xl text-textprimary">No Active job available </Text>
-      <Text>Your job will be appear here </Text>
+      <View className="items-center">
+      <Text className="text-xl text-label">No Active job available </Text>
+      <Text  className="text-textprimary">Your job will be appear here </Text>
+      </View>
+      
     </View>
   );
 };

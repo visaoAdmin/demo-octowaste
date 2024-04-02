@@ -12,6 +12,8 @@ import AddressPicker from '../../addressPicker';
 import {extractAddress, getAddress} from '../../../utilities/helpers';
 import JobValidator from '../../../utilities/validators/jobsValidator';
 
+import {EmptyLocation} from '../../basic';
+
 const JobPickUpAddress = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
   const toggleModal = () => {
@@ -105,65 +107,74 @@ const JobPickUpAddress = ({job, setJob}) => {
             onClick={onSave}
           />
         }>
-        <Text className="mb-4 text-base	font-normal text-textprimary">
+        <Text className="mb-4 text-xm	font-normal text-label">
           Add Pick-up address
         </Text>
         <AddressPicker onSuccess={onSuccess} />
-        <InputPrimary
-          label={'Address 1'}
-          errorMessage={get(formValues, 'address_1.errorMessage') || null}
-          Props={{
-            key: '1',
-            value: get(formValues, 'address_1.value') || null,
-            onChangeText: text => {
-              handleInput(text, 'address_1');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'Address 2'}
-          errorMessage={get(formValues, 'address_2.errorMessage') || null}
-          Props={{
-            key: '2',
-            value: get(formValues, 'address_2.value') || null,
-            onChangeText: text => {
-              handleInput(text, 'address_2');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'Postal code'}
-          errorMessage={get(formValues, 'postal_code.errorMessage') || null}
-          Props={{
-            key: '3',
-            value: get(formValues, 'postal_code.value') || null,
-            onChangeText: text => {
-              handleInput(text, 'postal_code');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'Suburb'}
-          errorMessage={get(formValues, 'suburb.errorMessage') || null}
-          Props={{
-            key: '4',
-            value: get(formValues, 'suburb.value') || null,
-            onChangeText: text => {
-              handleInput(text, 'suburb');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'City'}
-          errorMessage={get(formValues, 'city.errorMessage') || null}
-          Props={{
-            key: '5',
-            value: get(formValues, 'city.value') || null,
-            onChangeText: text => {
-              handleInput(text, 'city');
-            },
-          }}
-        />
+        {get(formValues, 'place_id.value') ? (
+          <>
+            <InputPrimary
+              label={'Address 1'}
+              errorMessage={get(formValues, 'address_1.errorMessage') || null}
+              Props={{
+                key: '1',
+                value: get(formValues, 'address_1.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'address_1');
+                },
+              }}
+            />
+            <InputPrimary
+              label={'Address 2'}
+              errorMessage={get(formValues, 'address_2.errorMessage') || null}
+              Props={{
+                key: '2',
+                value: get(formValues, 'address_2.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'address_2');
+                },
+              }}
+            />
+            <InputPrimary
+              label={'Postal code'}
+              errorMessage={get(formValues, 'postal_code.errorMessage') || null}
+              Props={{
+                key: '3',
+                disabled: true,
+                value: get(formValues, 'postal_code.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'postal_code');
+                },
+              }}
+            />
+            <InputPrimary
+              label={'Suburb'}
+              errorMessage={get(formValues, 'suburb.errorMessage') || null}
+              Props={{
+                key: '4',
+                disabled: true,
+                value: get(formValues, 'suburb.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'suburb');
+                },
+              }}
+            />
+            <InputPrimary
+              label={'City'}
+              errorMessage={get(formValues, 'city.errorMessage') || null}
+              Props={{
+                key: '5',
+                disabled: true,
+                value: get(formValues, 'city.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'city');
+                },
+              }}
+            />
+          </>
+        ) : (
+          <EmptyLocation />
+        )}
       </Overlay>
     </View>
   );

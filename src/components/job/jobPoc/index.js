@@ -110,11 +110,11 @@ const JobPoc = ({job, setJob}) => {
           )
         }>
         {get(job, 'name.value') && get(job, 'phone.value') ? (
-          <View className="p-4">
-            <Text className="text-tertiaryLight text-base">
+          <View className="p-4 space-y-1">
+            <Text className="text-tertiaryLight text-sm">
               {get(job, 'name.value')}
             </Text>
-            <Text className="text-tertiaryLight">
+            <Text className="text-tertiaryLight text-xs">
               {get(job, 'phone.value')}
             </Text>
           </View>

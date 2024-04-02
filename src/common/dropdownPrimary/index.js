@@ -32,10 +32,9 @@ const DropDownPrimary = ({
         mode={'outlined'}
         dropDownStyle={style.dropDownStyle}
         dropDownItemStyle={style.dropDownItemStyle}
-        activeColor="red"
         dropDownItemSelectedTextStyle={style.dropDownItemSelectedTextStyle}
         dropDownItemSelectedStyle={style.dropDownItemSelectedStyle}
-        visible={showDropDown}
+        visible={showDropDown }
         showDropDown={() => setShowDropDown(true)}
         onDismiss={() => setShowDropDown(false)}
         value={value}
@@ -44,7 +43,7 @@ const DropDownPrimary = ({
       />
       <View className="flex-row justify-between mt-1">
         <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
-        {toggleField && (
+        {toggleField && !disabled && (
           <TouchableOpacity onPress={toggleField}>
             <Text className="text-green-900 text-sm underline">Add custom</Text>
           </TouchableOpacity>

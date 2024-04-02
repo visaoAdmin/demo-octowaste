@@ -174,7 +174,7 @@ const JobDetailsScreen = ({route}) => {
             pickupAddress={get(jobDetails, 'data.pick_up_address')}
             label={'Pickp address'}
           />
-          {get(jobDetails, 'drop_off_address') && (
+          {get(jobDetails, 'data.drop_off_address') && (
             <JobPickupAddress
               pickupAddress={get(jobDetails, 'data.drop_off_address')}
               label={'Drop off address (optional)'}
