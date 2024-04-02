@@ -57,11 +57,12 @@ const SeekerActions = ({navigation, job}) => {
         }
       />
 
-      <View className="flex-1">
+      <View className="flex-1" style={{zIndex: 1000}}>
         <MenuPrimary
           label={
-            <View style={{zIndex: 1000}}>
-              <Action title="More Options" extraClass=" " />
+            <View
+              className={` border border-primary rounded-3xl h-8 justify-center items-center`}>
+              <Text className="text-primary">More Options</Text>
             </View>
           }
           menuItems={moreItems}

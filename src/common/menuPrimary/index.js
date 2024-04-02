@@ -26,6 +26,7 @@ const MenuPrimary = ({label, menuItems, onSelectValue}) => {
         }>
         {map(menuItems, menuItem => (
           <Menu.Item
+            style={{minWidth: 150}}
             onPress={() => {
               onSelectValue(get(menuItem, 'value'));
               toggleMenu();
