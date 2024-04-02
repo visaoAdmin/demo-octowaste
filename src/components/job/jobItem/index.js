@@ -15,6 +15,7 @@ import {getJobsConfig} from '../../../redux/actions/jobAction';
 import Loader from '../../../common/Loader';
 
 const JobItem = ({job, setJob}) => {
+
   const dispatch = useDispatch();
 
   const [itemModal, setItemModal] = useState({
@@ -107,6 +108,21 @@ const JobItem = ({job, setJob}) => {
             ...item,
             label: get(item, 'name'),
             key: key,
+          })),
+          brands : map(get(result, 'brands'), (item) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
+          })),
+          categories : map(get(result, 'categories'), (item) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
+          })),
+          packageTypes : map(get(result, 'packaging_types'), (item) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
           })),
           weightUnits: map(get(result, 'weight_units'), (item, key) => ({
             ...item,

@@ -25,7 +25,7 @@ import {JOB_CREATED_SUCCESS} from '../../constants/messages';
 const AddJobScreen = ({route}) => {
   const {navigation} = route.params;
   const dispatch = useDispatch();
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [payload, setPayload] = useState({});
   const [job, setJob] = useState({

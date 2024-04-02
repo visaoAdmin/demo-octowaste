@@ -19,8 +19,11 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import MenuPrimary from '../../../../common/menuPrimary';
 import {validatejobitem} from '../../../../utilities/jobs';
 import {getItemPayload} from '../../../../utilities/jobs';
-import {useState} from 'react';
-import {getitemsInitialValues} from '../../../../utilities/jobs';
+import {useCallback, useState} from 'react';
+import {
+  getitemsInitialValues,
+  getSelectInputFields,
+} from '../../../../utilities/jobs';
 
 const AddItem = ({
   type = 'add',
@@ -33,10 +36,11 @@ const AddItem = ({
 }) => {
   const isDisabled = type === 'view';
 
-
   const [formValues, setFormValues] = useState(
     getitemsInitialValues(get(itemModal, 'edit'), get(itemModal, 'data')),
   );
+
+  const selectInputFields = useCallback(getSelectInputFields(jobConfig), []);
 
   const handleInput = (value, key) => {
     const obj = {};
@@ -50,25 +54,44 @@ const AddItem = ({
   };
 
   const onSelectDropDownValue = (val, key) => {
-    if (key === 'item_type') {
-      const selectedItemType = find(
-        get(jobConfig, 'itemType'),
-        item => get(item, 'value') === val,
-      );
-      assign(get(formValues, `${key}`), {
-        value: val,
-        name: get(selectedItemType, 'label'),
-        errorMessage: null,
-      });
-      assign(get(formValues, `serial_number`), {
-        show: get(selectedItemType, 'has_serial_number'),
-        value: [''],
-      });
-      assign(get(formValues, `dimension`), {
-        show: get(selectedItemType, 'has_size'),
-        value: ['', '', ''],
-      });
+    switch (key) {
+      case 'item_type':
+        const selectedItemType = find(
+          get(jobConfig, 'itemType'),
+          item => get(item, 'value') === val,
+        );
+        assign(get(formValues, `${key}`), {
+          ...get(formValues, `${key}`),
+          value: val,
+          name: get(selectedItemType, 'label'),
+          errorMessage: null,
+        });
+        assign(get(formValues, `serial_number`), {
+          show: get(selectedItemType, 'has_serial_number'),
+          value: [''],
+        });
+        assign(get(formValues, `dimension`), {
+          show: get(selectedItemType, 'has_size'),
+          value: ['', '', ''],
+        });
+        break;
+      default:
+        assign(get(formValues, `${key}`), {
+          ...get(formValues, `${key}`),
+          value: val,
+          errorMessage: null,
+        });
+        break;
     }
+    setFormValues({...formValues});
+  };
+
+  const toggleField = key => {
+    assign(get(formValues, `${key}`), {
+      customField: !get(formValues, `${key}.customField`),
+      errorMessage: null,
+      value: undefined,
+    });
     setFormValues({...formValues});
   };
 
@@ -85,13 +108,6 @@ const AddItem = ({
         <Text className="text-textprimary text-lg">{label}</Text>
       </View>
       <View className="space-y-3 ">
-        {/* <View style={{zIndex: 1000}}>
-          <MenuPrimary
-            label={<Text>down arrow</Text>}
-            menuItems={get(jobConfig, 'dimensionsUnits', [])}
-            onSelectValue={val => console.log('check menu value-->', val)}
-          />
-        </View> */}
         <View style={{zIndex: 999}}>
           <DropDownPrimary
             list={get(jobConfig, 'itemType', [])}
@@ -102,43 +118,51 @@ const AddItem = ({
             errorMessage={get(formValues, 'item_type.errorMessage', null)}
           />
         </View>
-        <InputPrimary
-          label={'Brand'}
-          errorMessage={get(formValues, 'brand.errorMessage', null)}
-          Props={{
-            disabled: isDisabled,
-            value: get(formValues, 'brand.value', null),
-            onChangeText: text => {
-              handleInput(text, 'brand');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'Category'}
-          errorMessage={get(formValues, 'category.errorMessage', null)}
-          Props={{
-            disabled: isDisabled,
-            value: get(formValues, 'category.value', null),
-            onChangeText: text => {
-              handleInput(text, 'category');
-            },
-          }}
-        />
-        <InputPrimary
-          label={'Package Type'}
-          errorMessage={get(formValues, 'package_type.errorMessage', null)}
-          Props={{
-            disabled: isDisabled,
-            value: get(formValues, 'package_type.value', null),
-            onChangeText: text => {
-              handleInput(text, 'package_type');
-            },
-          }}
-        />
+        {map(selectInputFields, (fields, index) =>
+          get(formValues, `${get(fields, 'name')}.customField`) ? (
+            <InputPrimary
+              label={get(fields, 'label')}
+              errorMessage={get(
+                formValues,
+                `${get(fields, 'name')}.errorMessage`,
+                null,
+              )}
+              toggleField={() => toggleField(get(fields, 'name'))}
+              Props={{
+                placeholder: get(fields, 'placeholder'),
+                disabled: isDisabled,
+                value: get(formValues, `${get(fields, 'name')}.value`, null),
+                onChangeText: text => {
+                  onSelectDropDownValue(text, get(fields, 'name'));
+                },
+              }}
+            />
+          ) : (
+            <View style={{zIndex: 100 - index + 1}}>
+              <DropDownPrimary
+                list={get(fields, 'list', [])}
+                label={get(fields, 'label')}
+                value={get(formValues, `${get(fields, 'name')}.value`)}
+                onSelectValue={val =>
+                  onSelectDropDownValue(val, get(fields, 'name'))
+                }
+                disabled={true}
+                errorMessage={get(
+                  formValues,
+                  `${get(fields, 'name')}.errorMessage`,
+                  null,
+                )}
+                toggleField={() => toggleField(get(fields, 'name'))}
+              />
+            </View>
+          ),
+        )}
+
         <InputPrimary
           label={'Quantity'}
           errorMessage={get(formValues, 'quantity.errorMessage', null)}
           Props={{
+            placeholder: 'Quantity of items',
             disabled: isDisabled,
             keyboardType: 'numeric',
             value: get(formValues, 'quantity.value', '').toString(),

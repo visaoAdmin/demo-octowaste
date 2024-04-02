@@ -12,6 +12,7 @@ import JobPrice from '../../components/jobDetails/jobPrice';
 import JobPickUpdate from '../../components/jobDetails/jobPickUpdate';
 import JobPickupAddress from '../../components/jobDetails/JobPickupAddress';
 import JobComment from '../../components/jobDetails/jobComment';
+
 import {HOME_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader';
 import {showMessage} from '../../utilities/helpers';
@@ -26,7 +27,6 @@ import {
 } from '../../constants/messages';
 import Overlay from '../../common/overlay';
 import SuccessIcon from '../../../assets/common/success.svg';
-
 import BackIcon from '../../../assets/common/backArrow.svg';
 
 const JobDetailsScreen = ({route}) => {
@@ -148,8 +148,6 @@ const JobDetailsScreen = ({route}) => {
     fetchJobDetails();
   }, []);
 
-  console.log('check job details -->', jobDetails);
-
   return (
     <View
       className="flex-column   bg-white"
@@ -198,29 +196,27 @@ const JobDetailsScreen = ({route}) => {
               }}
             />
           </View>
-          
-            {get(jobDetails, 'data.status.value') === 0 && (
-              <View className="flex-1">
+
+          {get(jobDetails, 'data.action.can_accept') && (
+            <View className="flex-1">
               <ButtonPrimary
                 icon="check"
                 title={'Accept'}
                 type="primary"
                 onClick={onAcceptJob}
               />
-              </View>
-            )}
-            {get(jobDetails, 'data.status.value') === 1 && (
-               <View className="flex-1">
+            </View>
+          )}
+          {get(jobDetails, 'data.action.can_decline') && (
+            <View className="flex-1">
               <ButtonPrimary
                 icon="close-circle-outline"
                 title={'Reject'}
                 type="primary"
                 onClick={onRejectJob}
               />
-              </View>
-            )}
-            {/* <ButtonPrimary leftIcon="check" title={get(jobDetails,'data.status.value')===1 ? "Reject" :  "Accept"} type="primary" onClick={get(jobDetails,'status.value')===1 ? onRejectJob : onAcceptJob } /> */}
-          
+            </View>
+          )}
         </View>
       ) : (
         <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">

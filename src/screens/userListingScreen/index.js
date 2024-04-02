@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
-import {useDispatch, useSelector} from 'react-redux';
+import {useDispatch} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 
 import get from 'lodash/get';
@@ -11,30 +11,10 @@ import omit from 'lodash/omit';
 
 import Loader from '../../common/Loader';
 import {getUsers} from '../../redux/actions/userAction';
-import Action from '../../common/action';
-import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 import UserCard from '../../components/userCard';
 import {userFilters} from '../../utilities/user';
 import Users from '../../../assets/common/users.svg';
 import FilterChip from '../../common/filterChip';
-
-const SeekerActions = ({navigation, job}) => {
-  return (
-    <>
-      <Action title="More Info1" extraClass="mr-3 basis-1/2 " />
-      <Action
-        title="View details"
-        extraClass="basis-1/2 "
-        onClick={() =>
-          navigation.navigate(JOB_DETAILS_SCREEN, {
-            navigation: navigation,
-            jobId: get(job, 'id'),
-          })
-        }
-      />
-    </>
-  );
-};
 
 const EmptyList = () => {
   return (
@@ -45,33 +25,15 @@ const EmptyList = () => {
   );
 };
 
-const AdminActions = ({navigation, job}) => {
-  return (
-    <>
-      <Action
-        title="View details"
-        extraClass="flex-1"
-        onClick={() =>
-          navigation.navigate(JOB_DETAILS_SCREEN, {
-            navigation: navigation,
-            jobId: get(job, 'id'),
-          })
-        }
-      />
-    </>
-  );
-};
-
 const UserListingScreen = props => {
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [initialLoader, setInitialLoader] = useState(true);
-  const role = useSelector(state => get(state, 'user.user.role.value'));
   const [users, setUsers] = useState({
     data: [],
     pagination: {per_page: 5, current_page: 1},
-    status: 0,
+    status: 2,
   });
 
   const fetchUsers = (page = 1, status) => {
@@ -113,9 +75,12 @@ const UserListingScreen = props => {
     fetchUsers(1, val);
   };
 
-  const onRefresh=()=>{
-    fetchUsers(1, get(users, 'status'))
-  }
+  const onRefresh = () => {
+    assign(users, {
+      data: [],
+    });
+    fetchUsers(1, get(users, 'status'));
+  };
 
   useEffect(() => {
     isFocused && onRefresh();
@@ -135,7 +100,7 @@ const UserListingScreen = props => {
               <FilterChip
                 label={get(userFilter, 'name')}
                 selected={get(userFilter, 'value') === get(users, 'status')}
-                value={'1'}
+                value={get(userFilter, 'value')}
                 onClick={val => onChangeFilter(val)}
               />
             ))}
@@ -152,13 +117,6 @@ const UserListingScreen = props => {
                 <UserCard
                   user={item}
                   navigation={props.navigation}
-                  actions={
-                    role === 1 ? (
-                      <AdminActions navigation={props.navigation} job={item} />
-                    ) : (
-                      <SeekerActions navigation={props.navigation} job={item} />
-                    )
-                  }
                   onRefresh={onRefresh}
                 />
               )}

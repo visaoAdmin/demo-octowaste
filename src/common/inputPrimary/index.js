@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import {TextInput} from 'react-native-paper';
 import styles from './styles';
@@ -15,6 +15,7 @@ const InputPrimary = props => {
     style,
     onClickLeftIcon,
     onClickRightIcon,
+    toggleField,
   } = props;
   return (
     <View className="space-y-0">
@@ -41,7 +42,14 @@ const InputPrimary = props => {
         mode="outlined"
         label={label}
       />
-      <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
+      <View className="flex-row justify-between">
+        <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
+        {toggleField && (
+          <TouchableOpacity onPress={toggleField}>
+            <Text className="text-green-900 underline">Select existing</Text>
+          </TouchableOpacity>
+        )}
+      </View>
     </View>
   );
 };

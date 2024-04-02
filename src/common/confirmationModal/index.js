@@ -19,7 +19,7 @@ export default function ConfirmationModal({
       isVisible={isVisible}
       className="m-4 justify-center"
       onBackdropPress={onBackdropPress}>
-      <View className="bg-white min-h-1/4 rounded-2xl px-4 overflow-hidden">
+      <View className="bg-white min-h-1/4 rounded-xl px-4 overflow-hidden">
         {closeHandler && (
           <TouchableOpacity
             onPress={closeHandler}

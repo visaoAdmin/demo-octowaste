@@ -4,7 +4,7 @@ import assign from 'lodash/assign';
 import compact from 'lodash/compact';
 import pick from 'lodash/pick';
 import moment from 'moment';
-import find from 'lodash/find'
+import find from 'lodash/find';
 import JobValidator from './validators/jobsValidator';
 
 export const getitemsInitialValues = (edit, item) => {
@@ -14,10 +14,15 @@ export const getitemsInitialValues = (edit, item) => {
       name: edit ? get(item, 'type_name', '') : undefined,
       errorMessage: null,
     },
-    brand: {value: edit ? get(item, 'brand') : undefined, errorMessage: null},
+    brand: {
+      value: edit ? get(item, 'brand') : undefined,
+      errorMessage: null,
+      customField: false,
+    },
     category: {
       value: edit ? get(item, 'category') : undefined,
       errorMessage: null,
+      customField: false,
     },
     quantity: {
       value: edit ? get(item, 'qty') : '',
@@ -26,6 +31,7 @@ export const getitemsInitialValues = (edit, item) => {
     package_type: {
       value: edit ? get(item, 'packaging_type') : undefined,
       errorMessage: null,
+      customField: false,
     },
     dimension: {
       value: edit ? get(item, 'package_dimension.size') : ['', '', ''],
@@ -205,19 +211,19 @@ export const jobFilters = [
   },
   {
     name: 'Upcoming',
-    value: "upcoming",
+    value: 'upcoming',
   },
   {
     name: 'Past',
-    value: "past",
+    value: 'past',
   },
   {
     name: 'Unfinished',
-    value: "unfinished",
+    value: 'unfinished',
   },
 ];
 
-export const recyclerJobFilters= [
+export const recyclerJobFilters = [
   {
     name: 'All',
     value: 'all',
@@ -238,9 +244,7 @@ export const recyclerJobFilters= [
     name: 'Completed',
     value: 3,
   },
-]
-
-
+];
 
 export const getDimensionUnitName = (
   dimensionsUnits,
@@ -260,3 +264,24 @@ export const getWeightUnitName = (weightUnits, selectedWeightUnit) => {
   );
   return get(selectedWeight, 'name');
 };
+
+export const getSelectInputFields = jobConfig => [
+  {
+    name: 'brand',
+    list: get(jobConfig, 'brands'),
+    placeholder: 'Select brand',
+    label: 'Brand',
+  },
+  {
+    name: 'category',
+    list: get(jobConfig, 'categories'),
+    placeholder: 'Select category',
+    label: 'Category',
+  },
+  {
+    name: 'package_type',
+    list: get(jobConfig, 'packageTypes'),
+    placeholder: 'Select package type',
+    label: 'Package type',
+  },
+];

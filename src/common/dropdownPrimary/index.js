@@ -1,8 +1,12 @@
 import {useState} from 'react';
-import {StyleSheet, Text} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
 import {PaperProvider} from 'react-native-paper';
-import {COLOR_PRIMARY,COLOR_BACKGROUND_PRIMARY,theme} from '../../styles/style-constants';
+import {
+  COLOR_PRIMARY,
+  COLOR_BACKGROUND_PRIMARY,
+  theme,
+} from '../../styles/style-constants';
 
 const DropDownPrimary = ({
   label,
@@ -10,7 +14,8 @@ const DropDownPrimary = ({
   value,
   onSelectValue,
   disabled = false,
-  errorMessage
+  errorMessage,
+  toggleField,
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
@@ -19,15 +24,15 @@ const DropDownPrimary = ({
       <DropDown
         label={label}
         inputProps={{
-          style:{
-            backgroundColor:"white"
-          }
+          style: {
+            backgroundColor: 'white',
+          },
         }}
         theme={theme}
         mode={'outlined'}
         dropDownStyle={style.dropDownStyle}
         dropDownItemStyle={style.dropDownItemStyle}
-        activeColor='red'
+        activeColor="red"
         dropDownItemSelectedTextStyle={style.dropDownItemSelectedTextStyle}
         dropDownItemSelectedStyle={style.dropDownItemSelectedStyle}
         visible={showDropDown}
@@ -37,7 +42,14 @@ const DropDownPrimary = ({
         setValue={onSelectValue}
         list={list}
       />
-       <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
+      <View className="flex-row justify-between mt-1">
+        <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
+        {toggleField && (
+          <TouchableOpacity onPress={toggleField}>
+            <Text className="text-green-900 text-sm underline">Add custom</Text>
+          </TouchableOpacity>
+        )}
+      </View>
     </PaperProvider>
   );
 };
@@ -50,16 +62,16 @@ const style = StyleSheet.create({
     zIndex: 999,
     backgroundColor: 'white',
   },
-  dropDownItemStyle:{
-    backgroundColor:"white"
+  dropDownItemStyle: {
+    backgroundColor: 'white',
   },
-  dropDownItemSelectedTextStyle:{
-    color:COLOR_PRIMARY
+  dropDownItemSelectedTextStyle: {
+    color: COLOR_PRIMARY,
   },
-  dropDownItemSelectedStyle:{
-    backgroundColor:COLOR_BACKGROUND_PRIMARY,
-    color:COLOR_PRIMARY
-  }
+  dropDownItemSelectedStyle: {
+    backgroundColor: COLOR_BACKGROUND_PRIMARY,
+    color: COLOR_PRIMARY,
+  },
 });
 
 export default DropDownPrimary;

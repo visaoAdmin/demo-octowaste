@@ -77,6 +77,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
 
   return (
     <>
+    {get(job,'action.view_details') && 
       <Action
         title="View details"
         extraClass="mr-3 flex-1"
@@ -87,7 +88,8 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
           })
         }
       />
-      {get(job, 'status.value') === 1 && (
+}
+      {get(job, 'action.can_job_started') && (
         <Action
           title="Mark Started"
           extraClass="flex-1"
@@ -101,7 +103,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading}) => {
           }
         />
       )}
-      {get(job, 'status.value') === 2 && (
+      {get(job, 'action.can_job_marked_completed') === 2 && (
         <Action
           title="Mark Done"
           extraClass="flex-1"

@@ -61,7 +61,7 @@ const UserCard = ({user, onRefresh}) => {
           </View>
           <View className="basis-10/12 ">
             <View className="flex-row justify-between">
-              <Text className="text-xl text-tertiary">Rahul</Text>
+              <Text className="text-xl text-tertiary">{get(user,"name")}</Text>
               <OctIcon
                 name="info"
                 size={18}
@@ -85,7 +85,7 @@ const UserCard = ({user, onRefresh}) => {
             </Text>
           </View>
           <View className="justify-center items-center h-full">
-            <StatusTag type="pending" />
+            <StatusTag type={get(user,"status.name")} />
           </View>
         </View>
       </View>

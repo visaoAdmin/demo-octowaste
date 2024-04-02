@@ -74,6 +74,19 @@ export const getJobsDetails =
       });
   };
 
+export const deleteJob =
+  id =>
+  (dispatch, getState, {api}) => {
+    return api
+      .delete(`${JOBS}/${id}`)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
 export const applyJob =
   payload =>
   (dispatch, getState, {api}) => {

@@ -17,10 +17,10 @@ import {getJobs} from '../../redux/actions/jobAction';
 import Action from '../../common/action';
 import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 import {jobFilters, recyclerJobFilters} from '../../utilities/jobs';
-import MenuPrimary from '../../common/menuPrimary';
-import JobIcon from '../../../assets/common/users.svg';
+import JobIcon from '../../../assets/common/noJob.svg';
 import RecyclerActions from '../../components/recyclerActions';
 import FilterChip from '../../common/filterChip';
+import SeekerActions from '../../components/seekerActions';
 
 const EmptyJobList = () => {
   return (
@@ -29,47 +29,6 @@ const EmptyJobList = () => {
       <Text className="text-xl text-textprimary">No Active job available </Text>
       <Text>Your job will be appear here </Text>
     </View>
-  );
-};
-
-const SeekerActions = ({navigation, job}) => {
-  const moreItems = [
-    {
-      key: '1',
-      label: (
-        <View>
-          <Text>Delete</Text>
-        </View>
-      ),
-      value: 'delete',
-    },
-  ];
-  return (
-    <>
-      <Action
-        title="View details"
-        extraClass="mr-3 flex-1"
-        onClick={() =>
-          navigation.navigate(JOB_DETAILS_SCREEN, {
-            navigation: navigation,
-            jobId: get(job, 'id'),
-          })
-        }
-      />
-
-      <View className="flex-1" style={{zIndex: 1000}}>
-        <MenuPrimary
-          label={
-            <View
-              className={` border border-primary rounded-3xl h-8 justify-center items-center`}>
-              <Text className="text-primary">More Options</Text>
-            </View>
-          }
-          menuItems={moreItems}
-          onSelectValue={val => console.log('check menu value-->', val)}
-        />
-      </View>
-    </>
   );
 };
 
@@ -118,7 +77,7 @@ const JobListingScreen = props => {
       .then(result => {
         assign(jobs, {
           data:
-            page === 1 && get(jobs,'filter')!==filter
+            page === 1 && get(jobs, 'filter') !== filter
               ? get(result, 'data')
               : [...get(jobs, 'data', []), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
@@ -140,7 +99,14 @@ const JobListingScreen = props => {
       case 1:
         return <AdminActions navigation={props.navigation} job={item} />;
       case 2:
-        return <SeekerActions navigation={props.navigation} job={item} />;
+        return (
+          <SeekerActions
+            navigation={props.navigation}
+            job={item}
+            onRefresh={onRefresh}
+            setLoading={setLoading}
+          />
+        );
       case 3:
         return (
           <RecyclerActions
@@ -155,16 +121,16 @@ const JobListingScreen = props => {
 
   const onChangeFilter = val => {
     setInitialLoader(true);
-    assign(jobs,{
-      data : []
-    })
+    assign(jobs, {
+      data: [],
+    });
     fetchJobs(1, val);
   };
 
   const onRefresh = useCallback(() => {
-    assign(jobs,{
-      data : []
-    })
+    assign(jobs, {
+      data: [],
+    });
     fetchJobs(1, get(jobs, 'filter'));
   }, [get(jobs, 'filter')]);
 
