@@ -9,6 +9,7 @@ export const StatusTag = ({type}) => {
   switch (type) {
     case 'Approved':
     case 'Accepted':
+    case 'Applied':
       textColor = '#08979c';
       borderColor = '#87e8de';
       bgColor = '#e6fffb';
@@ -20,10 +21,16 @@ export const StatusTag = ({type}) => {
       bgColor = '#fffbe6';
       break;
 
+    case 'Started':
+      textColor = '#7cb305';
+      borderColor = '#eaff8f';
+      bgColor = '#fcffe6';
+      break;
+      
     case 'Completed':
-      textColor = '#08979c';
-      borderColor = '#87e8de';
-      bgColor = '#e6fffb';
+      textColor = '#389e0d';
+      borderColor = '#b7eb8f';
+      bgColor = '#f6ffed';
       break;
 
     case 'Rejected':

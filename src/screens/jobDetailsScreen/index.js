@@ -133,7 +133,11 @@ const JobDetailsScreen = ({route}) => {
         fetchJobDetails();
         setLoading(false);
       })
-      .catch(() => {
+      .catch((error) => {
+        if(get(error,'code')===1){
+          toggleConfirmationModal()
+          fetchJobDetails()
+        }
         setLoading(false);
       });
   };
@@ -157,7 +161,7 @@ const JobDetailsScreen = ({route}) => {
         fetchJobDetails();
         setLoading(false);
       })
-      .catch(() => {
+      .catch(() => { 
         setLoading(false);
       });
   };
