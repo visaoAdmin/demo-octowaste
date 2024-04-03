@@ -2,6 +2,9 @@ import {View, Text, Linking, TouchableOpacity} from 'react-native';
 import LocationIcon from '../../../assets/common/navigation.svg';
 import PhoneIcon from '../../../assets/common/phone.svg';
 import get from 'lodash/get';
+import moment from 'moment';
+import {ExpandableCalendar, CalendarProvider} from 'react-native-calendars';
+import {COLOR_SELECTED_PRIMARY} from '../../styles/style-constants';
 
 export const EmptyLocation = () => {
   return (
@@ -51,5 +54,22 @@ export const AdminJobCardFooter = ({job}) => {
         <PhoneIcon />
       </TouchableOpacity>
     </View>
+  );
+};
+
+export const Calender = ({onChangeDate, value}) => {
+  console.log('check value-->', value);
+  const onDate = val => {
+    onChangeDate(get(val, 'dateString'));
+  };
+  return (
+    <CalendarProvider date={value}>
+      <ExpandableCalendar
+        onDayPress={onDate}
+        selectedDate={value}
+        initialDate={value}
+        theme={{selectedDayBackgroundColor: COLOR_SELECTED_PRIMARY}}
+      />
+    </CalendarProvider>
   );
 };

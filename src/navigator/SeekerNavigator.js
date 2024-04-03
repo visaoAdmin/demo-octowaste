@@ -24,7 +24,6 @@ const OnBoardkNavigator = () => {
       <Stack.Screen name={NOTIFICATION_SCREEN} component={NotificationScreen} />
       <Stack.Screen name={ADD_JOB_SCREEN} component={AddJobScreen} />
       <Stack.Screen name={JOB_DETAILS_SCREEN} component={JobDetailsScreen} />
-      <Stack.Screen name={JOB_SCHEDULE_SCREEN} component={JobScheduleScreen} />
     </Stack.Navigator>
   );
 };
