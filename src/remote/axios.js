@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 console.log('Config.API_URL', Config.API_URL);
 
 const instance = axios.create({
-  baseURL: Config.API_URL,
+  baseURL: "http://192.168.1.22:4000/api/v1",
   timeout: 30000,
   headers: {
     Accept: 'application/json',

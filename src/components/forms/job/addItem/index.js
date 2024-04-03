@@ -114,7 +114,7 @@ const AddItem = ({
             placeholder="Select item type"
             value={get(formValues, 'item_type.value')}
             onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
-            disabled={true}
+            disabled={isDisabled}
             errorMessage={get(formValues, 'item_type.errorMessage', null)}
           />
         </View>
@@ -146,7 +146,7 @@ const AddItem = ({
                 onSelectValue={val =>
                   onSelectDropDownValue(val, get(fields, 'name'))
                 }
-                disabled={true}
+                disabled={isDisabled}
                 errorMessage={get(
                   formValues,
                   `${get(fields, 'name')}.errorMessage`,

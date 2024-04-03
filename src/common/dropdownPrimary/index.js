@@ -19,6 +19,10 @@ const DropDownPrimary = ({
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
+  const toggleDropDown=()=>{
+    !disabled && setShowDropDown(!showDropDown)
+  }
+
   return (
     <PaperProvider>
       <DropDown
@@ -27,6 +31,7 @@ const DropDownPrimary = ({
           style: {
             backgroundColor: 'white',
           },
+          disabled: disabled,
         }}
         theme={theme}
         mode={'outlined'}
@@ -34,9 +39,9 @@ const DropDownPrimary = ({
         dropDownItemStyle={style.dropDownItemStyle}
         dropDownItemSelectedTextStyle={style.dropDownItemSelectedTextStyle}
         dropDownItemSelectedStyle={style.dropDownItemSelectedStyle}
-        visible={showDropDown }
-        showDropDown={() => setShowDropDown(true)}
-        onDismiss={() => setShowDropDown(false)}
+        visible={!disabled &&showDropDown}
+        showDropDown={toggleDropDown}
+        onDismiss={toggleDropDown}
         value={value}
         setValue={onSelectValue}
         list={list}
