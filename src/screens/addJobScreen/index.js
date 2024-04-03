@@ -127,7 +127,7 @@ const AddJobScreen = ({route}) => {
 
       {step === 2 && (
         <View className="basis-5/6 pt-5 relative">
-          <ScrollView className="px-4 " keyboardShouldPersistTaps="handled">
+          <ScrollView className="px-4 ">
             <JobPoc job={job} setJob={setJob} />
             <JobPickUpDate job={job} setJob={setJob} />
             <JobPickupAddress job={job} setJob={setJob} />

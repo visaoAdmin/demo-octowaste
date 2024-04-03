@@ -13,7 +13,7 @@ export const EmptyLocation = () => {
 };
 
 export const SeekerJobCardFooter = ({job}) => {
-  console.log('check job->',job)
+  console.log('check job->', job);
   return (
     <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
       <Text className="text-label text-xs font-normal">
@@ -47,16 +47,9 @@ export const AdminJobCardFooter = ({job}) => {
   return (
     <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
       <View className="flex-row">
-      <Text className="text-label text-xs font-normal">
-        Created by : {get(job, 'seeker.name')}
-      </Text>
-      
-      </View>
-      <View className="flex-row">
-      <Text className="text-label text-xs font-normal">
-        Pickup by : {get(job, 'recyler.name')}
-      </Text>
-      
+        <Text className="text-label text-xs font-normal">
+          Created by : {get(job, 'seeker.name')}
+        </Text>
       </View>
      
     </View>

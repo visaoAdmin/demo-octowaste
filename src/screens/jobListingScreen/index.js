@@ -77,7 +77,6 @@ const JobListingScreen = props => {
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
-        console.log('check job-->11',result)
         assign(jobs, {
           data:
             page === 1

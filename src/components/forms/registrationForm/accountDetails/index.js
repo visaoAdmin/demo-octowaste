@@ -1,16 +1,10 @@
-import {View, Text,KeyboardAvoidingView} from 'react-native';
+import {View, Text} from 'react-native';
 import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get';
 import assign from 'lodash/assign'
 
 const AccountDetails = ({formValues,setFormValues, handleInput}) => {
   return (
-    <KeyboardAvoidingView
-      behavior="padding"
-      resetScrollToCoords={{ x: 0, y: 0 }}
-      scrollEnabled={false}
-      style={{flex:1}}
-    >
     <View className="mx-4 flex flex-col space-y-4">
       <Text className="text-tertiary text-3xl">Setup Account</Text>
       <View>
@@ -67,7 +61,6 @@ const AccountDetails = ({formValues,setFormValues, handleInput}) => {
       </View>
       <View></View>
     </View>
-    </KeyboardAvoidingView>
   );
 };
 

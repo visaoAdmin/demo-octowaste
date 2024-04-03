@@ -3,6 +3,7 @@ import HomeIcon from '../../../assets/icons/tabicons/home.svg';
 import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
 import JobIcon from '../../../assets/icons/tabicons/jobs.svg';
 import ProfileIcon from '../../../assets/icons/tabicons/profile.svg';
+import Icon from 'react-native-vector-icons/Feather';
 
 const getLabel = (label, isFocused) => {
   let icon = undefined;
@@ -17,7 +18,7 @@ const getLabel = (label, isFocused) => {
       icon = <CalendarIcon />;
       break;
     case 'Users':
-      icon = <CalendarIcon />;
+      icon = <Icon name="users" size={20} color="black" />;
       break;
     case 'Profile':
       icon = <ProfileIcon />;

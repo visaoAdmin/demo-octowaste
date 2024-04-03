@@ -1,5 +1,5 @@
-import {View, ScrollView, Text} from 'react-native';
-import {useState, useCallback} from 'react';
+import {View, ScrollView} from 'react-native';
+import {useState} from 'react';
 import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -171,6 +171,7 @@ const RegistrationScreen = ({navigation}) => {
 
   return (
     <View className="bg-white">
+      <Loader loading={loading}/>
       <View
         className="basis-1/6 mx-4 flex flex-row space-between  items-center"
         key="header">
@@ -184,6 +185,15 @@ const RegistrationScreen = ({navigation}) => {
         {getregistrationForm(get(registration, 'screen'))}
         <RegistrationFooter registration={registration} onNext={onNext} />
       </View>
+      {registrationSuccess && (
+        <SuccessRegistration
+          visible={registrationSuccess}
+          navigation={navigation}
+          message="Profile Submitted"
+          type="registration"
+          setVisible={setRegistrationSuccess}
+        />
+      )}
     </View>
   );
 };

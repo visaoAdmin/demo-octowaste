@@ -22,7 +22,7 @@ const LoginScreen = ({navigation}) => {
     email: {value: undefined, errorMessage: null},
     password: {value: undefined, errorMessage: null, secureText: true},
   });
-  const [registrationPending, setRegistrationPending] = useState(false);
+  const [loginPending, setLoginPending] = useState(false);
 
   const handleInput = (value, key) => {
     const obj = {};
@@ -42,7 +42,7 @@ const LoginScreen = ({navigation}) => {
         setLoading(false);
       })
       .catch(error => {
-        if (get(error, 'code') === 1) setRegistrationPending(true);
+        if (get(error, 'code') === 1) setLoginPending(true);
         setLoading(false);
       });
   };
@@ -131,10 +131,13 @@ const LoginScreen = ({navigation}) => {
           />
         </View>
       </View>
-      {registrationPending && (
+      {loginPending && (
         <SuccessRegistration
-          visible={registrationPending}
+          visible={loginPending}
+          setVisible={setLoginPending}
           navigation={navigation}
+          message = "Profile under review"
+          type="login"
         />
       )}
     </View>
