@@ -8,9 +8,13 @@ import isNull from 'lodash/isNull';
 import assign from 'lodash/assign';
 import BackArrow from '../../../assets/common/backArrow.svg';
 import ChevronRightArrow from '../../../assets/common/chevron_right.svg';
-import {fetchNotifications} from '../../redux/actions/authAction';
+import {
+  fetchNotifications,
+  markReadNotification,
+} from '../../redux/actions/authAction';
 import Loader from '../../common/Loader';
 import style from './styles';
+import {notificationRedirect} from '../../utilities/pushNotification';
 
 const Filters = [
   {
@@ -48,6 +52,7 @@ const NotificationScreen = ({navigation}) => {
     }
     dispatch(fetchNotifications(params))
       .then(result => {
+        console.log('check notification data-->', result);
         setNotifications({
           data:
             page === 1
@@ -63,10 +68,26 @@ const NotificationScreen = ({navigation}) => {
       });
   };
 
+  const onMarkReadNotification = id => {
+    setLoading(true);
+    dispatch(markReadNotification([id]))
+      .then(() => {
+        getNotification(1);
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
+  const onClickNotification = item => {
+    notificationRedirect(item, navigation, onMarkReadNotification);
+  };
+
   useEffect(() => {
     getNotification(1);
   }, []);
-  
+
   return (
     <View className="bg-white flex flex-1">
       <Loader loading={loading} />
@@ -108,6 +129,7 @@ const NotificationScreen = ({navigation}) => {
           }}
           renderItem={({item, index}) => (
             <List.Item
+              onPress={() => onClickNotification(item)}
               key={index}
               title={get(item, 'notification.notification.title')}
               titleStyle={style.listTitle}

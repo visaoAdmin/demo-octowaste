@@ -10,7 +10,7 @@ import assign from 'lodash/assign';
 import map from 'lodash/map';
 import omit from 'lodash/omit';
 
-import {ADD_JOB_SCREEN} from '../../constants/routes';
+import {ADD_JOB_SCREEN, HOME_SCREEN } from '../../constants/routes';
 import JobCard from '../../components/jobCard';
 import Loader from '../../common/Loader';
 import {getJobs} from '../../redux/actions/jobAction';
@@ -44,6 +44,7 @@ const AdminActions = ({navigation, job}) => {
           navigation.navigate(JOB_DETAILS_SCREEN, {
             navigation: navigation,
             jobId: get(job, 'id'),
+            onBack : HOME_SCREEN
           })
         }
       />
@@ -148,8 +149,9 @@ const JobListingScreen = props => {
     <>
       <View className="flex flex-col bg-white">
         {initialLoader && <Loader loading={loading} />}
-        <View className=" basis-1/12 bg-red px-5 justify-center">
+        <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
+
         </View>
 
         <View className="basis-1/12 flex flex-row items-center pl-5">

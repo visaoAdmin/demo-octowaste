@@ -4,7 +4,7 @@ import {
   LOGIN,
   CHANGE_PASSWORD,
   FCM,
-  NOTIFICATIONS
+  NOTIFICATIONS,
 } from '../../constants/apis';
 import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
@@ -110,6 +110,19 @@ export const fetchNotifications =
     const url = getUrl(NOTIFICATIONS, params);
     return api
       .get(url)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const markReadNotification =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(`${NOTIFICATIONS}/mark-seen`, payload)
       .then(result => {
         return result;
       })

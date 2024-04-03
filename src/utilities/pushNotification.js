@@ -6,18 +6,15 @@ import {showMessage} from './helpers';
 import {navigate} from './rootNavigation';
 
 import {HOME_SCREEN} from '../constants/routes';
-
-/////Admin
-const NEW_USER_ONBOARD = "new-user-onboarded";
-
-/////Seeker
-const APPLIED_FOR_JOB = "recycler-applied-job";
-const DELCINE_JOB = "recycler-declined-job";
-const MARK_JOB_STARTED = "mark-job-started";
-const MARK_JOB_ENDED = "mark-job-ended";
-
-///Recycler
-const NEW_JOB_ADDED = "new-job-added";
+import {
+  NEW_USER_ONBOARD,
+  APPLIED_FOR_JOB,
+  DELCINE_JOB,
+  MARK_JOB_STARTED,
+  MARK_JOB_ENDED,
+  NEW_JOB_ADDED,
+} from '../constants';
+import {JOB_DETAILS_SCREEN, NOTIFICATION_SCREEN} from '../constants/routes';
 
 const isIOS = Platform.OS === 'ios';
 
@@ -37,12 +34,11 @@ const AndroidPermission = async () => {
     const granted = await PermissionsAndroid.request(
       PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
     );
-    
+
     if (granted) {
       return true;
     }
   } catch (error) {
-    
     return false;
   }
 };
@@ -68,7 +64,7 @@ const notificationNavigation = (type, id) => {
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
-    notificationNavigation()
+    notificationNavigation();
   });
 
   messaging().onMessage(async remoteMessage => {
@@ -80,4 +76,38 @@ export const notificationListner = () => {
       get(remoteMessage, 'notification.body'),
     );
   });
+};
+
+export const notificationRedirect = (
+  item,
+  navigation,
+  onMarkReadNotification,
+) => {
+  const type = get(item, 'notification.data.notification_type');
+  console.log('check type value-->', type);
+  switch (type) {
+    case NEW_USER_ONBOARD:
+      navigation.navigate(HOME_SCREEN, {
+        screen: 'Users',
+      });
+      console.log('otside seen-->', item);
+      if (!get(item, 'seen')) {
+        console.log('in seen');
+        onMarkReadNotification(get(item, 'id'));
+      }
+      break;
+    case APPLIED_FOR_JOB:
+    case DELCINE_JOB:
+    case MARK_JOB_STARTED:
+    case MARK_JOB_ENDED:
+    case NEW_JOB_ADDED:
+      navigation.navigate(JOB_DETAILS_SCREEN, {
+        navigation: navigation,
+        jobId: get(item, 'notification.data.job_id'),
+        onBack: NOTIFICATION_SCREEN,
+      });
+      if (!get(item, 'seen')) {
+        onMarkReadNotification(get(item, 'id'));
+      }
+  }
 };

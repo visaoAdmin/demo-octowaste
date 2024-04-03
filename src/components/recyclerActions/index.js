@@ -4,7 +4,7 @@ import {Text, View} from 'react-native';
 import Action from '../../common/action';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
-import {JOB_DETAILS_SCREEN} from '../../constants/routes';
+import {JOB_DETAILS_SCREEN, HOME_SCREEN} from '../../constants/routes';
 import {markJobStarted, markJobCompleted} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
 import Overlay from '../../common/overlay';
@@ -87,6 +87,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoade
           navigation.navigate(JOB_DETAILS_SCREEN, {
             navigation: navigation,
             jobId: get(job, 'id'),
+            onBack : HOME_SCREEN
           })
         }
       />

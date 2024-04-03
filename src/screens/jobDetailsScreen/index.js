@@ -31,7 +31,7 @@ import SuccessIcon from '../../../assets/common/success.svg';
 import BackIcon from '../../../assets/common/backArrow.svg';
 
 const JobDetailsScreen = ({route}) => {
-  const {navigation, jobId} = route.params;
+  const {navigation, jobId, onBack} = route.params;
   const user = useSelector(state => get(state, 'user.user'));
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -179,7 +179,7 @@ const JobDetailsScreen = ({route}) => {
       }}>
       <Loader loading={loading} />
       <TouchableOpacity
-        onPress={() => navigation.navigate(HOME_SCREEN)}
+        onPress={() => navigation.navigate(onBack)}
         className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />
