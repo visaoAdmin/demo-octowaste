@@ -117,3 +117,16 @@ export const fetchNotifications =
         throw error;
       });
   };
+
+export const markReadNotification =
+  payload =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(`${CHANGE_PASSWORD}/`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };

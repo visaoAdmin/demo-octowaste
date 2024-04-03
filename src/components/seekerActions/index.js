@@ -3,7 +3,7 @@ import {View, Text} from 'react-native';
 import Icon from 'react-native-vector-icons/AntDesign';
 import {COLOR_PRIMARY} from '../../styles/style-constants';
 import Action from '../../common/action';
-import {JOB_DETAILS_SCREEN} from '../../constants/routes';
+import {JOB_DETAILS_SCREEN, NOTIFICATION_SCREEN, HOME_SCREEN} from '../../constants/routes';
 import MenuPrimary from '../../common/menuPrimary';
 import {deleteJob} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
@@ -78,6 +78,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
             navigation.navigate(JOB_DETAILS_SCREEN, {
               navigation: navigation,
               jobId: get(job, 'id'),
+              onBack : HOME_SCREEN
             })
           }
         />
