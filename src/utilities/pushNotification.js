@@ -37,12 +37,12 @@ const AndroidPermission = async () => {
     const granted = await PermissionsAndroid.request(
       PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
     );
-    console.log('granted', granted);
+    
     if (granted) {
       return true;
     }
   } catch (error) {
-    console.log('Error', error);
+    
     return false;
   }
 };
@@ -68,7 +68,6 @@ const notificationNavigation = (type, id) => {
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
-    console.log('data', remoteMessage, data);
     notificationNavigation()
   });
 

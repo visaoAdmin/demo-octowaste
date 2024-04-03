@@ -14,3 +14,4 @@ export const REJECT_JOB = 'reject-job';
 export const MARK_JOB_STARTED = 'mark-job-started';
 export const MARK_JOB_COMPLETED = 'mark-job-completed';
 export const FCM = 'fcms';
+export const NOTIFICATIONS = 'notifications';

@@ -4,10 +4,11 @@ import {
   LOGIN,
   CHANGE_PASSWORD,
   FCM,
+  NOTIFICATIONS
 } from '../../constants/apis';
 import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
-import {getSource} from '../../utilities/helpers';
+import {getSource, getUrl} from '../../utilities/helpers';
 
 export const signup =
   payload =>
@@ -95,6 +96,20 @@ export const unSubscribeFcmToken =
       .delete(`${FCM}/`, {
         data: {fcm_id: fcm, source: getSource()},
       })
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const fetchNotifications =
+  (params = {}) =>
+  (dispatch, getState, {api}) => {
+    const url = getUrl(NOTIFICATIONS, params);
+    return api
+      .get(url)
       .then(result => {
         return result;
       })
