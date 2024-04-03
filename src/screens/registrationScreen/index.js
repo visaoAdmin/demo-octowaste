@@ -1,10 +1,9 @@
-import {View, ScrollView} from 'react-native';
+import {View} from 'react-native';
 import {useState} from 'react';
 import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
-import {TextInput} from 'react-native';
 
 import AccountDetails from '../../components/forms/registrationForm/accountDetails';
 import BusinessType from '../../components/forms/registrationForm/businessType';
@@ -24,6 +23,20 @@ import {
 
 import {validateRegistrationStep, signup} from '../../redux/actions/authAction';
 
+const initialFormValues = {
+  email: {value: undefined, errorMessage: null},
+  password: {value: undefined, errorMessage: null, secureText: true},
+  confirm_password: {value: undefined, errorMessage: null, secureText: true},
+  business_type: {value: 'recycler', errorMessage: null},
+  name: {value: undefined, errorMessage: null},
+  phone: {value: undefined, errorMessage: null},
+  company_name: {value: undefined, errorMessage: null},
+  trade_name: {value: undefined, errorMessage: null},
+  abn_number: {value: undefined, errorMessage: null},
+  bsb_number: {value: undefined, errorMessage: null},
+  account_number: {value: undefined, errorMessage: null},
+};
+
 const RegistrationScreen = ({navigation}) => {
   const [registration, setRegistration] = useState({
     screen: 1,
@@ -32,19 +45,7 @@ const RegistrationScreen = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
-  const [formValues, setFormValues] = useState({
-    email: {value: undefined, errorMessage: null},
-    password: {value: undefined, errorMessage: null, secureText: true},
-    confirm_password: {value: undefined, errorMessage: null, secureText: true},
-    business_type: {value: 'recycler', errorMessage: null},
-    name: {value: undefined, errorMessage: null},
-    phone: {value: undefined, errorMessage: null},
-    company_name: {value: undefined, errorMessage: null},
-    trade_name: {value: undefined, errorMessage: null},
-    abn_number: {value: undefined, errorMessage: null},
-    bsb_number: {value: undefined, errorMessage: null},
-    account_number: {value: undefined, errorMessage: null},
-  });
+  const [formValues, setFormValues] = useState(initialFormValues);
 
   const onSignup = payload => {
     setLoading(true);
@@ -171,7 +172,7 @@ const RegistrationScreen = ({navigation}) => {
 
   return (
     <View className="bg-white">
-      <Loader loading={loading}/>
+      <Loader loading={loading} />
       <View
         className="basis-1/6 mx-4 flex flex-row space-between  items-center"
         key="header">

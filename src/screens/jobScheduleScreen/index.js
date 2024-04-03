@@ -110,7 +110,7 @@ const JobScheduleScreen = props => {
 
   useEffect(() => {
     if (isFocused) {
-      !initialLoader && setInitialLoader(true);
+      setInitialLoader(true);
       onRefresh();
     }
   }, [isFocused]);
@@ -118,22 +118,23 @@ const JobScheduleScreen = props => {
   return (
     <>
       <View className="flex flex-col bg-white">
-        {initialLoader && <Loader loading={loading} />}
-
-        <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
-          <Text className="text-2xl font-normal text-label">Jobs Schedule</Text>
+        <View className="basis-3/12 z-10 ">
+          <Calender onChangeDate={onChangeDate} value={get(jobs, 'date')} />
         </View>
-        <View className="basis-11/12 ">
+        <View className="basis-9/12 ">
+          {initialLoader && <Loader loading={loading} />}
+
           {get(jobs, 'data', []).length > 0 ? (
             <FlatList
               data={get(jobs, 'data')}
               className="px-5"
               contentContainerStyle={{paddingBottom: 10}}
               ListHeaderComponent={
-                <Calender
-                  onChangeDate={onChangeDate}
-                  value={get(jobs, 'date')}
-                />
+                <View className="basis-1/12 bg-red justify-between items-center flex-row">
+                  <Text className="text-2xl font-medium text-label">
+                    Jobs Schedule
+                  </Text>
+                </View>
               }
               renderItem={({item}) => (
                 <JobCard

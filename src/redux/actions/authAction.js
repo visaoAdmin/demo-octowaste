@@ -4,7 +4,7 @@ import {
   LOGIN,
   CHANGE_PASSWORD,
   FCM,
-  NOTIFICATIONS
+  NOTIFICATIONS,
 } from '../../constants/apis';
 import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
@@ -122,7 +122,7 @@ export const markReadNotification =
   payload =>
   (dispatch, getState, {api}) => {
     return api
-      .put(`${CHANGE_PASSWORD}/`, payload)
+      .put(`${NOTIFICATIONS}/mark-seen`, payload)
       .then(result => {
         return result;
       })

@@ -14,11 +14,7 @@ import {
 } from '../../redux/actions/authAction';
 import Loader from '../../common/Loader';
 import style from './styles';
-import {
-  HOME_SCREEN,
-  JOB_DETAILS_SCREEN,
-  NOTIFICATION_SCREEN,
-} from '../../constants/routes';
+import {notificationRedirect} from '../../utilities/pushNotification';
 
 const Filters = [
   {
@@ -74,8 +70,9 @@ const NotificationScreen = ({navigation}) => {
 
   const onMarkReadNotification = id => {
     setLoading(true);
-    dispatch(markReadNotification(id))
+    dispatch(markReadNotification([id]))
       .then(() => {
+        getNotification(1);
         setLoading(false);
       })
       .catch(() => {
@@ -84,14 +81,7 @@ const NotificationScreen = ({navigation}) => {
   };
 
   const onClickNotification = item => {
-    navigation.navigate(JOB_DETAILS_SCREEN, {
-      navigation: navigation,
-      jobId: get(item, 'notification.data.job_id'),
-      onBack: NOTIFICATION_SCREEN,
-    });
-    if ((item, 'seen')) {
-      onMarkReadNotification(get(item, 'notification.data.job_id'));
-    }
+    notificationRedirect(item, navigation, onMarkReadNotification);
   };
 
   useEffect(() => {

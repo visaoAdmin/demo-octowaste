@@ -68,7 +68,7 @@ export const Calender = ({onChangeDate, value}) => {
         onDayPress={onDate}
         selectedDate={value}
         initialDate={value}
-        theme={{selectedDayBackgroundColor: COLOR_SELECTED_PRIMARY}}
+        theme={{selectedDayBackgroundColor: COLOR_SELECTED_PRIMARY, arrowColor:COLOR_SELECTED_PRIMARY}}
       />
     </CalendarProvider>
   );
