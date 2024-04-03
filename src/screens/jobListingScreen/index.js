@@ -3,6 +3,7 @@ import {View, Text, ScrollView, FlatList} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import {FAB} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import get from 'lodash/get';
 import isEmpty from 'lodash/isEmpty';
@@ -10,7 +11,7 @@ import assign from 'lodash/assign';
 import map from 'lodash/map';
 import omit from 'lodash/omit';
 
-import {ADD_JOB_SCREEN} from '../../constants/routes';
+import {ADD_JOB_SCREEN, JOB_SCHEDULE_SCREEN} from '../../constants/routes';
 import JobCard from '../../components/jobCard';
 import Loader from '../../common/Loader';
 import {getJobs} from '../../redux/actions/jobAction';
@@ -148,8 +149,10 @@ const JobListingScreen = props => {
     <>
       <View className="flex flex-col bg-white">
         {initialLoader && <Loader loading={loading} />}
-        <View className=" basis-1/12 bg-red px-5 justify-center">
+        <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
+          <Icon name="filter-alt" size={30} onPress={()=>props.navigation.navigate(JOB_SCHEDULE_SCREEN)} />
+
         </View>
 
         <View className="basis-1/12 flex flex-row items-center pl-5">
