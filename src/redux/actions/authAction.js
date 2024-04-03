@@ -1,6 +1,13 @@
-import {VALIDATE_SIGNUP_1, SIGNUP, LOGIN, CHANGE_PASSWORD} from '../../constants/apis';
-import {USER_LOGGED_IN} from '../../constants/actions';
+import {
+  VALIDATE_SIGNUP_1,
+  SIGNUP,
+  LOGIN,
+  CHANGE_PASSWORD,
+  FCM,
+} from '../../constants/apis';
+import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
+import {getSource} from '../../utilities/helpers';
 
 export const signup =
   payload =>
@@ -8,7 +15,7 @@ export const signup =
     return api
       .post(SIGNUP, payload)
       .then(user => {
-        return user
+        return user;
       })
       .catch(error => {
         throw error;
@@ -48,11 +55,46 @@ export const validateRegistrationStep =
       });
   };
 
-  export const changePassword=
-  (payload) =>
+export const changePassword =
+  payload =>
   (dispatch, getState, {api}) => {
     return api
       .put(`${CHANGE_PASSWORD}/`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const subscribeFcmToken =
+  fcm =>
+  (dispatch, getState, {api}) => {
+    return api
+      .post(`${FCM}/`, {
+        fcm_id: fcm,
+        source: getSource(),
+      })
+      .then(result => {
+        dispatch({
+          type: UPDATE_FCM,
+          payload: {fcm},
+        });
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const unSubscribeFcmToken =
+  fcm =>
+  (dispatch, getState, {api}) => {
+    return api
+      .delete(`${FCM}/`, {
+        data: {fcm_id: fcm, source: getSource()},
+      })
       .then(result => {
         return result;
       })

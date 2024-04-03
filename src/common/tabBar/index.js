@@ -16,7 +16,7 @@ const getLabel = (label, isFocused) => {
     case 'Calendar':
       icon = <CalendarIcon />;
       break;
-    case 'User':
+    case 'Users':
       icon = <CalendarIcon />;
       break;
     case 'Profile':

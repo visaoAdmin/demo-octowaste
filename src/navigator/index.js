@@ -9,13 +9,14 @@ import get from 'lodash/get';
 export default function MainNavigator() {
   const isLoggedIn = useSelector(state => get(state, 'user.isLoggedIn'));
   const user = useSelector(state => get(state, 'user.user'));
-  const getNavigator=()=>{
-    switch(get(user,'role.value')) {
+
+  const getNavigator = () => {
+    switch (get(user, 'role.value')) {
       case 1:
-        return <AdminNavigator />
-      default :
-        return <SeekerNavigator />
+        return <AdminNavigator />;
+      default:
+        return <SeekerNavigator />;
     }
-  }
+  };
   return isLoggedIn ? getNavigator() : <AuthNavigator />;
 }

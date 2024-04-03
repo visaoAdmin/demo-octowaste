@@ -10,7 +10,7 @@ import {Provider as PaperProvider} from 'react-native-paper';
 import {Provider as StoreProvider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import Toast from 'react-native-toast-message';
-
+import {navigationRef} from './src/utilities/rootNavigation'
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
 import {THEME} from './src/styles/style-constants';
@@ -23,7 +23,7 @@ function App() {
     <StoreProvider store={store}>
       <PersistGate persistor={persistor}>
         <PaperProvider theme={THEME}>
-          <NavigationContainer>
+          <NavigationContainer ref={navigationRef}>
             <MainNavigator />
             <Toast bottomOffset={10} coverScreen={false} />
           </NavigationContainer>

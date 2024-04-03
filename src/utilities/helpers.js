@@ -1,8 +1,13 @@
 import Toast from 'react-native-toast-message';
+import {Platform} from 'react-native';
 import axios from 'axios';
-import get from 'lodash/get'
-import assign from 'lodash/assign'
-import map from 'lodash/map'
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
+
+export const getSource = () => {
+  return Platform.OS === 'ios' ? 2 : 3;
+};
 
 export const showMessage = (
   text1 = '',
@@ -45,7 +50,7 @@ export const getUrl = (apiPath, params = null) => {
   return `${apiPath}${paramString}`;
 };
 
-export const extractAddress = (place) => {
+export const extractAddress = place => {
   const address = {
     city: '',
     suburb: '',
@@ -60,7 +65,7 @@ export const extractAddress = (place) => {
     return address;
   }
 
-  place.address_components.forEach((component) => {
+  place.address_components.forEach(component => {
     const types = get(component, 'types');
     const value = get(component, 'long_name');
 
@@ -106,7 +111,6 @@ export const extractAddress = (place) => {
     if (types.includes('postal_code')) {
       address.postal_code = value;
     }
-    
 
     if (types.includes('country')) {
       address.country = value;
@@ -122,7 +126,7 @@ export const extractAddress = (place) => {
   return address;
 };
 
-export const getGeoCodeFromPlaceId = async (placeId) => {
+export const getGeoCodeFromPlaceId = async placeId => {
   const url = `/maps/api/geocode/json?key=AIzaSyBkI-06vKH5kXSORRkO_Rn6jFXGIwFMRcw&place_id=${placeId}`;
   const instance = axios.create({
     baseURL: 'https://maps.googleapis.com',
@@ -140,7 +144,7 @@ export const getGeoCodeFromPlaceId = async (placeId) => {
     });
 };
 
-export const getAddress = (addressObj) => {
+export const getAddress = addressObj => {
   const add1 = get(addressObj, 'address_1') ? get(addressObj, 'address_1') : '';
   const add2 = get(addressObj, 'address_2')
     ? `, ${get(addressObj, 'address_2')}`
