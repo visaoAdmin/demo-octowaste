@@ -8,9 +8,7 @@ import { WELCOME_SCREEN } from '../../constants/routes';
 
 const RegistrationHeader = ({registration, setRegistration, navigation}) => {
     return (
-      <View
-        className="basis-1/6 mx-4 flex flex-row space-between  items-center"
-        key="header">
+   <>
         <TouchableOpacity
           className="basis-3/4"
           onPress={() => {
@@ -44,7 +42,7 @@ const RegistrationHeader = ({registration, setRegistration, navigation}) => {
             )}
           </AnimatedCircularProgress>
         </View>
-      </View>
+        </>
     );
   };
 

@@ -1,16 +1,17 @@
-import {View, ScrollView, KeyboardAvoidingView,Platform} from 'react-native';
+import {View, ScrollView, Text} from 'react-native';
 import {useState, useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
+import {TextInput} from 'react-native';
 
 import AccountDetails from '../../components/forms/registrationForm/accountDetails';
 import BusinessType from '../../components/forms/registrationForm/businessType';
 import UserDetails from '../../components/forms/registrationForm/userDetails';
 import BusinessDetails from '../../components/forms/registrationForm/businessDetails';
-import RegistrationFooter from '../../components/regsitrationFooter';
-import RegistrationHeader from '../../components/regsitrationHeader';
+import RegistrationFooter from '../../components/registrationFooter';
+import RegistrationHeader from '../../components/registrationHeader';
 import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
 
 import Loader from '../../common/Loader';
@@ -126,86 +127,64 @@ const RegistrationScreen = ({navigation}) => {
     setFormValues({...formValues});
   };
 
-  const getregistrationForm = (
-    screen) => {
-      switch (screen) {
-        case 1:
-          return (
-            <AccountDetails
-              registration={registration}
-              setRegistration={setRegistration}
-              formValues={formValues}
-              setFormValues={setFormValues}
-              handleInput={handleInput}
-            />
-          );
-        case 2:
-          return (
-            <BusinessType
-              registration={registration}
-              setRegistration={setRegistration}
-              formValues={formValues}
-              handleInput={handleInput}
-            />
-          );
-        case 3:
-          return (
-            <UserDetails
-              registration={registration}
-              setRegistration={setRegistration}
-              formValues={formValues}
-              handleInput={handleInput}
-            />
-          );
-        case 4:
-          return (
-            <BusinessDetails
-              registration={registration}
-              setRegistration={setRegistration}
-              formValues={formValues}
-              handleInput={handleInput}
-            />
-          );
-      }
-  
+  const getregistrationForm = screen => {
+    switch (screen) {
+      case 1:
+        return (
+          <AccountDetails
+            registration={registration}
+            setRegistration={setRegistration}
+            formValues={formValues}
+            setFormValues={setFormValues}
+            handleInput={handleInput}
+          />
+        );
+      case 2:
+        return (
+          <BusinessType
+            registration={registration}
+            setRegistration={setRegistration}
+            formValues={formValues}
+            handleInput={handleInput}
+          />
+        );
+      case 3:
+        return (
+          <UserDetails
+            registration={registration}
+            setRegistration={setRegistration}
+            formValues={formValues}
+            handleInput={handleInput}
+          />
+        );
+      case 4:
+        return (
+          <BusinessDetails
+            registration={registration}
+            setRegistration={setRegistration}
+            formValues={formValues}
+            handleInput={handleInput}
+          />
+        );
     }
-
+  };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"}>
-    <View className="bg-white h-full">
-      <Loader loading={loading} />
-      <View className=" flex flex-col">
+    <View className="bg-white">
+      <View
+        className="basis-1/6 mx-4 flex flex-row space-between  items-center"
+        key="header">
         <RegistrationHeader
           registration={registration}
           setRegistration={setRegistration}
           navigation={navigation}
         />
-
-        <View className="basis-5/6 grow h-full" >
-          <ScrollView contentContainerStyle={{flexGrow: 1}} >
-            <View style={{flex: 1}}>
-            
-              {getregistrationForm(get(registration, 'screen'))}
-              
-            </View>
-            <View>
-              <RegistrationFooter
-                registration={registration}
-                onNext={onNext}
-              />
-            </View>
-          </ScrollView>
-        </View>
       </View>
-      {registrationSuccess && (
-        <SuccessRegistration
-          visible={registrationSuccess}
-          navigation={navigation}
-        />
-      )}
+      <View className="basis-5/6 justify-between">
+        {getregistrationForm(get(registration, 'screen'))}
+        <RegistrationFooter registration={registration} onNext={onNext} />
+      </View>
     </View>
-    </KeyboardAvoidingView>
   );
 };
 
