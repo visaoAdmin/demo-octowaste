@@ -16,6 +16,9 @@ const getLabel = (label, isFocused) => {
     case 'Calendar':
       icon = <CalendarIcon />;
       break;
+    case 'Users':
+      icon = <CalendarIcon />;
+      break;
     case 'Profile':
       icon = <ProfileIcon />;
       break;
@@ -77,9 +80,7 @@ function TabBar({state, descriptors, navigation}) {
             <Text
               className={`${
                 isFocused ? 'font-semibold	' : 'font-medium'
-              } text-xs ${
-                isFocused ? 'text-tertiary' : 'text-tertiaryLight'
-              }`}>
+              } text-xs ${isFocused ? 'text-tertiary' : 'text-tertiaryLight'}`}>
               {label}
             </Text>
           </TouchableOpacity>

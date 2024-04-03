@@ -1,8 +1,10 @@
+import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
 
+import {unSubscribeFcmToken} from '../../redux/actions/authAction';
 import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
@@ -11,6 +13,7 @@ import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
+import Loader from '../../common/Loader';
 
 import {
   BUSINESS_PROFILE_SCREEN,
@@ -18,6 +21,28 @@ import {
 } from '../../constants/routes';
 
 import styles from './styles';
+const buttons = navigation => [
+  {
+    text: 'Business Profile',
+    icon: <UserIcon width={35} height={35} />,
+    redirect: () => navigation.navigate(BUSINESS_PROFILE_SCREEN),
+  },
+  {
+    text: 'Change Password',
+    icon: <LockIcon width={35} height={35} />,
+    redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
+  },
+  {
+    text: 'Privacy Policy',
+    icon: <PrivacyIcon width={35} height={35} />,
+    redirect: () => {},
+  },
+  {
+    text: 'Help & Support',
+    icon: <HelpIcon width={35} height={35} />,
+    redirect: () => {},
+  },
+];
 
 const ProfileButtons = ({icon, text, redirect}) => {
   return (
@@ -33,40 +58,35 @@ const ProfileButtons = ({icon, text, redirect}) => {
   );
 };
 
-const ProfileScreen = props => {
-  const buttons = [
-    {
-      text: 'Business Profile',
-      icon: <UserIcon width={35} height={35} />,
-      redirect: () => props.navigation.navigate(BUSINESS_PROFILE_SCREEN),
-    },
-    {
-      text: 'Change Password',
-      icon: <LockIcon width={35} height={35} />,
-      redirect: () => props.navigation.navigate(CHANGE_PASSWORD_SCREEN),
-    },
-    {
-      text: 'Privacy Policy',
-      icon: <PrivacyIcon width={35} height={35} />,
-      redirect: () => {},
-    },
-    {
-      text: 'Help & Support',
-      icon: <HelpIcon width={35} height={35} />,
-      redirect: () => {},
-    },
-  ];
+const ProfileScreen = ({navigation}) => {
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector(state => get(state, 'user.user'));
+  const fcm = useSelector(state => get(state, 'user.fcm_id'));
 
   const onLogout = () => {
-    dispatch({
-      type: USER_LOGGED_OUT,
-    });
+    if (fcm) {
+      setLoading(true);
+      dispatch(unSubscribeFcmToken(fcm))
+        .then(() => {
+          setLoading(false);
+          dispatch({
+            type: USER_LOGGED_OUT,
+          });
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+    } else {
+      dispatch({
+        type: USER_LOGGED_OUT,
+      });
+    }
   };
 
   return (
     <View className="flex flex-col p-3 h-full space-y-1 bg-white">
+      <Loader loading={loading} />
       <View className="basis-10p justify-center">
         <Text className="text-3xl text-tertiary">Profile</Text>
       </View>
@@ -82,7 +102,7 @@ const ProfileScreen = props => {
         </View>
       </View>
       <View className="basis-3/6 pt-6">
-        {map(buttons, button => (
+        {map(buttons(navigation), button => (
           <ProfileButtons
             icon={get(button, 'icon')}
             text={get(button, 'text')}
