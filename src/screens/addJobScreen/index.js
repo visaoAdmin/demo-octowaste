@@ -111,7 +111,6 @@ const AddJobScreen = ({route}) => {
       {step === 1 && (
         <View className="basis-5/6 pt-5 relative">
           <ScrollView className="px-4 ">
-
             <View key="1">
               <JobItem job={job} setJob={setJob} />
             </View>

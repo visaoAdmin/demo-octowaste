@@ -106,7 +106,7 @@ const AddItem = ({
       <View className="mb-4">
         <Text className="text-label text-lg">{label}</Text>
       </View>
-      <View className="space-y-3 ">
+      <View className="space-y-3  ">
         <View style={{zIndex: 999}}>
           <DropDownPrimary
             list={get(jobConfig, 'itemType', [])}
