@@ -332,21 +332,17 @@ const AddItem = ({
                       }}
                     />
                   </View>
-                  {get(formValues, 'serial_number.value', []).length > 1 &&
-                    !isDisabled && (
-                      <View className="basis-1/6 justify-center items-end pr-3 pb-3">
-                        <TouchableOpacity
-                          onPress={() => {
-                            pullAt(
-                              get(formValues, 'serial_number.value'),
-                              index,
-                            );
-                            setFormValues({...formValues});
-                          }}>
-                          <EntypoIcon name="cross" size={30} />
-                        </TouchableOpacity>
-                      </View>
-                    )}
+                  {!isDisabled && (
+                    <View className="basis-1/6 justify-center items-end pr-3 pb-3">
+                      <TouchableOpacity
+                        onPress={() => {
+                          pullAt(get(formValues, 'serial_number.value'), index);
+                          setFormValues({...formValues});
+                        }}>
+                        <EntypoIcon name="cross" size={30} />
+                      </TouchableOpacity>
+                    </View>
+                  )}
                 </View>
               ),
             )}

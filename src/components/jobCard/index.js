@@ -1,30 +1,23 @@
-import {View, Text, TouchableOpacity} from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import {View, Text} from 'react-native';
 import get from 'lodash/get';
 import map from 'lodash/map';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
-import StatusTag from '../../common/statustags';
-import { getJobCardFooter } from '../../utilities/jobs';
+import {StatusTag} from '../../common/statustags';
+import {getJobCardFooter} from '../../utilities/jobs';
 
-export const Action = ({title, extraClass, onClick}) => {
+const JobCard = ({job, actions, role}) => {
+  const footer = getJobCardFooter(role, job);
   return (
-    <TouchableOpacity
-      onPress={onClick}
-      className={`basis-1/2  border border-primary rounded-3xl h-8 justify-center items-center ${extraClass}`}>
-      <Text className="text-primary">{title}</Text>
-    </TouchableOpacity>
-  );
-};
-
-const JobCard = ({job,actions, role}) => {
-  return (
-    <View className="border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-60 flex flex-col">
+    <View
+      className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-${
+        footer ? 60 : 56
+      } flex flex-col`}>
       <View className="basis-2/12 items-center flex flex-row">
         <View className="flex flex-row items-center basis-2/3  px-5 ">
           <OvalIcon />
           <Text className="text-xs text-label font-semibold">
             {' '}
-            {get(job, 'pickup_date_formatted')}
+            {get(job, 'pickup_date_formatted')} ds
           </Text>
         </View>
         <View className="basis-1/3 items-end px-2 ">
@@ -75,11 +68,7 @@ const JobCard = ({job,actions, role}) => {
       <View className="basis-3/12  flex flex-row flex-1 justify-between px-5  items-center">
         {actions}
       </View>
-      <View className="basis-2/12 justify-end">
-
-
-        {getJobCardFooter(role,job)}
-      </View>
+      {footer}
     </View>
   );
 };

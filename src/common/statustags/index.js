@@ -1,26 +1,82 @@
 import {View, Text} from 'react-native';
+import styles from './styles';
+import get from 'lodash/get';
 
-const StatusTag = ({type}) => {
-  let chipStyle = 'bg-tagAccepted';
+export const StatusTag = ({type}) => {
+  let bgColor = '';
+  let borderColor = '';
+  let textColor = '';
   switch (type) {
+    case 'Approved':
     case 'Accepted':
-      chipStyle = 'bg-tagAccepted';
+      textColor = '#08979c';
+      borderColor = '#87e8de';
+      bgColor = '#e6fffb';
       break;
 
     case 'Pending':
-      chipStyle = 'bg-tagPending';
+      textColor = '#d48806';
+      borderColor = '#ffe58f';
+      bgColor = '#fffbe6';
       break;
 
     case 'Completed':
-      chipStyle = 'bg-tagComplete';
+      textColor = '#08979c';
+      borderColor = '#87e8de';
+      bgColor = '#e6fffb';
+      break;
+
+    case 'Rejected':
+      textColor = '#d4380d';
+      borderColor = '#ffbb96';
+      bgColor = '#fff2e8';
       break;
   }
   return (
     <View
-      className={`w-24 justify-center items-center h-5  rounded ${chipStyle}`}>
-      <Text className="text-xs text-label font-semibold leading-4">{type}</Text>
+      style={[
+        {
+          ...styles.tag,
+          borderColor: borderColor,
+          backgroundColor: bgColor,
+        },
+      ]}>
+      <Text
+        style={[
+          {
+            ...styles.tagtext,
+            color: textColor,
+          },
+        ]}>
+        {type}
+      </Text>
     </View>
   );
 };
 
-export default StatusTag;
+export const getUserTag = user => {
+  switch (get(user, 'role.value')) {
+    case 2:
+      return (
+        <View
+          className={`w-24 justify-center items-center h-5  rounded
+        bg-[#fff0f6] border border-[#ffadd2]
+       `}>
+          <Text className="text-xs font-semibold leading-4 text-[#c41d7f]">
+            {get(user, 'role.name')}
+          </Text>
+        </View>
+      );
+    case 3:
+      return (
+        <View
+          className={`w-24 justify-center items-center h-5  rounded
+        bg-[#f0f5ff] border border-[#adc6ff]
+       `}>
+          <Text className="text-xs font-semibold leading-4 text-[#1d39c4]">
+            {get(user, 'role.name')}
+          </Text>
+        </View>
+      );
+  }
+};

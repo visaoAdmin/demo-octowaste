@@ -14,7 +14,8 @@ module.exports = {
         overlaybackground: 'rgba(0, 0, 0, 0.5)',
         label: '#00210E',
         tagAccepted: '#BEEAF6',
-        tagPending: '#FFDAD6',
+        tagRejected: '#FFDAD6',
+        tagPending : '#ffe58f',
         tagComplete: '#B1F1C1',
       },
       flexBasis: {

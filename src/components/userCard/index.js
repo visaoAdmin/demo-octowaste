@@ -6,7 +6,7 @@ import FeatherIcon from 'react-native-vector-icons/Feather';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 
-import StatusTag from '../../common/statustags';
+import {StatusTag, getUserTag} from '../../common/statustags';
 import ConfirmationModal from '../../common/confirmationModal';
 import Overlay from '../../common/overlay';
 import UserDetails from '../userDetails';
@@ -57,11 +57,12 @@ const UserCard = ({user, onRefresh}) => {
             <Avatar.Text
               size={35}
               label={get(user, 'name').slice(0, 2).toUpperCase()}
+              style={{backgroundColor: '#D2E8D4'}}
             />
           </View>
           <View className="basis-10/12 ">
             <View className="flex-row justify-between">
-              <Text className="text-xl text-tertiary">{get(user,"name")}</Text>
+              <Text className="text-xl text-tertiary">{get(user, 'name')}</Text>
               <FeatherIcon
                 name="eye"
                 size={18}
@@ -78,14 +79,9 @@ const UserCard = ({user, onRefresh}) => {
           </View>
         </View>
         <View className="basis-1/4 h-full flex-row space-x-2 items-center p-2 justify-between">
-          <View
-            className={`w-24 justify-center items-center h-5  rounded ${get(user, 'role.value')===3 ? "bg-[#c4c4fa]" :"bg-[#f4c1ae]"} `}>
-            <Text className="text-xs text-label font-semibold leading-4">
-              {get(user, 'role.name')}
-            </Text>
-          </View>
+          {getUserTag(user)}
           <View className="justify-center items-center h-full">
-            <StatusTag type={get(user,"status.name")} />
+            <StatusTag type={get(user, 'status.name')} />
           </View>
         </View>
       </View>

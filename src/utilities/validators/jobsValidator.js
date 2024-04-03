@@ -32,7 +32,6 @@ export default class JobValidator extends BaseValidator {
           width: 'required|numeric',
           length: 'required|numeric',
           height: 'required|numeric',
-          serial_number: 'required',
         };
         break;
       case 'person-contact':

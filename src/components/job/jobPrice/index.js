@@ -34,7 +34,7 @@ const JobPrice = ({job, setJob}) => {
         <View className="p-4">
           <Text className="text-sm text-tertiaryLight">
             {get(job, 'price.value')
-              ? get(job, 'price.value')
+              ? `$ ${get(job, 'price.value')}`
               : 'Add job price'}
           </Text>
         </View>
