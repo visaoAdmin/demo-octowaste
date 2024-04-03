@@ -296,21 +296,20 @@ export const getJobCardFooter = (role, job) => {
   let renderFooter = '';
   switch (role) {
     case 1:
-      renderFooter = <View className="basis-2/12 justify-end"><AdminJobCardFooter job={job} /></View>;
-      break
-    case 2:
-      renderFooter = <View className="basis-2/12 justify-end"><SeekerJobCardFooter job={job} /></View>;
-      break
-    case 3:
-      renderFooter = get(job, 'recyler') ? (
-        <View className="justify-end">
-          <RecyclerJobCardFooter job={job} />
-        </View>
-        
-      ) : (
-        undefined
+      renderFooter = (
+          <AdminJobCardFooter job={job} />
       );
-      break
+      break;
+    case 2:
+      renderFooter = get(job, 'recyler') ? (
+          <SeekerJobCardFooter job={job} />
+      ) : undefined;
+      break;
+    case 3:
+      renderFooter = get(job, 'seeker') ? 
+          <RecyclerJobCardFooter job={job} />
+        : undefined;
+      break;
   }
   return renderFooter;
 };

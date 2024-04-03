@@ -26,6 +26,7 @@ import {
   JOB_REJECTED_SUCCESS,
 } from '../../constants/messages';
 import Overlay from '../../common/overlay';
+import ConfirmationModal from '../../common/confirmationModal';
 import SuccessIcon from '../../../assets/common/success.svg';
 import BackIcon from '../../../assets/common/backArrow.svg';
 
@@ -45,6 +46,21 @@ const JobDetailsScreen = ({route}) => {
     onSuccess: () => {},
     buttonText: '',
   });
+
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: '',
+    onOk: () => {},
+  });
+
+  const toggleConfirmationModal = (message, onOk = () => {}) => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+      message,
+      onOk,
+    });
+    setConfirmationModal({...confirmationModal});
+  };
 
   const fetchJobDetails = () => {
     setLoading(true);
@@ -105,6 +121,7 @@ const JobDetailsScreen = ({route}) => {
     dispatch(applyJob(payload))
       .then(() => {
         showMessage(JOB_ACCEPTED_SUCCESS);
+        toggleConfirmationModal()
         toggleActionModal(
           true,
           'Job Accepted',
@@ -129,6 +146,7 @@ const JobDetailsScreen = ({route}) => {
     dispatch(rejectJob(payload))
       .then(() => {
         showMessage(JOB_REJECTED_SUCCESS);
+        toggleConfirmationModal()
         toggleActionModal(
           true,
           'Job Rejected',
@@ -203,7 +221,12 @@ const JobDetailsScreen = ({route}) => {
                 icon="check"
                 title={'Accept'}
                 type="primary"
-                onClick={onAcceptJob}
+                onClick={() =>
+                  toggleConfirmationModal(
+                    'Are you sure you want to accept ?',
+                    onAcceptJob,
+                  )
+                }
               />
             </View>
           )}
@@ -211,10 +234,15 @@ const JobDetailsScreen = ({route}) => {
             <View className="flex-1">
               <ButtonPrimary
                 icon="do-not-disturb-alt"
-                libraryName ="material"
+                libraryName="material"
                 title={'Reject'}
                 type="secondary"
-                onClick={onRejectJob}
+                onClick={() =>
+                  toggleConfirmationModal(
+                    'Are you sure you want to reject ?',
+                    onRejectJob,
+                  )
+                }
               />
             </View>
           )}
@@ -249,6 +277,17 @@ const JobDetailsScreen = ({route}) => {
             </View>
           </View>
         </Overlay>
+      )}
+      {get(confirmationModal, 'visible') && (
+        <ConfirmationModal
+          cancelHanlder={toggleConfirmationModal}
+          closeHandler={toggleConfirmationModal}
+          isVisible={confirmationModal}
+          onPressOk={get(confirmationModal, 'onOk')}
+          footerShow
+          >
+          <Text>{get(confirmationModal, 'message')}</Text>
+        </ConfirmationModal>
       )}
     </View>
   );

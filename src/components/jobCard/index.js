@@ -6,12 +6,9 @@ import {StatusTag} from '../../common/statustags';
 import {getJobCardFooter} from '../../utilities/jobs';
 
 const JobCard = ({job, actions, role}) => {
-  const footer = getJobCardFooter(role, job);
   return (
     <View
-      className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-${
-        footer ? 60 : 56
-      } flex flex-col`}>
+      className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-60 flex flex-col`}>
       <View className="basis-2/12 items-center flex flex-row">
         <View className="flex flex-row items-center basis-2/3  px-5 ">
           <OvalIcon />
@@ -68,7 +65,9 @@ const JobCard = ({job, actions, role}) => {
       <View className="basis-3/12  flex flex-row flex-1 justify-between px-5  items-center">
         {actions}
       </View>
-      {footer}
+      <View className="basis-2/12 justify-end">
+        {getJobCardFooter(role, job)}
+      </View>
     </View>
   );
 };

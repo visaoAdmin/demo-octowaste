@@ -27,7 +27,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
       message,
       onOk,
     });
-    setConfirmationModal({...confirmationModal})
+    setConfirmationModal({...confirmationModal});
   };
 
   const onDeleteJob = () => {
@@ -45,7 +45,10 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
   const onClickMenuItem = val => {
     switch (val) {
       case 'delete':
-        toggleConfirmationModal("Are you sure you want to delete?", onDeleteJob);
+        toggleConfirmationModal(
+          'Are you sure you want to delete?',
+          onDeleteJob,
+        );
     }
   };
 
@@ -85,7 +88,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
           <MenuPrimary
             label={
               <View
-                className={` border border-primary rounded-3xl h-8 justify-center items-center`}>
+                className={` border border-primary rounded-3xl h-8 mt-1 justify-center items-center`}>
                 <Text className="text-primary">More Options</Text>
               </View>
             }
@@ -98,7 +101,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
         <ConfirmationModal
           cancelHanlder={toggleConfirmationModal}
           closeHandler={toggleConfirmationModal}
-          isVisible={get(confirmationModal, 'visible') }
+          isVisible={get(confirmationModal, 'visible')}
           onPressOk={get(confirmationModal, 'onOk')}
           footerShow>
           <Text>{get(confirmationModal, 'message')}</Text>
