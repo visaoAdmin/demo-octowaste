@@ -22,11 +22,16 @@ const getRangeDates = (startDate, endDate) => {
   return rangeDates;
 };
 
-const DateRangePicker = ({label, statistics,onSelectDate, visible, toggleCalender}) => {
+const DateRangePicker = ({label, statistics,onSelectDate}) => {
   const [selectedDates, setSelectedDates] = useState({
     start: get(statistics,'filter.start_date'),
     end: get(statistics,'filter.end_date'),
   });
+
+  const [calender, setCalender] = useState(false);
+  const toggleCalender = () => {
+    setCalender(!calender);
+  };
 
   const handleDayPress = day => {
     const {dateString} = day;
@@ -53,8 +58,10 @@ const DateRangePicker = ({label, statistics,onSelectDate, visible, toggleCalende
 
   return (
     <>
-      <TouchableOpacity onPress={toggleCalender}>{label}</TouchableOpacity>
-      <Overlay visible={visible} toggle={toggleCalender}>
+      <TouchableOpacity onPress={() => toggleCalender()}>
+        {label}
+      </TouchableOpacity>
+      <Overlay visible={calender} toggle={()=>toggleCalender()}>
         <Text>Select Dates</Text>
         <View className="justify-center items-center">
           <Calendar
@@ -80,7 +87,10 @@ const DateRangePicker = ({label, statistics,onSelectDate, visible, toggleCalende
               title={'Apply'}
               type="secondary"
               extraProps={{className: 'w-full'}}
-              onClick={() => {onSelectDate(selectedDates)}}
+              onClick={() => {
+                onSelectDate(selectedDates);
+                toggleCalender()
+              }}
               disabled={
                 !get(selectedDates, 'start') || !get(selectedDates, 'end')
               }

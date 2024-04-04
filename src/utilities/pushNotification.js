@@ -59,6 +59,7 @@ export async function requestUserPermission(getFMCToken, isHomeScreen) {
 }
 
 const markReadNotification = id => {
+  if(!id) return
   instance
     .put('/notifications/mark-seen', {notification_ids: [id]})
     .then(() => {})
@@ -67,9 +68,6 @@ const markReadNotification = id => {
     });
 };
 
-const notificationNavigation = (type, id) => {
-  navigate(HOME_SCREEN, {screen: 'Users'});
-};
 
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {

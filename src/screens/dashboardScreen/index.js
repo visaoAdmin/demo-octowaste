@@ -39,16 +39,12 @@ const DashboardScreen = ({navigation}) => {
   const [statistics, setStatistics] = useState({
     data: null,
     filter: {
-      start_date: '2024-04-01',
-      end_date: '2024-04-10',
+      start_date: moment().startOf('month').format('YYYY-MM-DD'),
+      end_date: moment().endOf('month').format('YYYY-MM-DD'),
     },
   });
 
   const [loader, setLoader] = useState(false);
-  const [calender, setCalender] = useState(false);
-  const toggleCalender = () => {
-    setCalender(!calender);
-  };
 
   const getDashBoardStats = (filter = {}) => {
     setLoader(true);
@@ -58,7 +54,6 @@ const DashboardScreen = ({navigation}) => {
           data: result,
           filter,
         });
-        toggleCalender();
         setLoader(false);
       })
       .catch(() => {
@@ -138,8 +133,6 @@ const DashboardScreen = ({navigation}) => {
             }
             onSelectDate={onSelectDate}
             statistics={statistics}
-            visible={calender}
-            toggleCalender={toggleCalender}
           />
         </View>
       </View>
