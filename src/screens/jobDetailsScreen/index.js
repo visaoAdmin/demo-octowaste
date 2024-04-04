@@ -31,7 +31,9 @@ import SuccessIcon from '../../../assets/common/success.svg';
 import BackIcon from '../../../assets/common/backArrow.svg';
 
 const JobDetailsScreen = (props) => {
+  console.log('check props ds -->',props)
   const {navigation, } = props;
+
   const params = get(props,'route.params')
 
   const user = useSelector(state => get(state, 'user.user'));

@@ -81,7 +81,7 @@ const NotificationScreen = ({navigation}) => {
   };
 
   const onClickNotification = item => {
-    notificationRedirect(item, navigation, onMarkReadNotification);
+    notificationRedirect(item);
   };
 
   useEffect(() => {

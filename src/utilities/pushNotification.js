@@ -1,9 +1,9 @@
 import messaging from '@react-native-firebase/messaging';
 import {PermissionsAndroid, Platform} from 'react-native';
 import get from 'lodash/get';
+import {navigate} from './rootNavigation';
 
 import {showMessage} from './helpers';
-import {navigate} from './rootNavigation';
 
 import {HOME_SCREEN} from '../constants/routes';
 import {
@@ -58,14 +58,14 @@ export async function requestUserPermission(getFMCToken, isHomeScreen) {
   return undefined;
 }
 
-const markReadNotification=(id)=>{
-  instance.post('/mark-seen', {notification_ids : [id]})
-  .then(() => {
-  })
-  .catch(error => {
-    console.error('Error:', error);
-  });
-}
+const markReadNotification = id => {
+  instance
+    .put('/notifications/mark-seen', {notification_ids: [id]})
+    .then(() => {})
+    .catch(error => {
+      console.error('Error:', error);
+    });
+};
 
 const notificationNavigation = (type, id) => {
   navigate(HOME_SCREEN, {screen: 'Users'});
@@ -74,8 +74,8 @@ const notificationNavigation = (type, id) => {
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
-    console.log('check dat->',data)
-    notificationNavigation();
+    console.log('check dat->', data);
+    notificationNavigationRedirect(get(data,'type'),parseInt(get(data,'notification_id')),get(data,'job_id'))
   });
 
   messaging().onMessage(async remoteMessage => {
@@ -89,36 +89,34 @@ export const notificationListner = () => {
   });
 };
 
-export const notificationRedirect = (
-  item,
-  navigation,
-) => {
-  const type = get(item, 'notification.data.notification_type');
-  console.log('check type value-->', type);
+const notificationNavigationRedirect = (type, id, jobId) => {
   switch (type) {
     case NEW_USER_ONBOARD:
-      navigation.navigate(HOME_SCREEN, {
+      navigate(HOME_SCREEN, {
         screen: 'Users',
       });
-      console.log('otside seen-->', item);
-      if (!get(item, 'seen')) {
-        console.log('in seen');
-        markReadNotification(get(item, 'id'));
-      }
+
+      markReadNotification(id);
+
       break;
     case APPLIED_FOR_JOB:
     case DELCINE_JOB:
     case MARK_JOB_STARTED:
     case MARK_JOB_ENDED:
     case NEW_JOB_ADDED:
-      navigation.navigate(JOB_DETAILS_SCREEN, {
-        navigation: navigation,
-        jobId: get(item, 'notification.data.job_id'),
-        onBack: NOTIFICATION_SCREEN,
+      navigate(JOB_DETAILS_SCREEN, {
+      
+          jobId: jobId,
+          onBack: NOTIFICATION_SCREEN,
+      
+       
       });
-      if (!get(item, 'seen')) {
-        markReadNotification(get(item, 'id'));
-      }
-      break
+        markReadNotification(id);
+      break;
   }
+};
+
+export const notificationRedirect = (item) => {
+  const type = get(item, 'notification.data.notification_type');
+  notificationNavigationRedirect(type,get(item, 'id'),get(item, 'notification.data.job_id'))
 };
