@@ -14,7 +14,7 @@ const JobCard = ({job, actions, role}) => {
           <OvalIcon />
           <Text className="text-xs text-label font-semibold">
             {' '}
-            {get(job, 'pickup_date_formatted')} ds
+            {get(job, 'pickup_date_formatted')}
           </Text>
         </View>
         <View className="basis-1/3 items-end px-2 ">
