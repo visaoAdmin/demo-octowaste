@@ -5,6 +5,7 @@ import get from 'lodash/get';
 import moment from 'moment';
 import {Badge} from 'react-native-paper';
 
+import DateRangePicker from '../../common/dateRangePicker'
 import OvalIcon from '../../../assets/icons/common/oval.svg';
 import BellIcon from '../../../assets/common/bell.svg';
 import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
@@ -18,6 +19,8 @@ import {
 } from '../../utilities/pushNotification';
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
+
+
 
 const StatsCard = ({title, value, prefix}) => {
   return (
@@ -42,7 +45,7 @@ const DashboardScreen = ({navigation}) => {
       end_date: moment().format('YYYY-MM-DD'),
     },
   });
-  console.log('statistics', statistics);
+
   const [loader, setLoader] = useState(false);
 
   const getDashBoardStats = (filter = {}) => {
@@ -72,10 +75,11 @@ const DashboardScreen = ({navigation}) => {
   }, []);
 
   const statsArr = getStatusArr(get(user, 'role.value'));
-
+  
   return (
     <View className="bg-white flex flex-1">
       <Loader loading={loader} />
+
       <View className="basis-1/12 flex-row justify-between items-center px-5">
         <Text className="text-2xl text-label">Home</Text>
         <TouchableOpacity
@@ -96,17 +100,23 @@ const DashboardScreen = ({navigation}) => {
       </View>
       <View className="basis-1/12 justify-center">
         <View className="flex flex-row items-center basis-2/3  px-5 space-x-2 ">
-          <OvalIcon height={14} width={14} />
-          <Text className="text-sm text-label font-semibold">
-            {` ${moment(
-              get(statistics, 'filter.start_date'),
-              'YYYY-MM-DD',
-            ).format('DD-MM-YYYY')} -  ${moment(
-              get(statistics, 'filter.end_date'),
-              'YYYY-MM-DD',
-            ).format('DD-MM-YYYY')}`}
-          </Text>
-          <CalendarIcon height={14} width={14} />
+          <DateRangePicker
+            label={
+              <View className="flex-row item-center">
+                <OvalIcon height={14} width={14} />
+                <Text className="text-sm text-label font-semibold">
+                  {` ${moment(
+                    get(statistics, 'filter.start_date'),
+                    'YYYY-MM-DD',
+                  ).format('DD-MM-YYYY')} -  ${moment(
+                    get(statistics, 'filter.end_date'),
+                    'YYYY-MM-DD',
+                  ).format('DD-MM-YYYY')}`}
+                </Text>
+                <CalendarIcon height={14} width={14} />
+              </View>
+            }
+          />
         </View>
       </View>
       <View className="basis-11/12 flex flex-col ">
