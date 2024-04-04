@@ -70,7 +70,7 @@ const NotificationScreen = ({navigation}) => {
 
   const onMarkReadNotification = id => {
     setLoading(true);
-    dispatch(markReadNotification([id]))
+    dispatch(markReadNotification({notification_ids : [id]}))
       .then(() => {
         getNotification(1);
         setLoading(false);
