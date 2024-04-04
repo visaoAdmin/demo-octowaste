@@ -127,12 +127,12 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
         {get(user, 'status.value') !== -1 && (
           <View className="w-full flex-1 h-full">
             <ButtonPrimary
-              title={get(user, 'status.value') === 1 ? 'Deactivate' : 'Reject'}
+              title={get(user, 'status.value') === 1 ? 'De-Activate' : 'Reject'}
               type="secondary"
               onClick={() =>
                 toggleConfirmationModal(
                   `Are you sure you want to ${
-                    get(user, 'status.value') === 1 ? 'deactivate' : 'reject'
+                    get(user, 'status.value') === 1 ? 'De-Activate this User' : 'Reject'
                   } ?`,
                   onUpdateUserStatus,
                   -1,

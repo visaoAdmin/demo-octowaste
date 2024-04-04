@@ -130,7 +130,7 @@ const EmailSection = ({formValues, handleInput, onSubmitEmail}) => {
       <View >
         <Text className="text-7xl py-2">🔐</Text>
         <Text className="text-2xl">Password Reset </Text>
-        <Text>Enter your email and we will send you a reset link</Text>
+        <Text>Enter your email and we will send you a verification code</Text>
       </View>
 
       <View >
