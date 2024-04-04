@@ -1,28 +1,64 @@
-import {useEffect} from 'react';
-import {useDispatch} from 'react-redux';
+import {useEffect, useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, TouchableOpacity} from 'react-native';
+import get from 'lodash/get';
+import moment from 'moment';
+import {Badge} from 'react-native-paper';
 
+import OvalIcon from '../../../assets/icons/common/oval.svg';
 import BellIcon from '../../../assets/common/bell.svg';
+import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
 import InfoIcon from '../../../assets/common/info.svg';
 import {NOTIFICATION_SCREEN} from '../../constants/routes';
+import Loader from '../../common/Loader';
 import {subscribeFcmToken} from '../../redux/actions/authAction';
 import {
   requestUserPermission,
   notificationListner,
 } from '../../utilities/pushNotification';
+import {fetchDashBoardStats} from '../../redux/actions/authAction';
+import {getStatusArr} from '../../utilities/dashboard';
 
-const StatsCard = () => {
+const StatsCard = ({title, value, prefix}) => {
   return (
     <View className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
       <InfoIcon />
-      <Text className="text-3xl	text-label font-bold	">$3000</Text>
-      <Text className="text-sm font-medium	">Total Sales</Text>
+      <Text className="text-3xl	text-label font-bold	">
+        {prefix}
+        {value}
+      </Text>
+      <Text className="text-sm font-medium	">{title}</Text>
     </View>
   );
 };
 
 const DashboardScreen = ({navigation}) => {
   const dispatch = useDispatch();
+  const user = useSelector(state => get(state, 'user.user'));
+  const [statistics, setStatistics] = useState({
+    data: null,
+    filter: {
+      start_date: moment().subtract(30, 'days').format('YYYY-MM-DD'),
+      end_date: moment().format('YYYY-MM-DD'),
+    },
+  });
+  console.log('statistics', statistics);
+  const [loader, setLoader] = useState(false);
+
+  const getDashBoardStats = (filter = {}) => {
+    setLoader(true);
+    dispatch(fetchDashBoardStats(filter))
+      .then(result => {
+        setStatistics({
+          data: result,
+          filter,
+        });
+        setLoader(false);
+      })
+      .catch(() => {
+        setLoader(false);
+      });
+  };
 
   useEffect(async () => {
     const token = await requestUserPermission();
@@ -32,27 +68,71 @@ const DashboardScreen = ({navigation}) => {
         .catch(() => {});
       notificationListner();
     }
+    getDashBoardStats(get(statistics, 'filter'));
   }, []);
+
+  const statsArr = getStatusArr(get(user, 'role.value'));
+
   return (
     <View className="bg-white flex flex-1">
+      <Loader loading={loader} />
       <View className="basis-1/12 flex-row justify-between items-center px-5">
         <Text className="text-2xl text-label">Home</Text>
         <TouchableOpacity
           onPress={() => {
             navigation.navigate(NOTIFICATION_SCREEN);
-          }}>
-          <BellIcon />
+          }}
+          className="relative">
+          <>
+            {get(statistics, `data.notification_counts`) > 1 && (
+              <Badge size={16} className="absolute -top-2 -right-1 z-10">
+                {get(statistics, `data.notification_counts`)}
+              </Badge>
+            )}
+
+            <BellIcon />
+          </>
         </TouchableOpacity>
       </View>
-
+      <View className="basis-1/12 justify-center">
+        <View className="flex flex-row items-center basis-2/3  px-5 space-x-2 ">
+          <OvalIcon height={14} width={14} />
+          <Text className="text-sm text-label font-semibold">
+            {` ${moment(
+              get(statistics, 'filter.start_date'),
+              'YYYY-MM-DD',
+            ).format('DD-MM-YYYY')} -  ${moment(
+              get(statistics, 'filter.end_date'),
+              'YYYY-MM-DD',
+            ).format('DD-MM-YYYY')}`}
+          </Text>
+          <CalendarIcon height={14} width={14} />
+        </View>
+      </View>
       <View className="basis-11/12 flex flex-col ">
         <View className="flex flex-row basis-3/12 p-3">
-          <StatsCard />
-          <StatsCard />
+          <StatsCard
+            title={get(statsArr, `0.label`)}
+            prefix={get(statsArr, `0.prefix`)}
+            value={get(statistics, `data.${get(statsArr, `0.key`)}`)}
+          />
+          <StatsCard
+            title={get(statsArr, `1.label`)}
+            prefix={get(statsArr, `1.prefix`)}
+            value={get(statistics, `data.${get(statsArr, `1.key`)}`)}
+          />
         </View>
         <View className="flex flex-row basis-3/12 p-3">
-          <StatsCard />
-          <StatsCard />
+          <StatsCard
+            title={get(statsArr, `2.label`)}
+            prefix={get(statsArr, `2.prefix`)}
+            value={get(statistics, `data.${get(statsArr, `2.key`)}`)}
+          />
+          <StatsCard
+            title={get(statsArr, `3.label`)}
+            prefix={get(statsArr, `3.prefix`)}
+            value={get(statistics, `data.${get(statsArr, `3.key`)}`)}
+          />
         </View>
       </View>
     </View>

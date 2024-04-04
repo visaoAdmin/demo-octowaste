@@ -17,4 +17,4 @@ export const FCM = 'fcms';
 export const NOTIFICATIONS = 'notifications';
 export const FORGOT_PASSWORD = '/forgot-password';
 export const VERIFY_FORGOT_PASSWORD = '/verify-code';
-
+export const DASHBOARD = 'dashboard';

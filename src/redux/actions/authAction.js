@@ -5,6 +5,7 @@ import {
   CHANGE_PASSWORD,
   FCM,
   NOTIFICATIONS,
+  DASHBOARD
 } from '../../constants/apis';
 import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
@@ -123,6 +124,20 @@ export const markReadNotification =
   (dispatch, getState, {api}) => {
     return api
       .put(`${NOTIFICATIONS}/mark-seen`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const fetchDashBoardStats =
+  (filter = {}) =>
+  (dispatch, getState, {api}) => {
+    const url = getUrl(DASHBOARD, filter);
+    return api
+      .get(`${url}`)
       .then(result => {
         return result;
       })
