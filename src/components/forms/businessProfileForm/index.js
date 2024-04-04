@@ -31,9 +31,6 @@ const BusinessDetailsForm = ({
     if (validateBusinessDetails(formValues, setFormValues)) {
       return;
     }
-    
-    
-    
     let payload = {};
     map(formValues, (obj, key) =>
       assign(payload, {
@@ -60,7 +57,7 @@ const BusinessDetailsForm = ({
         <View>
           <InputPrimary
             label="Company Name"
-            errorMessage={get(formValues, 'company_name.errorMessage',null)}
+            errorMessage={get(formValues, 'company_name.errorMessage', null)}
             Props={{
               value: get(formValues, 'company_name.value') || null,
               onChangeText: text => {
@@ -72,7 +69,7 @@ const BusinessDetailsForm = ({
         <View>
           <InputPrimary
             label="Trade Name"
-            errorMessage={get(formValues, 'trade_name.errorMessage',null)}
+            errorMessage={get(formValues, 'trade_name.errorMessage', null)}
             Props={{
               value: get(formValues, 'trade_name.value') || null,
               onChangeText: text => {
@@ -84,7 +81,7 @@ const BusinessDetailsForm = ({
         <View>
           <InputPrimary
             label="ABN Number"
-            errorMessage={get(formValues, 'abn_number.errorMessage',null)}
+            errorMessage={get(formValues, 'abn_number.errorMessage', null)}
             Props={{
               value: get(formValues, 'abn_number.value') || null,
               onChangeText: text => {
@@ -96,7 +93,6 @@ const BusinessDetailsForm = ({
         <View>
           <InputPrimary
             label="BSB Number"
-            errorMessage={get(formValues, 'bsb_number.errorMessage',null)}
             Props={{
               value: get(formValues, 'bsb_number.value') || null,
               onChangeText: text => {
@@ -108,7 +104,6 @@ const BusinessDetailsForm = ({
         <View>
           <InputPrimary
             label="Account Number"
-            errorMessage={get(formValues, 'account_number.errorMessage',null)}
             Props={{
               value: get(formValues, 'account_number.value') || null,
               onChangeText: text => {

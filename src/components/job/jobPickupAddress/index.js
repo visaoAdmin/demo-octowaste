@@ -25,7 +25,6 @@ const JobPickUpAddress = ({job, setJob}) => {
     address_2: {value: undefined, errorMessage: null},
     postal_code: {value: undefined, errorMessage: null},
     suburb: {value: undefined, errorMessage: null},
-    city: {value: undefined, errorMessage: null},
     state: {value: undefined, errorMessage: null},
     lat: {value: undefined, errorMessage: null},
     lng: {value: undefined, errorMessage: null},
@@ -40,7 +39,6 @@ const JobPickUpAddress = ({job, setJob}) => {
       postal_code: {value: get(address, 'postal_code'), errorMessage: null},
       suburb: {value: get(address, 'suburb'), errorMessage: null},
       state: {value: get(address, 'state'), errorMessage: null},
-      city: {value: get(address, 'city'), errorMessage: null},
       lat: {value: get(address, 'lat'), errorMessage: null},
       lng: {value: get(address, 'lng'), errorMessage: null},
       place_id: {value: get(address, 'place_id'), errorMessage: null},
@@ -156,18 +154,6 @@ const JobPickUpAddress = ({job, setJob}) => {
                 value: get(formValues, 'suburb.value') || null,
                 onChangeText: text => {
                   handleInput(text, 'suburb');
-                },
-              }}
-            />
-            <InputPrimary
-              label={'City'}
-              errorMessage={get(formValues, 'city.errorMessage') || null}
-              Props={{
-                key: '5',
-                disabled: true,
-                value: get(formValues, 'city.value') || null,
-                onChangeText: text => {
-                  handleInput(text, 'city');
                 },
               }}
             />

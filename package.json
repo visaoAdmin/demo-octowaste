@@ -33,6 +33,7 @@
     "react-native-elevation": "^1.0.0",
     "react-native-google-places-autocomplete": "^2.5.6",
     "react-native-modal": "^13.0.1",
+    "react-native-otp-textinput": "^1.1.5",
     "react-native-paper": "^5.12.3",
     "react-native-paper-dropdown": "^1.0.7",
     "react-native-reanimated": "^3.8.1",
