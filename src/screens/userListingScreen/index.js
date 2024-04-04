@@ -32,7 +32,7 @@ const UserListingScreen = props => {
   const [initialLoader, setInitialLoader] = useState(true);
   const [users, setUsers] = useState({
     data: [],
-    pagination: {per_page: 5, current_page: 1},
+    pagination: {per_page: 7, current_page: 1},
     status: 2,
   });
 

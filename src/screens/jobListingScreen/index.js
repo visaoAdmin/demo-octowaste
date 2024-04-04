@@ -61,7 +61,7 @@ const JobListingScreen = props => {
   const filters = role === 3 ? recyclerJobFilters : jobFilters;
   const [jobs, setJobs] = useState({
     data: [],
-    pagination: {per_page: 3, current_page: 1},
+    pagination: {per_page: 7, current_page: 1},
     filter: 'all',
   });
 
