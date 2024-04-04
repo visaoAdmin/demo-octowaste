@@ -183,7 +183,7 @@ const JobDetailsScreen = (props) => {
       }}>
       <Loader loading={loading} />
       <TouchableOpacity
-        onPress={() => navigation.navigate(get(params,'onBack'))}
+        onPress={() => navigation.goBack()}
         className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />

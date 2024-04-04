@@ -75,7 +75,11 @@ export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
     console.log('check dat->', data);
-    notificationNavigationRedirect(get(data,'type'),parseInt(get(data,'notification_id')),get(data,'job_id'))
+    notificationNavigationRedirect(
+      get(data, 'notification_type'),
+      parseInt(get(data, 'notification_id')),
+      get(data, 'job_id'),
+    );
   });
 
   messaging().onMessage(async remoteMessage => {
@@ -105,18 +109,18 @@ const notificationNavigationRedirect = (type, id, jobId) => {
     case MARK_JOB_ENDED:
     case NEW_JOB_ADDED:
       navigate(JOB_DETAILS_SCREEN, {
-      
-          jobId: jobId,
-          onBack: NOTIFICATION_SCREEN,
-      
-       
+        jobId: jobId,
       });
-        markReadNotification(id);
+      markReadNotification(id);
       break;
   }
 };
 
-export const notificationRedirect = (item) => {
+export const notificationRedirect = item => {
   const type = get(item, 'notification.data.notification_type');
-  notificationNavigationRedirect(type,get(item, 'id'),get(item, 'notification.data.job_id'))
+  notificationNavigationRedirect(
+    type,
+    get(item, 'id'),
+    get(item, 'notification.data.job_id'),
+  );
 };
