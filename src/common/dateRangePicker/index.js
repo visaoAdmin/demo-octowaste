@@ -4,6 +4,8 @@ import moment from 'moment';
 import {Calendar} from 'react-native-calendars';
 import Overlay from '../overlay';
 import ButtonPrimary from '../buttonPrimary';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
 
 const {width: windowWidth} = Dimensions.get('window');
 
@@ -20,38 +22,39 @@ const getRangeDates = (startDate, endDate) => {
   return rangeDates;
 };
 
-const DateRangePicker = ({label}) => {
-  const [visible, setVisible] = useState(false);
+const DateRangePicker = ({label, statistics,onSelectDate, visible, toggleCalender}) => {
   const [selectedDates, setSelectedDates] = useState({
-    start: '2024-04-01',
-    end: '2024-04-10',
+    start: get(statistics,'filter.start_date'),
+    end: get(statistics,'filter.end_date'),
   });
 
   const handleDayPress = day => {
     const {dateString} = day;
-    const newSelectedDates = {...selectedDates};
 
-    if (newSelectedDates.start && newSelectedDates.end) {
-      newSelectedDates.start = dateString;
-      newSelectedDates.end = null;
-    } else if (newSelectedDates.start && !newSelectedDates.end) {
-      newSelectedDates.end = dateString;
+    if (get(selectedDates, 'start') && get(selectedDates, 'end')) {
+      assign(selectedDates, {
+        start: dateString,
+        end: null,
+      });
+    } else if (
+      get(selectedDates, 'start') &&
+      moment(selectedDates.start).isBefore(moment(dateString))
+    ) {
+      assign(selectedDates, {
+        end: dateString,
+      });
     } else {
-      newSelectedDates.start = dateString;
+      assign(selectedDates, {
+        start: dateString,
+      });
     }
-    setSelectedDates(newSelectedDates);
-  };
-
-  const toggleModal = () => {
-    setVisible(!visible);
+    setSelectedDates({...selectedDates});
   };
 
   return (
     <>
-      <TouchableOpacity onPress={toggleModal}>
-        {label}
-      </TouchableOpacity>
-      <Overlay visible={visible} toggle={toggleModal}>
+      <TouchableOpacity onPress={toggleCalender}>{label}</TouchableOpacity>
+      <Overlay visible={visible} toggle={toggleCalender}>
         <Text>Select Dates</Text>
         <View className="justify-center items-center">
           <Calendar
@@ -77,7 +80,10 @@ const DateRangePicker = ({label}) => {
               title={'Apply'}
               type="secondary"
               extraProps={{className: 'w-full'}}
-              onClick={() => {}}
+              onClick={() => {onSelectDate(selectedDates)}}
+              disabled={
+                !get(selectedDates, 'start') || !get(selectedDates, 'end')
+              }
             />
           </View>
         </View>

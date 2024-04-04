@@ -18,7 +18,7 @@ const BusinessProfileScreen = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
     company_name: {value: get(organisation, 'name'), errorMessage: null},
-    trade_name: {value: get(organisation, 'trade'), errorMessage: null},
+    trade_name: {value: get(organisation, 'trade_name'), errorMessage: null},
     abn_number: {value: get(organisation, 'abn'), errorMessage: null},
     bsb_number: {value: get(organisation, 'bsb'), errorMessage: null},
     account_number: {
