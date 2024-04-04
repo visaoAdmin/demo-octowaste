@@ -90,7 +90,7 @@ const ProfileScreen = ({navigation}) => {
       <View className="basis-10p justify-center">
         <Text className="text-3xl text-tertiary">Profile</Text>
       </View>
-      <View className="basis-10p bg-backgroundprimary rounded-3xl  flex-row align-center">
+      <View className="basis-15p bg-backgroundprimary rounded-3xl  flex-row align-center">
         <View className="basis-1/4  items-center justify-center">
           <Image source={Avatar} resizeMode="cover" />
         </View>
@@ -99,6 +99,8 @@ const ProfileScreen = ({navigation}) => {
             {get(user, 'name')}
           </Text>
           <Text>{get(user, 'email')}</Text>
+          <Text className="font-medium">{get(user, 'role.name')}</Text>
+ 
         </View>
       </View>
       <View className="basis-3/6 pt-6">

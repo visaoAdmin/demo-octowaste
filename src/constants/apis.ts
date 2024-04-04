@@ -15,3 +15,6 @@ export const MARK_JOB_STARTED = 'mark-job-started';
 export const MARK_JOB_COMPLETED = 'mark-job-completed';
 export const FCM = 'fcms';
 export const NOTIFICATIONS = 'notifications';
+export const FORGOT_PASSWORD = '/forgot-password';
+export const VERIFY_FORGOT_PASSWORD = '/verify-code';
+

@@ -37,10 +37,8 @@ export default class AuthValidator extends BaseValidator {
       case 'signup_business_details':
         rules = {
           company_name: 'required',
-          trade_name:'required',
-          abn_number:'required',
-          bsb_number:'required',
-          account_number:'required',
+          trade_name: 'required',
+          abn_number: 'required',
         };
         break;
       case 'signup_user_details':
@@ -61,7 +59,22 @@ export default class AuthValidator extends BaseValidator {
             'password',
           )}`,
         };
+
         break;
+      case 'forgot-password':
+        rules = {
+          email: 'required|email',
+        };
+        break;
+        case 'verify-new-password':
+          rules = {
+            password: 'required|min:6',
+            confirm_password: `required|min:6|validate_confirm_password:password@${get(
+              data,
+              'password',
+            )}`,
+          };
+          break;
     }
     return rules;
   }

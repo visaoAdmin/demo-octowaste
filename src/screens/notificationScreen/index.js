@@ -8,6 +8,7 @@ import isNull from 'lodash/isNull';
 import assign from 'lodash/assign';
 import BackArrow from '../../../assets/common/backArrow.svg';
 import ChevronRightArrow from '../../../assets/common/chevron_right.svg';
+import NotificationIcon from '../../../assets/common/notification.svg';
 import {
   fetchNotifications,
   markReadNotification,
@@ -52,12 +53,11 @@ const NotificationScreen = ({navigation}) => {
     }
     dispatch(fetchNotifications(params))
       .then(result => {
-        console.log('check notification data-->', result);
         setNotifications({
-          data:
-            page === 1
-              ? get(result, 'data')
-              : [...get(notifications, 'data'), ...get(result, 'data')],
+          data: 
+          page === 1
+            ? get(result, 'data')
+            : [...get(notifications, 'data'), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
           seen,
         });
@@ -70,7 +70,7 @@ const NotificationScreen = ({navigation}) => {
 
   const onMarkReadNotification = id => {
     setLoading(true);
-    dispatch(markReadNotification({notification_ids : [id]}))
+    dispatch(markReadNotification({notification_ids: [id]}))
       .then(() => {
         getNotification(1);
         setLoading(false);
@@ -112,40 +112,57 @@ const NotificationScreen = ({navigation}) => {
       </View>
 
       <View className="basis-10/12 flex flex-col pt-2">
-        <FlatList
-          data={get(notifications, 'data', [])}
-          keyExtractor={item => get(item, 'id')}
-          onEndReachedThreshold={0.3}
-          onEndReached={() => {
-            if (
-              get(notifications, 'pagination.current_page') <
-              get(notifications, 'pagination.total_pages')
-            ) {
-              getNotification(
-                get(notifications, 'pagination.current_page') + 1,
-                get(notifications, 'seen'),
-              );
-            }
-          }}
-          renderItem={({item, index}) => (
-            <List.Item
-              onPress={() => onClickNotification(item)}
-              key={index}
-              title={get(item, 'notification.notification.title')}
-              titleStyle={style.listTitle}
-              descriptionStyle={style.listDescriptiom}
-              description={() => (
-                <View className="mt-2">
-                  <Text>{get(item, 'notification.notification.body')}</Text>
-                </View>
-              )}
-              className={`${
-                !get(item, 'seen') ? 'bg-backgroundprimary' : 'bg-white'
-              } py-2 pl-4 pr-6 border-b	border-selectedprimary `}
-              right={() => <ChevronRightArrow />}
-            />
-          )}
-        />
+        {get(notifications, 'data', []).length > 0 ? (
+          <FlatList
+            data={get(notifications, 'data', [])}
+            keyExtractor={item => get(item, 'id')}
+            onEndReachedThreshold={0.3}
+            onEndReached={() => {
+              if (
+                get(notifications, 'pagination.current_page') <
+                get(notifications, 'pagination.total_pages')
+              ) {
+                getNotification(
+                  get(notifications, 'pagination.current_page') + 1,
+                  get(notifications, 'seen'),
+                );
+              }
+            }}
+            renderItem={({item, index}) => (
+              <List.Item
+                onPress={() => onClickNotification(item)}
+                key={index}
+                title={get(item, 'notification.notification.title')}
+                titleStyle={style.listTitle}
+                descriptionStyle={style.listDescriptiom}
+                description={() => (
+                  <View className="mt-2">
+                    <Text>{get(item, 'notification.notification.body')}</Text>
+                  </View>
+                )}
+                className={`${
+                  !get(item, 'seen') ? 'bg-backgroundprimary' : 'bg-white'
+                } py-2 pl-4 pr-6 border-b	border-selectedprimary `}
+                right={() => <ChevronRightArrow />}
+              />
+            )}
+          />
+        ) : (
+          <View className=" h-full justify-center items-center space-y-5">
+            <View className="justify-center items-center">
+              <NotificationIcon />
+            </View>
+            <View className="justify-center items-center w-48 ">
+              <Text className="text-xl text-tertiary">
+                No Notiifcation here
+              </Text>
+              <Text className="text-center">
+                There is no notification to show right now{' '}
+              </Text>
+              <Text></Text>
+            </View>
+          </View>
+        )}
       </View>
     </View>
   );

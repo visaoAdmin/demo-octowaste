@@ -44,7 +44,6 @@ const BusinessDetails = ({formValues, handleInput}) => {
       <View>
         <InputPrimary
           label="BSB Number"
-          errorMessage={get(formValues, 'bsb_number.errorMessage', null)}
           Props={{
             value: get(formValues, 'bsb_number.value') || null,
             onChangeText: text => {
@@ -56,7 +55,6 @@ const BusinessDetails = ({formValues, handleInput}) => {
       <View>
         <InputPrimary
           label="Account Number"
-          errorMessage={get(formValues, 'account_number.errorMessage', null)}
           Props={{
             value: get(formValues, 'account_number.value') || null,
             onChangeText: text => {

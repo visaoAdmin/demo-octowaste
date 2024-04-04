@@ -9,7 +9,7 @@ import map from 'lodash/map';
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
-import {REGISTRATION_SCREEN} from '../../constants/routes';
+import {REGISTRATION_SCREEN, RESET_PASSWORD_SCREEN} from '../../constants/routes';
 import {login} from '../../redux/actions/authAction';
 import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
 import Loader from '../../common/Loader';
@@ -118,7 +118,7 @@ const LoginScreen = ({navigation}) => {
             />
           </View>
           <View>
-            <ButtonPrimary title="Forgot Password ?" type="text" />
+            <ButtonPrimary title="Forgot Password ?" type="text" onClick={()=>navigation.navigate(RESET_PASSWORD_SCREEN)} />
           </View>
         </View>
         <View className="basis-1/6">
