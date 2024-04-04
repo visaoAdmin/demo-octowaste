@@ -30,8 +30,10 @@ import ConfirmationModal from '../../common/confirmationModal';
 import SuccessIcon from '../../../assets/common/success.svg';
 import BackIcon from '../../../assets/common/backArrow.svg';
 
-const JobDetailsScreen = ({route}) => {
-  const {navigation, jobId, onBack} = route.params;
+const JobDetailsScreen = (props) => {
+  const {navigation, } = props;
+  const params = get(props,'route.params')
+
   const user = useSelector(state => get(state, 'user.user'));
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -64,7 +66,7 @@ const JobDetailsScreen = ({route}) => {
 
   const fetchJobDetails = () => {
     setLoading(true);
-    dispatch(getJobsDetails(jobId))
+    dispatch(getJobsDetails(get(params,'jobId')))
       .then(result => {
         const jobItems = map(get(result, 'items'), item => ({
           ...item,
@@ -114,7 +116,7 @@ const JobDetailsScreen = ({route}) => {
 
   const onAcceptJob = () => {
     const payload = {
-      uuid: jobId,
+      uuid: get(params,'jobId'),
       status: 1,
     };
     setLoading(true);
@@ -144,7 +146,7 @@ const JobDetailsScreen = ({route}) => {
 
   const onRejectJob = () => {
     const payload = {
-      uuid: jobId,
+      uuid: get(params,'jobId'),
     };
     setLoading(true);
     dispatch(rejectJob(payload))
@@ -179,7 +181,7 @@ const JobDetailsScreen = ({route}) => {
       }}>
       <Loader loading={loading} />
       <TouchableOpacity
-        onPress={() => navigation.navigate(onBack)}
+        onPress={() => navigation.navigate(get(params,'onBack'))}
         className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
         <View className="flex-row space-x-6 pl-4 ">
           <BackIcon />

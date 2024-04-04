@@ -15,6 +15,7 @@ import {
   NEW_JOB_ADDED,
 } from '../constants';
 import {JOB_DETAILS_SCREEN, NOTIFICATION_SCREEN} from '../constants/routes';
+import instance from '../remote/axios';
 
 const isIOS = Platform.OS === 'ios';
 
@@ -57,6 +58,15 @@ export async function requestUserPermission(getFMCToken, isHomeScreen) {
   return undefined;
 }
 
+const markReadNotification=(id)=>{
+  instance.post('/mark-seen', {notification_ids : [id]})
+  .then(() => {
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
 const notificationNavigation = (type, id) => {
   navigate(HOME_SCREEN, {screen: 'Users'});
 };
@@ -64,6 +74,7 @@ const notificationNavigation = (type, id) => {
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
+    console.log('check dat->',data)
     notificationNavigation();
   });
 
@@ -81,7 +92,6 @@ export const notificationListner = () => {
 export const notificationRedirect = (
   item,
   navigation,
-  onMarkReadNotification,
 ) => {
   const type = get(item, 'notification.data.notification_type');
   console.log('check type value-->', type);
@@ -93,7 +103,7 @@ export const notificationRedirect = (
       console.log('otside seen-->', item);
       if (!get(item, 'seen')) {
         console.log('in seen');
-        onMarkReadNotification(get(item, 'id'));
+        markReadNotification(get(item, 'id'));
       }
       break;
     case APPLIED_FOR_JOB:
@@ -107,7 +117,8 @@ export const notificationRedirect = (
         onBack: NOTIFICATION_SCREEN,
       });
       if (!get(item, 'seen')) {
-        onMarkReadNotification(get(item, 'id'));
+        markReadNotification(get(item, 'id'));
       }
+      break
   }
 };
