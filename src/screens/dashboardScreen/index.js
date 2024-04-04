@@ -5,6 +5,7 @@ import get from 'lodash/get';
 import moment from 'moment';
 import {Badge} from 'react-native-paper';
 
+import DateRangePicker from '../../common/dateRangePicker';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
 import BellIcon from '../../../assets/common/bell.svg';
 import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
@@ -38,12 +39,16 @@ const DashboardScreen = ({navigation}) => {
   const [statistics, setStatistics] = useState({
     data: null,
     filter: {
-      start_date: moment().subtract(30, 'days').format('YYYY-MM-DD'),
-      end_date: moment().format('YYYY-MM-DD'),
+      start_date: '2024-04-01',
+      end_date: '2024-04-10',
     },
   });
-  console.log('statistics', statistics);
+
   const [loader, setLoader] = useState(false);
+  const [calender, setCalender] = useState(false);
+  const toggleCalender = () => {
+    setCalender(!calender);
+  };
 
   const getDashBoardStats = (filter = {}) => {
     setLoader(true);
@@ -53,6 +58,7 @@ const DashboardScreen = ({navigation}) => {
           data: result,
           filter,
         });
+        toggleCalender();
         setLoader(false);
       })
       .catch(() => {
@@ -60,7 +66,7 @@ const DashboardScreen = ({navigation}) => {
       });
   };
 
-  useEffect(async () => {
+  const listeinNotification = async () => {
     const token = await requestUserPermission();
     if (token) {
       dispatch(subscribeFcmToken(token))
@@ -69,6 +75,18 @@ const DashboardScreen = ({navigation}) => {
       notificationListner();
     }
     getDashBoardStats(get(statistics, 'filter'));
+  };
+
+  const onSelectDate = date => {
+    const dates = {
+      start_date: get(date, 'start'),
+      end_date: get(date, 'end'),
+    };
+    getDashBoardStats({...get(statistics, 'filter'), ...dates});
+  };
+
+  useEffect(() => {
+    listeinNotification();
   }, []);
 
   const statsArr = getStatusArr(get(user, 'role.value'));
@@ -76,6 +94,7 @@ const DashboardScreen = ({navigation}) => {
   return (
     <View className="bg-white flex flex-1">
       <Loader loading={loader} />
+
       <View className="basis-1/12 flex-row justify-between items-center px-5">
         <Text className="text-2xl text-label">Home</Text>
         <TouchableOpacity
@@ -95,18 +114,33 @@ const DashboardScreen = ({navigation}) => {
         </TouchableOpacity>
       </View>
       <View className="basis-1/12 justify-center">
-        <View className="flex flex-row items-center basis-2/3  px-5 space-x-2 ">
-          <OvalIcon height={14} width={14} />
-          <Text className="text-sm text-label font-semibold">
-            {` ${moment(
-              get(statistics, 'filter.start_date'),
-              'YYYY-MM-DD',
-            ).format('DD-MM-YYYY')} -  ${moment(
-              get(statistics, 'filter.end_date'),
-              'YYYY-MM-DD',
-            ).format('DD-MM-YYYY')}`}
-          </Text>
-          <CalendarIcon height={14} width={14} />
+        <View className="flex flex-row items-center basis-2/3  px-5 space-x-4 ">
+          <DateRangePicker
+            label={
+              <View className="flex-row item-center justify-center">
+                <View className=" pt-1">
+                  <OvalIcon height={14} width={14} />
+                </View>
+
+                <Text className="text-sm text-label font-semibold mb-2">
+                  {` ${moment(
+                    get(statistics, 'filter.start_date'),
+                    'YYYY-MM-DD',
+                  ).format('DD-MM-YYYY')} -  ${moment(
+                    get(statistics, 'filter.end_date'),
+                    'YYYY-MM-DD',
+                  ).format('DD-MM-YYYY')}`}
+                </Text>
+                <View className="pt-1 ml-1">
+                  <CalendarIcon height={14} width={14} />
+                </View>
+              </View>
+            }
+            onSelectDate={onSelectDate}
+            statistics={statistics}
+            visible={calender}
+            toggleCalender={toggleCalender}
+          />
         </View>
       </View>
       <View className="basis-11/12 flex flex-col ">
