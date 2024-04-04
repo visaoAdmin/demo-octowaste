@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
+import VersionInfo from 'react-native-version-info';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
@@ -112,6 +113,7 @@ const ProfileScreen = ({navigation}) => {
           />
         ))}
       </View>
+
       <View className=" justify-center items-center ">
         <View className="w-30">
           <ButtonPrimary
@@ -120,6 +122,12 @@ const ProfileScreen = ({navigation}) => {
             textStyle={styles.buttonText}
             onClick={onLogout}
           />
+        </View>
+        <View className="pt-10">
+          <Text className="text-primary">
+            {' '}
+            Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion})
+          </Text>
         </View>
       </View>
     </View>

@@ -1,6 +1,7 @@
 import React from 'react';
 import {TouchableOpacity, View, StyleSheet} from 'react-native';
 import get from 'lodash/get';
+import Config from 'react-native-config';
 import Icon from 'react-native-vector-icons/Feather';
 import {GooglePlacesAutocomplete} from 'react-native-google-places-autocomplete';
 import { getGeoCodeFromPlaceId } from '../../utilities/helpers';
@@ -33,7 +34,7 @@ const SearchLocation = props => {
           onSearch(data);
         }}
         query={{
-          key: 'AIzaSyBkI-06vKH5kXSORRkO_Rn6jFXGIwFMRcw',
+          key: Config.GOOGLE_MAPS_API_KEY,
           language: 'en',
           keepResultsAfterBlur: true
         }}

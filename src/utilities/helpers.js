@@ -1,6 +1,7 @@
 import Toast from 'react-native-toast-message';
 import {Platform} from 'react-native';
 import axios from 'axios';
+import Config from 'react-native-config';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
@@ -127,7 +128,7 @@ export const extractAddress = place => {
 };
 
 export const getGeoCodeFromPlaceId = async placeId => {
-  const url = `/maps/api/geocode/json?key=AIzaSyBkI-06vKH5kXSORRkO_Rn6jFXGIwFMRcw&place_id=${placeId}`;
+  const url = `/maps/api/geocode/json?key=${Config.GOOGLE_MAPS_API_KEY}&place_id=${placeId}`;
   const instance = axios.create({
     baseURL: 'https://maps.googleapis.com',
     timeout: 1000,
