@@ -14,7 +14,7 @@ const JobEntitySection = ({
       <View
         className="border  border-selectedprimary rounded-lg	"
         style={{minHeight: 96}}>
-        <View className="h-12 flex flex-row justify-between items-center px-4 bg-backgroundprimary">
+        <TouchableOpacity  onPress={onClickIcon} className="h-12 flex flex-row justify-between items-center px-4 bg-backgroundprimary">
           <Text className="text-textprimary text-base font-medium">
             {label}
           </Text>
@@ -23,7 +23,7 @@ const JobEntitySection = ({
               {icon ? icon : <PlusIcon />}
             </TouchableOpacity>
           )}
-        </View>
+        </TouchableOpacity>
         <View className="">{children}</View>
       </View>
       <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>
