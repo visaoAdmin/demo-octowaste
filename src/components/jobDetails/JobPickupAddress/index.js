@@ -1,8 +1,9 @@
-import {Text, View, Linking} from 'react-native';
+import {Text, View, Linking, TouchableOpacity} from 'react-native';
 import JobEntitySection from '../../job/jobEntitySection';
 import get from 'lodash/get';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {getAddress} from '../../../utilities/helpers';
+import MapIcon from '../../../../assets/common/google-maps.svg';
 
 const JobPickupAddress = ({pickupAddress, isIcon = true, label}) => {
   const handleMapLink = () => {
@@ -25,7 +26,9 @@ const JobPickupAddress = ({pickupAddress, isIcon = true, label}) => {
           </View>
           {isIcon && (
             <View className="basis-1/4 flex-row items-center justify-center space-x-3">
-              <Icon name="location-arrow" size={24} onPress={handleMapLink} />
+              <TouchableOpacity onPress={handleMapLink}>
+                <MapIcon />
+              </TouchableOpacity>
             </View>
           )}
         </View>

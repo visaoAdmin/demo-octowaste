@@ -133,6 +133,18 @@ const JobPickUpAddress = ({job, setJob}) => {
                 },
               }}
             />
+             <InputPrimary
+              label={'Suburb'}
+              errorMessage={get(formValues, 'suburb.errorMessage') || null}
+              Props={{
+                key: '4',
+                disabled: true,
+                value: get(formValues, 'suburb.value') || null,
+                onChangeText: text => {
+                  handleInput(text, 'suburb');
+                },
+              }}
+            />
             <InputPrimary
               label={'Postal code'}
               errorMessage={get(formValues, 'postal_code.errorMessage') || null}
@@ -145,18 +157,7 @@ const JobPickUpAddress = ({job, setJob}) => {
                 },
               }}
             />
-            <InputPrimary
-              label={'Suburb'}
-              errorMessage={get(formValues, 'suburb.errorMessage') || null}
-              Props={{
-                key: '4',
-                disabled: true,
-                value: get(formValues, 'suburb.value') || null,
-                onChangeText: text => {
-                  handleInput(text, 'suburb');
-                },
-              }}
-            />
+           
           </>
         ) : (
           <EmptyLocation />

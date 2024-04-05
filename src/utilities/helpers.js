@@ -98,6 +98,8 @@ export const extractAddress = place => {
         : value;
     }
 
+    address.address_1 = `${address.address_1}, ${address.address_2}`
+
     if (types.includes('locality')) {
       address.suburb = value;
     }

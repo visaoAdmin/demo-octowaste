@@ -357,17 +357,19 @@ const AddItem = ({
                 </View>
               ),
             )}
-            <View className="px-10">
-              <ButtonPrimary
-                title="+ Add panel number"
-                disabled={isDisabled}
-                type="secondary"
-                onClick={() => {
-                  get(formValues, 'serial_number.value').push('');
-                  setFormValues({...formValues});
-                }}
-              />
-            </View>
+            {!isDisabled && (
+              <View className="px-10">
+                <ButtonPrimary
+                  title="+ Add panel number"
+                  disabled={isDisabled}
+                  type="secondary"
+                  onClick={() => {
+                    get(formValues, 'serial_number.value').push('');
+                    setFormValues({...formValues});
+                  }}
+                />
+              </View>
+            )}
           </>
         )}
       </View>

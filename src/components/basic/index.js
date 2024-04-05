@@ -33,10 +33,10 @@ export const RecyclerJobCardFooter = ({job}) => {
   return (
     <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
       <Text className="text-label text-xs font-normal">
-        Created by: {get(job, 'seeker.name')}
+        Created by: {get(job, 'contact_person_details.name')}
       </Text>
       <TouchableOpacity
-        onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
+        onPress={() => Linking.openURL(`tel:${get(job, 'contact_person_details.phone')}`)}>
         <PhoneIcon />
       </TouchableOpacity>
     </View>
