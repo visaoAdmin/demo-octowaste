@@ -3,7 +3,7 @@ import JobEntitySection from '../../job/jobEntitySection';
 import get from 'lodash/get';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {getAddress} from '../../../utilities/helpers';
-import MapIcon from '../../../../assets/common/google-maps.svg';
+import MapIcon from '../../../../assets/common/direction.svg';
 
 const JobPickupAddress = ({pickupAddress, isIcon = true, label}) => {
   const handleMapLink = () => {
