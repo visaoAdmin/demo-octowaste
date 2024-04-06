@@ -4,6 +4,7 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
 import moment from 'moment';
 import {Badge} from 'react-native-paper';
+import {useIsFocused} from '@react-navigation/native';
 
 import DateRangePicker from '../../common/dateRangePicker';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
@@ -35,6 +36,7 @@ const StatsCard = ({title, value, prefix}) => {
 
 const DashboardScreen = ({navigation}) => {
   const dispatch = useDispatch();
+  const isFocused = useIsFocused();
   const user = useSelector(state => get(state, 'user.user'));
   const [statistics, setStatistics] = useState({
     data: null,
@@ -81,8 +83,10 @@ const DashboardScreen = ({navigation}) => {
   };
 
   useEffect(() => {
-    listeinNotification();
-  }, []);
+    if(isFocused){
+      listeinNotification();
+    }  
+  }, [isFocused]);
 
   const statsArr = getStatusArr(get(user, 'role.value'));
 
