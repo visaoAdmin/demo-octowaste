@@ -8,8 +8,8 @@ import {getJobCardFooter} from '../../utilities/jobs';
 const JobCard = ({job, actions, role}) => {
   return (
     <View
-      className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 h-60 flex flex-col`}>
-      <View className="basis-2/12 items-center flex flex-row">
+      className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 flex flex-col`}>
+      <View className=" h-8 items-center flex flex-row my-1 ">
         <View className="flex flex-row items-center basis-2/3  px-5 ">
           <OvalIcon />
           <Text className="text-xs text-label font-semibold">
@@ -22,7 +22,7 @@ const JobCard = ({job, actions, role}) => {
         </View>
       </View>
 
-      <View className="basis-6/12   flex flex-row px-5">
+      <View className="h-28   flex flex-row px-5">
         <View className="basis-1/2 justify-between py-1 ">
           {get(job, 'items', []).length <= 2 ? (
             map(get(job, 'items'), item => (
@@ -62,10 +62,10 @@ const JobCard = ({job, actions, role}) => {
         </View>
       </View>
 
-      <View className="basis-3/12  flex flex-row flex-1 justify-between px-5  items-center">
+      <View className="h-14   flex flex-row flex-1 justify-between px-5  items-center">
         {actions}
       </View>
-      <View className="basis-2/12 justify-end">
+      <View className="">
         {getJobCardFooter(role, job)}
       </View>
     </View>
