@@ -1,6 +1,7 @@
 import {useState} from 'react';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
+import get from 'lodash/get'
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 import JobItem from '../../components/job/jobItem';
@@ -28,12 +29,13 @@ const AddJobScreen = ({route}) => {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [payload, setPayload] = useState({});
+  const user = useSelector(state => get(state, 'user.user'));
   const [job, setJob] = useState({
     items: {value: [], errorMessage: null},
     price: {value: undefined, errorMessage: null},
     comments: {value: undefined, errorMessage: null},
-    name: {value: undefined, errorMessage: null},
-    phone: {value: undefined, errorMessage: null},
+    name: {value: get(user,'name'), errorMessage: null},
+    phone: {value: get(user,'phone'), errorMessage: null},
     date: {value: undefined, errorMessage: null},
     time: {value: undefined, errorMessage: null},
     pickup_address: {value: undefined, errorMessage: null},

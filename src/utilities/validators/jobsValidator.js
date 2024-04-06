@@ -29,6 +29,16 @@ export default class JobValidator extends BaseValidator {
           package_type: 'required',
           quantity: 'required|numeric',
           weight: 'required|numeric',
+        };
+        break;
+      case 'job-item-with-dimension':
+        rules = {
+          item_type: 'required',
+          brand: 'required',
+          category: 'required',
+          package_type: 'required',
+          quantity: 'required|numeric',
+          weight: 'required|numeric',
           width: 'required|numeric',
           length: 'required|numeric',
           height: 'required|numeric',

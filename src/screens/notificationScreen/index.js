@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {View, Text, FlatList, TouchableOpacity} from 'react-native';
 import {List} from 'react-native-paper';
+import {useIsFocused} from '@react-navigation/native';
 import {useDispatch} from 'react-redux';
 import {SegmentedButtons} from 'react-native-paper';
 import get from 'lodash/get';
@@ -33,14 +34,15 @@ const Filters = [
 
 const NotificationScreen = ({navigation}) => {
   const dispatch = useDispatch();
+  const isFocused = useIsFocused();
   const [notifications, setNotifications] = useState({
     data: [],
     pagination: {per_page: 20, current_page: 1},
-    seen: null,
+    seen: 0,
   });
   const [loading, setLoading] = useState(false);
 
-  const getNotification = (page = 1, seen = null) => {
+  const getNotification = (page = 1, seen = 0) => {
     setLoading(true);
     const params = {
       page,
@@ -68,25 +70,13 @@ const NotificationScreen = ({navigation}) => {
       });
   };
 
-  const onMarkReadNotification = id => {
-    setLoading(true);
-    dispatch(markReadNotification({notification_ids: [id]}))
-      .then(() => {
-        getNotification(1);
-        setLoading(false);
-      })
-      .catch(() => {
-        setLoading(false);
-      });
-  };
-
   const onClickNotification = item => {
     notificationRedirect(item);
   };
 
   useEffect(() => {
-    getNotification(1);
-  }, []);
+    isFocused && getNotification(1);
+  }, [isFocused]);
 
   return (
     <View className="bg-white flex flex-1">

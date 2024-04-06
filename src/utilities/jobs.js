@@ -137,7 +137,10 @@ export const validatejobitem = (formValues, setFormValues) => {
       [`${key}`]: get(obj, 'value'),
     });
   });
-  let validatorObj = new JobValidator().validate(payload, 'job-item', payload);
+  const validator = get(formValues, 'dimension.show')
+    ? 'job-item-with-dimension'
+    : 'job-item';
+  let validatorObj = new JobValidator().validate(payload, validator, payload);
   let isError = false;
   if (get(validatorObj, 'error')) {
     isError = true;
@@ -296,19 +299,12 @@ export const getJobCardFooter = (role, job) => {
   let renderFooter = '';
   switch (role) {
     case 1:
-      renderFooter = (
-          <AdminJobCardFooter job={job} />
-      );
-      break;
-    case 2:
-      renderFooter = get(job, 'recyler') ? (
-          <SeekerJobCardFooter job={job} />
-      ) : undefined;
+      renderFooter = <AdminJobCardFooter job={job} />;
       break;
     case 3:
-      renderFooter = get(job, 'seeker') ? 
-          <RecyclerJobCardFooter job={job} />
-        : undefined;
+      renderFooter = get(job, 'seeker') && get(job,'status.value')!==0 ? (
+        <RecyclerJobCardFooter job={job} />
+      ) : undefined;
       break;
   }
   return renderFooter;

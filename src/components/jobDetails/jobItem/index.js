@@ -91,6 +91,25 @@ const JobItemDetails = ({jobItems}) => {
             label: get(item, 'name'),
             key: key,
           })),
+          brands : map(get(result, 'brands'), (item, key) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
+            key: key,
+          })),
+          categories : map(get(result, 'categories'), (item, key) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
+            key: key,
+          })),
+          packageTypes : map(get(result, 'packaging_types'), (item, key) => ({
+            ...item,
+            label: get(item, 'name'),
+            value: get(item, 'name'),
+            key: key,
+          })),
+
           weightUnits: map(get(result, 'weight_units'), (item, key) => ({
             ...item,
             key: key,

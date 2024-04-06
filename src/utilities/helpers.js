@@ -122,6 +122,8 @@ export const extractAddress = place => {
     place_id: get(place, 'place_id'),
     lat: get(place, 'geometry.location.lat'),
     lng: get(place, 'geometry.location.lng'),
+    address_1 : `${get(address,'address_1')}, ${get(address,'address_2')}`,
+    address_2 : get(address,'city')
   });
 
   return address;

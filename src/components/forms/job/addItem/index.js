@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useState, useRef} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
@@ -34,6 +34,11 @@ const AddItem = ({
   footer,
 }) => {
   const isDisabled = type === 'view';
+  const inputRefs = {
+    brand: useRef(),
+    category: useRef(),
+    package_type: useRef(),
+  };
 
   const [formValues, setFormValues] = useState(
     getitemsInitialValues(get(itemModal, 'edit'), get(itemModal, 'data')),
@@ -92,6 +97,11 @@ const AddItem = ({
       value: undefined,
     });
     setFormValues({...formValues});
+    setTimeout(() => {
+      if (get(inputRefs, `${key}.current`)) {
+        inputRefs[key].current.focus();
+      }
+    }, 0);
   };
 
   const onSaveItem = () => {
@@ -129,6 +139,7 @@ const AddItem = ({
               )}
               toggleField={() => toggleField(get(fields, 'name'))}
               Props={{
+                ref: inputRefs[get(fields, 'name')],
                 placeholder: get(fields, 'placeholder'),
                 disabled: isDisabled,
                 value: get(formValues, `${get(fields, 'name')}.value`, null),
@@ -346,17 +357,19 @@ const AddItem = ({
                 </View>
               ),
             )}
-            <View className="px-10">
-              <ButtonPrimary
-                title="+ Add panel number"
-                disabled={isDisabled}
-                type="secondary"
-                onClick={() => {
-                  get(formValues, 'serial_number.value').push('');
-                  setFormValues({...formValues});
-                }}
-              />
-            </View>
+            {!isDisabled && (
+              <View className="px-10">
+                <ButtonPrimary
+                  title="+ Add panel number"
+                  disabled={isDisabled}
+                  type="secondary"
+                  onClick={() => {
+                    get(formValues, 'serial_number.value').push('');
+                    setFormValues({...formValues});
+                  }}
+                />
+              </View>
+            )}
           </>
         )}
       </View>
