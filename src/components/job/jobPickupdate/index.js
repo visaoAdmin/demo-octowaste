@@ -53,7 +53,7 @@ const JobPickUpDate = ({job, setJob}) => {
       assign(get(dateTime, 'data.time'), {
         value: undefined,
         errorMessage: null,
-      })
+      });
     } else {
       assign(get(dateTime, 'data.time'), {
         value: moment(d).format('HH:mm'),
@@ -92,7 +92,6 @@ const JobPickUpDate = ({job, setJob}) => {
     toggleModal();
   };
 
-  console.log('tiem condition->',moment(get(dateTime, 'data.date.value')).isAfter(moment().add(1, 'days')))
 
   return (
     <View>
@@ -116,13 +115,19 @@ const JobPickUpDate = ({job, setJob}) => {
         <View>
           <View className="p-4">
             <Text className="text-sm text-tertiaryLight">
-              {get(job, 'date.value') ? get(job, 'date.value') : 'date'}
+              {get(job, 'date.value')
+                ? moment(get(job, 'date.value'), 'YYYY-MM-DD').format(
+                    'DD-MMM-YYYY',
+                  )
+                : 'Date'}
             </Text>
           </View>
           <View className="border  border-selectedprimary" />
           <View className="p-4">
             <Text className="text-sm text-tertiaryLight">
-              {get(job, 'time.value') ? get(job, 'time.value') : 'time'}
+              {get(job, 'time.value')
+                ? moment(get(job, 'time.value'), 'HH:mm').format('hh:mm A')
+                : 'Time'}
             </Text>
           </View>
         </View>
@@ -139,7 +144,7 @@ const JobPickUpDate = ({job, setJob}) => {
           />
         }>
         <Text className="mb-4 text-base	font-normal text-textprimary">
-          Pick-up detailss
+          Pick-up details
         </Text>
         <TouchableOpacity
           onPress={() => {
@@ -149,7 +154,10 @@ const JobPickUpDate = ({job, setJob}) => {
             label={'Select Date'}
             errorMessage={get(dateTime, 'data.date.errorMessage') || null}
             Props={{
-              value: get(dateTime, 'data.date.value') || null,
+              value:
+              get(dateTime, 'data.date.value') ? moment(get(dateTime, 'data.date.value'), 'YYYY-MMM-DD').format(
+                  'DD-MM-YYYY',
+                ) : null,
               disabled: true,
             }}
           />
@@ -160,7 +168,10 @@ const JobPickUpDate = ({job, setJob}) => {
           }}>
           <InputPrimary
             Props={{
-              value: get(dateTime, 'data.time.value') || null,
+              value:
+              get(dateTime, 'data.time.value') ?  moment(get(dateTime, 'data.time.value'), 'hh:mm A').format(
+                  'h:mm a',
+                ) : null,
               disabled: true,
             }}
             label={'Select Time'}
@@ -181,7 +192,9 @@ const JobPickUpDate = ({job, setJob}) => {
           minimumDate={
             get(dateTime, 'type') === 'date'
               ? moment().add(1, 'days').toDate()
-              : moment(get(dateTime, 'data.date.value')).isAfter(moment().add(1, 'days'))
+              : moment(get(dateTime, 'data.date.value')).isAfter(
+                  moment().add(1, 'days'),
+                )
               ? undefined
               : moment().add(1, 'days').toDate()
           }

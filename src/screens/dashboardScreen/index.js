@@ -11,7 +11,7 @@ import OvalIcon from '../../../assets/icons/common/oval.svg';
 import BellIcon from '../../../assets/common/bell.svg';
 import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
 import InfoIcon from '../../../assets/common/info.svg';
-import {NOTIFICATION_SCREEN} from '../../constants/routes';
+import {HOME_SCREEN, NOTIFICATION_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader';
 import {subscribeFcmToken} from '../../redux/actions/authAction';
 import {
@@ -21,16 +21,18 @@ import {
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
 
-const StatsCard = ({title, value, prefix}) => {
+const StatsCard = ({title, value, prefix, type, onCickCard}) => {
   return (
-    <View className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
+    <TouchableOpacity
+      onPress={() => onCickCard(type)}
+      className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
       <InfoIcon />
-      <Text className="text-3xl	text-label font-bold	">
+      <Text className="text-3xl	text-label font-bold">
         {prefix}
         {value}
       </Text>
-      <Text className="text-sm font-medium	">{title}</Text>
-    </View>
+      <Text className="text-sm font-medium">{title}</Text>
+    </TouchableOpacity>
   );
 };
 
@@ -82,10 +84,19 @@ const DashboardScreen = ({navigation}) => {
     getDashBoardStats({...get(statistics, 'filter'), ...dates});
   };
 
+  const onCickCard = type => {
+    if (type !== 'admin') {
+      navigation.navigate(HOME_SCREEN, {
+        screen: 'Jobs',
+        params: {...get(statistics, 'filter')},
+      });
+    }
+  };
+
   useEffect(() => {
-    if(isFocused){
+    if (isFocused) {
       listeinNotification();
-    }  
+    }
   }, [isFocused]);
 
   const statsArr = getStatusArr(get(user, 'role.value'));
@@ -100,10 +111,10 @@ const DashboardScreen = ({navigation}) => {
           onPress={() => {
             navigation.navigate(NOTIFICATION_SCREEN);
           }}
-          className="relative">
+          className="relative  w-14 h-10 items-end  justify-center ">
           <>
-            {get(statistics, `data.notification_counts`) > 1 && (
-              <Badge size={16} className="absolute -top-2 -right-1 z-10">
+            {get(statistics, `data.notification_counts`) > 0 && (
+              <Badge size={16} className="absolute -top-0.5 -right-1 z-10">
                 {get(statistics, `data.notification_counts`)}
               </Badge>
             )}
@@ -140,17 +151,21 @@ const DashboardScreen = ({navigation}) => {
           />
         </View>
       </View>
-      <View className="basis-11/12 flex flex-col ">
+      <View className="basis-11/12 flex flex-col mt-20 ">
         <View className="flex flex-row basis-3/12 p-3">
           <StatsCard
             title={get(statsArr, `0.label`)}
             prefix={get(statsArr, `0.prefix`)}
             value={get(statistics, `data.${get(statsArr, `0.key`)}`)}
+            type={get(statsArr, `0.type`)}
+            onCickCard={onCickCard}
           />
           <StatsCard
             title={get(statsArr, `1.label`)}
             prefix={get(statsArr, `1.prefix`)}
             value={get(statistics, `data.${get(statsArr, `1.key`)}`)}
+            type={get(statsArr, `1.type`)}
+            onCickCard={onCickCard}
           />
         </View>
         <View className="flex flex-row basis-3/12 p-3">
@@ -158,11 +173,15 @@ const DashboardScreen = ({navigation}) => {
             title={get(statsArr, `2.label`)}
             prefix={get(statsArr, `2.prefix`)}
             value={get(statistics, `data.${get(statsArr, `2.key`)}`)}
+            type={get(statsArr, `2.type`)}
+            onCickCard={onCickCard}
           />
           <StatsCard
             title={get(statsArr, `3.label`)}
             prefix={get(statsArr, `3.prefix`)}
             value={get(statistics, `data.${get(statsArr, `3.key`)}`)}
+            type={get(statsArr, `3.type`)}
+            onCickCard={onCickCard}
           />
         </View>
       </View>

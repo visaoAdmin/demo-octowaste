@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
-import get from 'lodash/get'
+import get from 'lodash/get';
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 import JobItem from '../../components/job/jobItem';
@@ -34,8 +34,8 @@ const AddJobScreen = ({route}) => {
     items: {value: [], errorMessage: null},
     price: {value: undefined, errorMessage: null},
     comments: {value: undefined, errorMessage: null},
-    name: {value: get(user,'name'), errorMessage: null},
-    phone: {value: get(user,'phone'), errorMessage: null},
+    name: {value: get(user, 'name'), errorMessage: null},
+    phone: {value: get(user, 'phone'), errorMessage: null},
     date: {value: undefined, errorMessage: null},
     time: {value: undefined, errorMessage: null},
     pickup_address: {value: undefined, errorMessage: null},
@@ -97,7 +97,7 @@ const AddJobScreen = ({route}) => {
       }}>
       <Loader loading={loading} />
       <View className="basis-1/12 bg-backgroundprimary flex-row items-center justify-between relative">
-        <TouchableOpacity onPress={() => navigation.navigate(HOME_SCREEN)}>
+        <TouchableOpacity onPress={() => step === 1 ? navigation.navigate(HOME_SCREEN) : setStep(1)}>
           <View className="flex-row space-x-6 pl-4 ">
             <BackIcon />
             <Text className="text-2xl ml-3 text-tertiary">Add Job</Text>
@@ -138,7 +138,7 @@ const AddJobScreen = ({route}) => {
       )}
       <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
         <ButtonPrimary
-          title="Save"
+          title={step === 1 ? 'Save' : 'Submit'}
           type="primary"
           onClick={() => onClickSave()}
         />

@@ -52,7 +52,7 @@ const BusinessDetails = ({formValues, handleInput}) => {
           }}
         />
       </View>
-      <View>
+      {/* <View>
         <InputPrimary
           label="Account Number"
           Props={{
@@ -62,7 +62,7 @@ const BusinessDetails = ({formValues, handleInput}) => {
             },
           }}
         />
-      </View>
+      </View> */}
     </View>
   );
 };

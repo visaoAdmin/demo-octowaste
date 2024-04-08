@@ -376,7 +376,7 @@ const AddItem = ({
       {footer && (
         <View className="h-20 bottom-0 w-full justify-center items-center px-4 border-t-2 mt-2 border-selectedprimary">
           <ButtonPrimary
-            title={type === 'add' ? 'Save' : 'Cancel'}
+            title={type === 'add' ? 'Save' : 'Close'}
             type="primary"
             extraProps={{className: 'w-full'}}
             onClick={type === 'add' ? onSaveItem : toggleModal}

@@ -2,9 +2,8 @@ import {View, Text, Linking, TouchableOpacity} from 'react-native';
 import LocationIcon from '../../../assets/common/navigation.svg';
 import PhoneIcon from '../../../assets/common/phone.svg';
 import get from 'lodash/get';
-import moment from 'moment';
 import {ExpandableCalendar, CalendarProvider} from 'react-native-calendars';
-import {COLOR_PRIMARY, COLOR_LABEL} from '../../styles/style-constants';
+import {COLOR_PRIMARY} from '../../styles/style-constants';
 
 export const EmptyLocation = () => {
   return (
@@ -36,7 +35,9 @@ export const RecyclerJobCardFooter = ({job}) => {
         Created by: {get(job, 'contact_person_details.name')}
       </Text>
       <TouchableOpacity
-        onPress={() => Linking.openURL(`tel:${get(job, 'contact_person_details.phone')}`)}>
+        onPress={() =>
+          Linking.openURL(`tel:${get(job, 'contact_person_details.phone')}`)
+        }>
         <PhoneIcon />
       </TouchableOpacity>
     </View>
@@ -45,14 +46,30 @@ export const RecyclerJobCardFooter = ({job}) => {
 
 export const AdminJobCardFooter = ({job}) => {
   return (
-    <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
-      <Text className="text-label text-xs font-normal">
-        Created by : {get(job, 'contact_person_details.name')}
-      </Text>
-      <TouchableOpacity
-        onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
-        <PhoneIcon />
-      </TouchableOpacity>
+    <View
+      className={`bg-selectedprimary px-5 h-${
+        get(job, 'recyler') ? 20 : 8
+      } items-center rounded-b-lg justify-around flex-1`}>
+      <View className="flex-row items-center justify-between  w-full">
+        <Text className="text-label text-xs font-normal">
+          Created by : {get(job, 'contact_person_details.name')}
+        </Text>
+        <TouchableOpacity
+          onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
+          <PhoneIcon />
+        </TouchableOpacity>
+      </View>
+      {get(job, 'recyler') && (
+        <View className="flex-row items-center justify-between  w-full">
+          <Text className="text-label text-xs font-normal">
+            Pickup by : {get(job, 'recyler.name')}
+          </Text>
+          <TouchableOpacity
+            onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
+            <PhoneIcon />
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };

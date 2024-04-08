@@ -202,7 +202,7 @@ export const getJobStep2Payload = job => {
       'lng',
     ]),
     pick_up_address: pickupAddress,
-    drop_of_address: dropOffAddress,
+    drop_off_address: dropOffAddress,
     contact_person_details: {
       name: get(job, 'name.value'),
       phone: get(job, 'phone.value'),
@@ -216,7 +216,7 @@ export const getJobStep2Payload = job => {
 export const jobFilters = [
   {
     name: 'All',
-    value: 'all',
+    value: undefined,
   },
   {
     name: 'Upcoming',
@@ -235,7 +235,7 @@ export const jobFilters = [
 export const recyclerJobFilters = [
   {
     name: 'All',
-    value: 'all',
+    value: undefined,
   },
   {
     name: 'Pending',

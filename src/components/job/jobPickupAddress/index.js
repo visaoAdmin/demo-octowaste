@@ -1,5 +1,7 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
@@ -11,6 +13,7 @@ import ButtonPrimary from '../../../common/buttonPrimary';
 import AddressPicker from '../../addressPicker';
 import {extractAddress, getAddress} from '../../../utilities/helpers';
 import JobValidator from '../../../utilities/validators/jobsValidator';
+
 
 import {EmptyLocation} from '../../basic';
 
@@ -85,7 +88,17 @@ const JobPickUpAddress = ({job, setJob}) => {
       <JobEntitySection
         label="Pick-up address"
         onClickIcon={toggleModal}
-        errorMessage={get(job, 'pickup_address.errorMessage')}>
+        errorMessage={get(job, 'pickup_address.errorMessage')}
+        icon={
+          get(job, 'pickup_address.value') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }
+        >
         <View className="p-5">
           <Text>
             {get(job, 'pickup_address.value')

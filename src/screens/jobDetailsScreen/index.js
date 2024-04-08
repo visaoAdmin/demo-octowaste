@@ -198,7 +198,7 @@ const JobDetailsScreen = (props) => {
           <JobPickUpdate pickupDate={get(jobDetails, 'data.pickup_date')} />
           <JobPickupAddress
             pickupAddress={get(jobDetails, 'data.pick_up_address')}
-            label={'Pickp address'}
+            label={'Pick-up address'}
           />
           {get(jobDetails, 'data.drop_off_address') && (
             <JobPickupAddress
