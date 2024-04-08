@@ -1,19 +1,20 @@
 import {useDispatch} from 'react-redux';
 import {View, Text} from 'react-native';
+import {Menu} from 'react-native-paper';
+
 import Icon from 'react-native-vector-icons/AntDesign';
 import {COLOR_PRIMARY} from '../../styles/style-constants';
 import Action from '../../common/action';
 import {
   JOB_DETAILS_SCREEN,
-  NOTIFICATION_SCREEN,
   HOME_SCREEN,
 } from '../../constants/routes';
-import MenuPrimary from '../../common/menuPrimary';
 import {deleteJob} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
 
 import get from 'lodash/get';
 import assign from 'lodash/assign';
+import map from 'lodash/map';
 import {useEffect, useState} from 'react';
 
 const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
@@ -24,6 +25,11 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
     message: '',
     onOk: () => {},
   });
+  const [menu, setMenu] = useState(false);
+
+  const toggleMenu = () => {
+    setMenu(!menu);
+  };
 
   const toggleConfirmationModal = (message = '', onOk = () => {}) => {
     assign(confirmationModal, {
@@ -89,17 +95,22 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
       )}
 
       {moreItems.length > 0 && (
-        <View className="flex-1" style={{zIndex: 1000}}>
-          <MenuPrimary
-            label={
-              <View
-                className={` border border-primary rounded-3xl h-8 mt-2.5 justify-center items-center`}>
-                <Text className="text-primary">More Options</Text>
-              </View>
-            }
-            menuItems={moreItems}
-            onSelectValue={val => onClickMenuItem(val)}
-          />
+        <View className="w-full flex-1">
+          <Menu
+            visible={menu}
+            onDismiss={toggleMenu}
+            anchor={<Action title="more" onClick={toggleMenu} />}>
+            {map(moreItems, menuItem => (
+              <Menu.Item
+                style={{minWidth: 160}}
+                onPress={() => {
+                  onClickMenuItem(get(menuItem, 'value'));
+                  toggleMenu();
+                }}
+                title={get(menuItem, 'label')}
+              />
+            ))}
+          </Menu>
         </View>
       )}
       {get(confirmationModal, 'visible') && (
