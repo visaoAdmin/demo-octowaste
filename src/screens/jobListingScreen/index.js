@@ -178,34 +178,36 @@ const JobListingScreen = props => {
         {initialLoader && <Loader loading={loading} />}
         <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
-          <DateRangePicker
-            label={
-              <View className="flex-row item-center justify-center">
-                {get(jobs, 'filter.start_date') && (
-                  <>
-                    <View className=" pt-1">
-                      <OvalIcon height={14} width={14} />
-                    </View>
+          <View className=" mt-2">
+            <DateRangePicker
+              label={
+                <View className="flex-row item-center justify-center">
+                  {get(jobs, 'filter.start_date') && (
+                    <>
+                      <View className=" pt-1">
+                        <OvalIcon height={14} width={14} />
+                      </View>
 
-                    <Text className="text-sm text-label font-semibold mb-2">
-                      {` ${moment(
-                        get(jobs, 'filter.start_date'),
-                        'YYYY-MM-DD',
-                      ).format('DD-MM-YYYY')} -  ${moment(
-                        get(jobs, 'filter.end_date'),
-                        'YYYY-MM-DD',
-                      ).format('DD-MM-YYYY')}`}
-                    </Text>
-                  </>
-                )}
-                <View className="pt-1 ml-1">
-                  <CalendarIcon height={14} width={14} />
+                      <Text className="text-sm text-label font-semibold mb-2">
+                        {` ${moment(
+                          get(jobs, 'filter.start_date'),
+                          'YYYY-MM-DD',
+                        ).format('DD-MM-YYYY')} -  ${moment(
+                          get(jobs, 'filter.end_date'),
+                          'YYYY-MM-DD',
+                        ).format('DD-MM-YYYY')}`}
+                      </Text>
+                    </>
+                  )}
+                  <View className="pt-1 ml-1">
+                    <CalendarIcon height={14} width={14} />
+                  </View>
                 </View>
-              </View>
-            }
-            onSelectDate={onSelectDate}
-            statistics={jobs}
-          />
+              }
+              onSelectDate={onSelectDate}
+              statistics={jobs}
+            />
+          </View>
         </View>
 
         <View className="basis-1/12 flex flex-row items-center pl-5">
