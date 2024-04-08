@@ -34,7 +34,7 @@ const initialFormValues = {
   trade_name: {value: undefined, errorMessage: null},
   abn_number: {value: undefined, errorMessage: null},
   bsb_number: {value: undefined, errorMessage: null},
-  account_number: {value: undefined, errorMessage: null},
+  // account_number: {value: undefined, errorMessage: null},
 };
 
 const RegistrationScreen = ({navigation}) => {

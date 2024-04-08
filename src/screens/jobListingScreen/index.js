@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import {FAB} from 'react-native-paper';
@@ -8,9 +8,14 @@ import get from 'lodash/get';
 import isEmpty from 'lodash/isEmpty';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
+import omitBy from 'lodash/omitBy';
 import omit from 'lodash/omit';
+import moment from 'moment';
 
-import {ADD_JOB_SCREEN, HOME_SCREEN } from '../../constants/routes';
+import DateRangePicker from '../../common/dateRangePicker';
+import OvalIcon from '../../../assets/icons/common/oval.svg';
+import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
+import {ADD_JOB_SCREEN, HOME_SCREEN} from '../../constants/routes';
 import JobCard from '../../components/jobCard';
 import Loader from '../../common/Loader';
 import {getJobs} from '../../redux/actions/jobAction';
@@ -44,7 +49,7 @@ const AdminActions = ({navigation, job}) => {
           navigation.navigate(JOB_DETAILS_SCREEN, {
             navigation: navigation,
             jobId: get(job, 'id'),
-            onBack : HOME_SCREEN
+            onBack: HOME_SCREEN,
           })
         }
       />
@@ -53,28 +58,33 @@ const AdminActions = ({navigation, job}) => {
 };
 
 const JobListingScreen = props => {
+  const params = get(props, 'route.params');
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [initialLoader, setInitialLoader] = useState(true);
   const role = useSelector(state => get(state, 'user.user.role.value'));
-  const filters = role === 3 ? recyclerJobFilters : jobFilters;
+  const isRecycler = role === 3;
+  const filters = isRecycler ? recyclerJobFilters : jobFilters;
+  const initialFilters = {
+    [isRecycler ? 'status' : 'state']: isRecycler ? undefined : 'upcoming',
+    start_date: get(params, 'start_date'),
+    end_date: get(params, 'end_date'),
+  };
   const [jobs, setJobs] = useState({
     data: [],
     pagination: {per_page: 7, current_page: 1},
-    filter: 'all',
+    filter: {
+      ...initialFilters,
+    },
   });
 
   const fetchJobs = (page = 1, filter) => {
     let params = {
       page: page,
       limit: get(jobs, 'pagination.per_page'),
-      [role === 3 ? 'status' : 'state']: filter,
+      ...omitBy(filter, value => value === undefined),
     };
-    if (filter === 'all') {
-      params = omit(params, ['status', 'state']);
-    }
-
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
@@ -128,15 +138,32 @@ const JobListingScreen = props => {
     assign(jobs, {
       data: [],
     });
-    fetchJobs(1, val);
+    const filter = {
+      ...get(jobs, 'filter'),
+      [isRecycler ? 'status' : 'state']: val,
+    };
+    fetchJobs(1, filter);
   };
 
-  const onRefresh = useCallback(() => {
+  const onSelectDate = date => {
+    const dates = {
+      start_date: get(date, 'start'),
+      end_date: get(date, 'end'),
+    };
+    fetchJobs(1, {...get(jobs, 'filter'), ...dates});
+  };
+
+  const onRefresh = () => {
     assign(jobs, {
       data: [],
     });
-    fetchJobs(1, get(jobs, 'filter'));
-  }, [get(jobs, 'filter')]);
+    fetchJobs(
+      1,
+      params
+        ? omit(initialFilters, [isRecycler ? 'status' : 'state'])
+        : initialFilters,
+    );
+  };
 
   useEffect(() => {
     if (isFocused) {
@@ -151,7 +178,36 @@ const JobListingScreen = props => {
         {initialLoader && <Loader loading={loading} />}
         <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
+          <View className=" mt-2">
+            <DateRangePicker
+              label={
+                <View className="flex-row item-center justify-center">
+                  {get(jobs, 'filter.start_date') && (
+                    <>
+                      <View className=" pt-1">
+                        <OvalIcon height={14} width={14} />
+                      </View>
 
+                      <Text className="text-sm text-label font-semibold mb-2">
+                        {` ${moment(
+                          get(jobs, 'filter.start_date'),
+                          'YYYY-MM-DD',
+                        ).format('DD-MM-YYYY')} -  ${moment(
+                          get(jobs, 'filter.end_date'),
+                          'YYYY-MM-DD',
+                        ).format('DD-MM-YYYY')}`}
+                      </Text>
+                    </>
+                  )}
+                  <View className="pt-1 ml-1">
+                    <CalendarIcon height={14} width={14} />
+                  </View>
+                </View>
+              }
+              onSelectDate={onSelectDate}
+              statistics={jobs}
+            />
+          </View>
         </View>
 
         <View className="basis-1/12 flex flex-row items-center pl-5">
@@ -159,7 +215,10 @@ const JobListingScreen = props => {
             {map(filters, jobFilter => (
               <FilterChip
                 label={get(jobFilter, 'name')}
-                selected={get(jobFilter, 'value') === get(jobs, 'filter')}
+                selected={
+                  get(jobFilter, 'value') ===
+                  get(jobs, `filter.${isRecycler ? 'status' : 'state'}`)
+                }
                 value={get(jobFilter, 'value')}
                 onClick={val => onChangeFilter(val)}
               />

@@ -36,14 +36,15 @@ const SearchLocation = props => {
         query={{
           key: Config.GOOGLE_MAPS_API_KEY,
           language: 'en',
-          keepResultsAfterBlur: true
+          keepResultsAfterBlur: true,
+          components: 'country:au'
         }}
         styles={{
           textInputContainer: styles.textInputContainer,
           textInput: styles.textInput,
           predefinedPlacesDescription: styles.predefinedPlacesDescription,
         }}
-        keepResultsAfterBlur={true}
+        keepResultsAfterBlur={true}      
       />
     </View>
   );

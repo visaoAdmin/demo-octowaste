@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {View, Text} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
@@ -81,7 +82,17 @@ const JobDropUpAddress = ({job, setJob}) => {
     <View>
       <JobEntitySection
         label="Drop off address (optional)"
-        onClickIcon={toggleModal}>
+        onClickIcon={toggleModal}
+        icon={
+          get(job, 'drop_off_address.value') && (
+            <Icon
+              name="mode-edit"
+              size={24}
+              onPress={() => toggleModal(true)}
+            />
+          )
+        }
+        >
         <View className="p-5">
           <Text className="text-xm text-label">
             {get(job, 'drop_off_address.value')
