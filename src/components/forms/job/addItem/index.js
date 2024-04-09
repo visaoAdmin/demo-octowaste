@@ -44,6 +44,15 @@ const AddItem = ({
     getitemsInitialValues(get(itemModal, 'edit'), get(itemModal, 'data')),
   );
 
+  const focusRef = {
+    quantityRef: useRef(),
+    weightRef: useRef(),
+    widthRef: useRef(),
+    lengthRef: useRef(),
+    heightRef: useRef(),
+    serialRef: useRef(),
+  };
+
   const selectInputFields = useCallback(getSelectInputFields(jobConfig), []);
 
   const handleInput = (value, key) => {
@@ -180,6 +189,8 @@ const AddItem = ({
             onChangeText: text => {
               handleInput(text, 'quantity');
             },
+            returnKeyType: 'next',
+            onSubmitEditing: () => get(focusRef, 'weightRef').current.focus(),
           }}
         />
         <View className="flex-row space-x-4 items-center">
@@ -217,6 +228,9 @@ const AddItem = ({
             onChangeText: text => {
               handleInput(text, 'weight');
             },
+            returnKeyType: 'next',
+            onSubmitEditing: () => get(focusRef, 'widthRef').current.focus(),
+            ref: get(focusRef, 'weightRef'),
           }}
         />
 
@@ -266,6 +280,10 @@ const AddItem = ({
                       });
                       handleInput(text, 'width');
                     },
+                    returnKeyType: 'next',
+                    onSubmitEditing: () =>get(formValues, 'dimension.show') &&
+                      get(focusRef, 'lengthRef').current.focus(),
+                    ref: get(focusRef, 'widthRef'),
                   }}
                 />
               </View>
@@ -286,6 +304,10 @@ const AddItem = ({
                       });
                       handleInput(text, 'length');
                     },
+                    returnKeyType: 'next',
+                    onSubmitEditing: () =>get(formValues, 'dimension.show') &&
+                      get(focusRef, 'heightRef').current.focus(),
+                    ref: get(focusRef, 'lengthRef'),
                   }}
                 />
               </View>
@@ -306,6 +328,10 @@ const AddItem = ({
                       });
                       handleInput(text, 'height');
                     },
+                    returnKeyType: 'next',
+                    onSubmitEditing: () =>get(formValues, 'serial_number.show') &&
+                      get(focusRef, 'serialRef').current.focus(),
+                    ref: get(focusRef, 'heightRef'),
                   }}
                 />
               </View>
@@ -340,6 +366,7 @@ const AddItem = ({
                           });
                           setFormValues({...formValues});
                         },
+                        ref: get(focusRef, 'serialRef'),
                       }}
                     />
                   </View>

@@ -51,7 +51,7 @@ export const getUrl = (apiPath, params = null) => {
   return `${apiPath}${paramString}`;
 };
 
-export const extractAddress = place => {
+export const extractAddress = (place) => {
   const address = {
     city: '',
     suburb: '',
@@ -66,7 +66,7 @@ export const extractAddress = place => {
     return address;
   }
 
-  place.address_components.forEach(component => {
+  place.address_components.forEach((component) => {
     const types = get(component, 'types');
     const value = get(component, 'long_name');
 
@@ -85,28 +85,16 @@ export const extractAddress = place => {
         ? `${address.address_1}, ${value}`
         : value;
     }
-
     if (types.includes('route')) {
       address.address_1 = address.address_1
         ? `${address.address_1},${value}`
         : value;
-    }
-
-
-
-    if (types.includes('sublocality_level_3')) {
-      address.address_1 = address.address_1
-        ? `${address.address_1},${value}`
+        address.address_2 = address.address_2
+        ? `${address.address_2},${value}`
         : value;
     }
 
-    if (types.includes('sublocality_level_2')) {
-      address.address_1 = address.address_1
-        ? `${address.address_1},${value}`
-        : value;
-    }
-
-    if (types.includes('sublocality_level_1')) {
+    if (types.includes('sublocality')) {
       address.address_2 = address.address_2
         ? `${address.address_2},${value}`
         : value;

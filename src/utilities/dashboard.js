@@ -3,25 +3,25 @@ const adminArr = [
     label: 'Total Jobs',
     key: 'total_jobs',
     prefix: '',
-    type : "admin"
+    redirect : "Jobs"
   },
   {
     label: 'Total Users',
     key: 'total_users',
     prefix: '',
-    type : "admin"
+    redirect : "Users"
   },
   {
     label: 'Total Active User',
     key: 'total_active_users',
     prefix: '',
-    type : "admin"
+    redirect : "Users"
   },
   {
     label: 'Total Sales',
     key: 'total_sales',
     prefix: '$',
-    type : "admin"
+    redirect : "Jobs"
   },
 ];
 
@@ -30,26 +30,26 @@ const seekerArr = [
     label: 'Completed jobs',
     key: 'total_completed_jobs',
     prefix: '',
-    type : "seeker"
+    redirect : "Jobs"
   },
   {
     label: 'Spending',
     key: 'total_spending',
     prefix: '$',
-    type : "seeker"
+    redirect : "Jobs"
   },
 
   {
     label: 'Jobs Created',
     key: 'total_jobs',
     prefix: '',
-    type : "seeker"
+    redirect : "Jobs"
   },
   {
     label: 'Accpted Jobs',
     key: 'total_ongoing_jobs',
     prefix: '',
-    type : "seeker"
+    redirect : "Jobs"
   },
 ];
 
@@ -58,26 +58,26 @@ const recyclerArr = [
     label: 'Total Completed jobs',
     key: 'total_completed_jobs',
     prefix: '',
-    type : "recycler"
+    redirect : "Jobs"
   },
   {
     label: 'Total Earnings',
     key: 'total_earnings',
     prefix: '$',
-    type : "recycler"
+    redirect : "Jobs"
   },
 
   {
     label: 'Total Offers',
     key: 'total_active_jobs',
     prefix: '',
-    type : "recycler"
+    redirect : "Jobs"
   },
   {
     label: 'Total Accepted',
     key: 'total_ongoing_jobs',
     prefix: '',
-    type : "recycler"
+    redirect : "Jobs"
   },
 ];
 

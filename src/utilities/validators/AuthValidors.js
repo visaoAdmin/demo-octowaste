@@ -84,7 +84,7 @@ export default class AuthValidator extends BaseValidator {
     switch (type) {
       case 'login':
         messages = {
-          'required.email': 'Please enter your registered email or username!',
+          'required.email': 'Please enter your registered email!',
         };
         break;
       case 'sign-up':
