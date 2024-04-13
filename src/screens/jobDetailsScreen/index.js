@@ -3,6 +3,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
 import map from 'lodash/map';
+import isEmpty from 'lodash/isEmpty';
 import assign from 'lodash/assign';
 
 import ButtonPrimary from '../../common/buttonPrimary';
@@ -12,6 +13,7 @@ import JobPrice from '../../components/jobDetails/jobPrice';
 import JobPickUpdate from '../../components/jobDetails/jobPickUpdate';
 import JobPickupAddress from '../../components/jobDetails/JobPickupAddress';
 import JobComment from '../../components/jobDetails/jobComment';
+import RejectJob from '../../components/jobDetails/rejectJob';
 
 import {HOME_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader';
@@ -19,22 +21,19 @@ import {showMessage} from '../../utilities/helpers';
 import {
   getJobsDetails,
   applyJob,
-  rejectJob,
 } from '../../redux/actions/jobAction';
 import {
   JOB_ACCEPTED_SUCCESS,
-  JOB_REJECTED_SUCCESS,
 } from '../../constants/messages';
 import Overlay from '../../common/overlay';
 import ConfirmationModal from '../../common/confirmationModal';
 import SuccessIcon from '../../../assets/common/success.svg';
 import BackIcon from '../../../assets/common/backArrow.svg';
 
-const JobDetailsScreen = (props) => {
-  console.log('check props ds -->',props)
-  const {navigation, } = props;
+const JobDetailsScreen = props => {
+  const {navigation} = props;
 
-  const params = get(props,'route.params')
+  const params = get(props, 'route.params');
 
   const user = useSelector(state => get(state, 'user.user'));
   const dispatch = useDispatch();
@@ -68,7 +67,7 @@ const JobDetailsScreen = (props) => {
 
   const fetchJobDetails = () => {
     setLoading(true);
-    dispatch(getJobsDetails(get(params,'jobId')))
+    dispatch(getJobsDetails(get(params, 'jobId')))
       .then(result => {
         const jobItems = map(get(result, 'items'), item => ({
           ...item,
@@ -118,14 +117,14 @@ const JobDetailsScreen = (props) => {
 
   const onAcceptJob = () => {
     const payload = {
-      uuid: get(params,'jobId'),
+      uuid: get(params, 'jobId'),
       status: 1,
     };
     setLoading(true);
     dispatch(applyJob(payload))
       .then(() => {
         showMessage(JOB_ACCEPTED_SUCCESS);
-        toggleConfirmationModal()
+        toggleConfirmationModal();
         toggleActionModal(
           true,
           'Job Accepted',
@@ -137,35 +136,11 @@ const JobDetailsScreen = (props) => {
         fetchJobDetails();
         setLoading(false);
       })
-      .catch((error) => {
-        if(get(error,'code')===1){
-          toggleConfirmationModal()
-          fetchJobDetails()
+      .catch(error => {
+        if (get(error, 'code') === 1) {
+          toggleConfirmationModal();
+          fetchJobDetails();
         }
-        setLoading(false);
-      });
-  };
-
-  const onRejectJob = () => {
-    const payload = {
-      uuid: get(params,'jobId'),
-    };
-    setLoading(true);
-    dispatch(rejectJob(payload))
-      .then(() => {
-        showMessage(JOB_REJECTED_SUCCESS);
-        toggleConfirmationModal()
-        toggleActionModal(
-          true,
-          'Job Rejected',
-          'The job has been declined. You can check from the plenty of other jobs on the jobs page.',
-          () => navigation.navigate(HOME_SCREEN),
-          'Check Jobs',
-        );
-        fetchJobDetails();
-        setLoading(false);
-      })
-      .catch(() => { 
         setLoading(false);
       });
   };
@@ -193,19 +168,26 @@ const JobDetailsScreen = (props) => {
       <View className="basis-5/6 pt-10  relative">
         <ScrollView className="px-4">
           <JobItemDetails jobItems={get(jobDetails, 'items')} />
-          <JobPrice price={get(jobDetails, 'data.price')} />
-          <JobPoc contact={get(jobDetails, 'data.contact_person_details')} />
-          <JobPickUpdate pickupDate={get(jobDetails, 'data.pickup_date')} />
+          <JobPrice job={get(jobDetails, 'data')} refresh={fetchJobDetails} />
+          {get(jobDetails, 'data.action.can_view_poc') && (
+            <JobPoc contact={get(jobDetails, 'data.contact_person_details')} />
+          )}
+          <JobPickUpdate
+            pickupDate={get(jobDetails, 'data.pickup_date')}
+            job={get(jobDetails, 'data')}
+            refresh={fetchJobDetails}
+          />
           <JobPickupAddress
             pickupAddress={get(jobDetails, 'data.pick_up_address')}
             label={'Pick-up address'}
           />
-          {get(jobDetails, 'data.drop_off_address') && (
-            <JobPickupAddress
-              pickupAddress={get(jobDetails, 'data.drop_off_address')}
-              label={'Drop off address (optional)'}
-            />
-          )}
+          {!isEmpty(get(jobDetails, 'data.drop_off_address')) &&
+            get(jobDetails, 'data.drop_off_address') && (
+              <JobPickupAddress
+                pickupAddress={get(jobDetails, 'data.drop_off_address')}
+                label={'Drop off address (optional)'}
+              />
+            )}
           {get(jobDetails, 'data.additional_info') && (
             <JobComment comments={get(jobDetails, 'data.additional_info')} />
           )}
@@ -240,17 +222,12 @@ const JobDetailsScreen = (props) => {
           )}
           {get(jobDetails, 'data.action.can_decline') && (
             <View className="flex-1">
-              <ButtonPrimary
-                icon="do-not-disturb-alt"
-                libraryName="material"
-                title={'Reject'}
-                type="secondary"
-                onClick={() =>
-                  toggleConfirmationModal(
-                    'Are you sure you want to reject ?',
-                    onRejectJob,
-                  )
-                }
+              <RejectJob
+                setLoading={setLoading}
+                toggleActionModal={toggleActionModal}
+                navigation={navigation}
+                fetchJobDetails={fetchJobDetails}
+                jobId={get(params, 'jobId')}
               />
             </View>
           )}
@@ -286,14 +263,14 @@ const JobDetailsScreen = (props) => {
           </View>
         </Overlay>
       )}
+
       {get(confirmationModal, 'visible') && (
         <ConfirmationModal
           cancelHanlder={toggleConfirmationModal}
           closeHandler={toggleConfirmationModal}
           isVisible={confirmationModal}
           onPressOk={get(confirmationModal, 'onOk')}
-          footerShow
-          >
+          footerShow>
           <Text>{get(confirmationModal, 'message')}</Text>
         </ConfirmationModal>
       )}

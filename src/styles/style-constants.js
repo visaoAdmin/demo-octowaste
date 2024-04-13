@@ -12,6 +12,7 @@ export const COLOR_LABEL = '#00210E';
 
 export const THEME = {
   ...DefaultTheme,
+  mode: 'light',
   dark: false,
   colors: {
     ...DefaultTheme.colors,

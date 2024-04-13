@@ -8,7 +8,7 @@ import {updateBusinessDetails} from '../../redux/actions/userAction';
 import {HOME_SCREEN} from '../../constants/routes';
 import {showMessage} from '../../utilities/helpers';
 import {BUSINESS_PROFILE_UPDATED_SUCCESS} from '../../constants/messages';
-import { getUserProfile } from '../../redux/actions/userAction';
+import {getUserProfile} from '../../redux/actions/userAction';
 
 const BusinessProfileScreen = ({navigation}) => {
   const organisation = useSelector(state =>
@@ -21,10 +21,10 @@ const BusinessProfileScreen = ({navigation}) => {
     trade_name: {value: get(organisation, 'trade_name'), errorMessage: null},
     abn_number: {value: get(organisation, 'abn'), errorMessage: null},
     bsb_number: {value: get(organisation, 'bsb'), errorMessage: null},
-    account_number: {
-      value: get(organisation, 'account_details'),
-      errorMessage: null,
-    },
+    // account_number: {
+    //   value: get(organisation, 'account_details'),
+    //   errorMessage: null,
+    // },
   });
 
   const onSuccess = () => {
@@ -44,7 +44,7 @@ const BusinessProfileScreen = ({navigation}) => {
       .then(() => {
         setLoading(false);
         showMessage(BUSINESS_PROFILE_UPDATED_SUCCESS);
-        onSuccess()
+        onSuccess();
         navigation.navigate(HOME_SCREEN);
       })
       .catch(() => {

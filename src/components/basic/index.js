@@ -3,7 +3,10 @@ import LocationIcon from '../../../assets/common/navigation.svg';
 import PhoneIcon from '../../../assets/common/phone.svg';
 import get from 'lodash/get';
 import {ExpandableCalendar, CalendarProvider} from 'react-native-calendars';
-import {COLOR_PRIMARY} from '../../styles/style-constants';
+import {
+  COLOR_PRIMARY,
+  COLOR_TERTIARY_LIGHT,
+} from '../../styles/style-constants';
 
 export const EmptyLocation = () => {
   return (
@@ -78,16 +81,19 @@ export const Calender = ({onChangeDate, value}) => {
   const onDate = val => {
     onChangeDate(get(val, 'dateString'));
   };
+
   return (
     <CalendarProvider date={value}>
       <ExpandableCalendar
         onDayPress={onDate}
         selectedDate={value}
         initialDate={value}
+        current={value}
         theme={{
           selectedDayBackgroundColor: COLOR_PRIMARY,
           arrowColor: COLOR_PRIMARY,
           todayTextColor: COLOR_PRIMARY,
+          textSectionTitleColor: COLOR_TERTIARY_LIGHT,
         }}
       />
     </CalendarProvider>

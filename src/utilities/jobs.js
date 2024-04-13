@@ -6,12 +6,8 @@ import pick from 'lodash/pick';
 import moment from 'moment';
 import find from 'lodash/find';
 import JobValidator from './validators/jobsValidator';
-import {View} from 'react-native';
-import {
-  SeekerJobCardFooter,
-  RecyclerJobCardFooter,
-  AdminJobCardFooter,
-} from '../components/basic';
+
+import {RecyclerJobCardFooter, AdminJobCardFooter} from '../components/basic';
 
 export const getitemsInitialValues = (edit, item) => {
   const itemInitialValue = {
@@ -302,10 +298,50 @@ export const getJobCardFooter = (role, job) => {
       renderFooter = <AdminJobCardFooter job={job} />;
       break;
     case 3:
-      renderFooter = get(job, 'seeker') && get(job,'status.value')!==0 ? (
-        <RecyclerJobCardFooter job={job} />
-      ) : undefined;
+      renderFooter =
+        get(job, 'seeker') && get(job, 'status.value') !== 0 ? (
+          <RecyclerJobCardFooter job={job} />
+        ) : undefined;
       break;
   }
   return renderFooter;
+};
+
+export const generateFormattedJobConfig = (jobConfig, result) => {
+  assign(jobConfig, {
+    itemType: map(get(result, 'item_types'), (item, key) => ({
+      ...item,
+      label: get(item, 'name'),
+      key: key,
+    })),
+    brands: map(get(result, 'brands'), (item, key) => ({
+      ...item,
+      label: get(item, 'name'),
+      value: get(item, 'name'),
+      key: key,
+    })),
+    categories: map(get(result, 'categories'), (item, key) => ({
+      ...item,
+      label: get(item, 'name'),
+      value: get(item, 'name'),
+      key: key,
+    })),
+    packageTypes: map(get(result, 'packaging_types'), (item, key) => ({
+      ...item,
+      label: get(item, 'name'),
+      value: get(item, 'name'),
+      key: key,
+    })),
+
+    weightUnits: map(get(result, 'weight_units'), (item, key) => ({
+      ...item,
+      key: key,
+      label: get(item, 'name'),
+    })),
+    dimensionsUnits: map(get(result, 'dimensions_units'), item => ({
+      ...item,
+      label: get(item, 'name'),
+    })),
+  });
+  return jobConfig;
 };

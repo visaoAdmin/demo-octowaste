@@ -9,9 +9,56 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 
+export const JobPriceForm = ({visible, toggleModal, onSubmitValue, initialValue}) => {
+  const [price, setPrice] = useState(initialValue ? `${initialValue}` : 0);
+  const [errorMessage, setErrorMessage] = useState(undefined);
+
+  const onSubmit = () => {
+    if (!price || price <= 0) {
+      setErrorMessage('Please input a valid price....for job! ');
+      return;
+    }
+    onSubmitValue(price);
+  };
+
+  return (
+    <Overlay
+      visible={visible}
+      toggle={toggleModal}
+      footer={
+        <ButtonPrimary
+          title="Save"
+          type="primary"
+          extraProps={{className: 'w-full'}}
+          onClick={() => {
+            onSubmit();
+          }}
+        />
+      }>
+      <View className="mb-3">
+        <Text className="mb-4 text-base	font-normal text-textprimary">
+          Enter Price for the job
+        </Text>
+        <InputPrimary
+          label={'Price'}
+          errorMessage={errorMessage}
+          Props={{
+            keyboardType: 'numeric',
+            placeholder: 'Enter Price (in AUD)',
+            value: price || null,
+            onChangeText: text => {
+              setPrice(text);
+              setErrorMessage(undefined);
+            },
+          }}
+        />
+      </View>
+    </Overlay>
+  );
+};
+
 const JobPrice = ({job, setJob}) => {
   const [visible, setVisible] = useState(false);
-  const [price, setPrice] = useState(0);
   const toggleModal = () => {
     setVisible(!visible);
   };
@@ -39,39 +86,21 @@ const JobPrice = ({job, setJob}) => {
           </Text>
         </View>
       </JobEntitySection>
-      <Overlay
-        visible={visible}
-        toggle={toggleModal}
-        footer={
-          <ButtonPrimary
-            title="Save"
-            type="primary"
-            extraProps={{className: 'w-full'}}
-            onClick={() => {
-              assign(get(job, 'price'), {
-                value: parseInt(price),
-                errorMessage: null,
-              });
-              setJob({...job});
-              setVisible(false);
-            }}
-          />
-        }>
-        <Text className="mb-4 text-base	font-normal text-textprimary">
-          Enter Price for the job
-        </Text>
-        <InputPrimary
-          label={'Price'}
-          Props={{
-            keyboardType: 'numeric',
-            placeholder: 'Enter Price (in AUD)',
-            value: price || null,
-            onChangeText: text => {
-              setPrice(text);
-            },
+      {visible && (
+        <JobPriceForm
+          visible={visible}
+          toggleModal={toggleModal}
+          initialValue={get(job, 'price.value')}
+          onSubmitValue={price => {
+            assign(get(job, 'price'), {
+              value: parseInt(price),
+              errorMessage: null,
+            });
+            setJob({...job});
+            setVisible(false);
           }}
         />
-      </Overlay>
+      )}
     </View>
   );
 };

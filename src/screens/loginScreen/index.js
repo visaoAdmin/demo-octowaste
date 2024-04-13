@@ -9,11 +9,17 @@ import map from 'lodash/map';
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
-import {REGISTRATION_SCREEN, RESET_PASSWORD_SCREEN} from '../../constants/routes';
+import {
+  REGISTRATION_SCREEN,
+  RESET_PASSWORD_SCREEN,
+} from '../../constants/routes';
 import {login} from '../../redux/actions/authAction';
 import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
 import Loader from '../../common/Loader';
 import AuthValidator from '../../utilities/validators/AuthValidors';
+import {getButtonDisabled} from '../../utilities/helpers';
+
+const keys = ['email', 'password'];
 
 const LoginScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -64,7 +70,8 @@ const LoginScreen = ({navigation}) => {
     }
     onLogin(payload);
   };
-
+  
+  const isButtonDisabled = getButtonDisabled(formValues, keys);
   return (
     <View className="bg-white h-full ">
       <Loader loading={loading} />
@@ -72,7 +79,6 @@ const LoginScreen = ({navigation}) => {
         <View className=" basis-1/6  justify-center items-center">
           <Image source={LogoImage} resizeMode="cover" />
         </View>
-
         <View className=" basis-4/6 my-5 flex flex-col space-y-4">
           <Text className="text-tertiary text-xl">Login</Text>
           <View>
@@ -112,13 +118,18 @@ const LoginScreen = ({navigation}) => {
           <View>
             <ButtonPrimary
               title="Login"
-              type="primary"
+              disabled={isButtonDisabled}
+              type={isButtonDisabled ? 'disabled' : 'primary'}
               rightIcon="account-eye"
               onClick={validateLogin}
             />
           </View>
           <View>
-            <ButtonPrimary title="Forgot Password ?" type="text" onClick={()=>navigation.navigate(RESET_PASSWORD_SCREEN)} />
+            <ButtonPrimary
+              title="Forgot Password ?"
+              type="text"
+              onClick={() => navigation.navigate(RESET_PASSWORD_SCREEN)}
+            />
           </View>
         </View>
         <View className="basis-1/6">
@@ -136,7 +147,7 @@ const LoginScreen = ({navigation}) => {
           visible={loginPending}
           setVisible={setLoginPending}
           navigation={navigation}
-          message = "Profile under review"
+          message="Profile under review"
           type="login"
         />
       )}

@@ -14,20 +14,26 @@ import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
 
-const JobPickUpDate = ({job, setJob}) => {
-  const [visible, setVisible] = useState(false);
+export const JobPickUpForm = ({job, visible, toggleModal, onSubmitValue}) => {
   const [dateTime, setDateTime] = useState({
     data: {
-      date: {value: undefined, errorMessage: null},
-      time: {value: undefined, errorMessage: null},
+      date: {
+        value: get(job, 'date.value', null)
+          ? get(job, 'date.value', null)
+          : undefined,
+        errorMessage: null,
+      },
+      time: {
+        value: get(job, 'time.value', null)
+          ? get(job, 'time.value', null)
+          : undefined,
+        errorMessage: null,
+      },
     },
     type: 'date',
     visible: false,
     edit: false,
   });
-  const toggleModal = () => {
-    setVisible(!visible);
-  };
 
   const toggleClock = (visible, type) => {
     assign(dateTime, {
@@ -88,10 +94,95 @@ const JobPickUpDate = ({job, setJob}) => {
       date: {value: get(dateTime, 'data.date.value'), errorMessage: null},
       time: {value: get(dateTime, 'data.time.value'), errorMessage: null},
     });
-    setJob({...job});
-    toggleModal();
+    onSubmitValue(job);
   };
 
+  return (
+    <Overlay
+      visible={visible}
+      toggle={toggleModal}
+      footer={
+        <ButtonPrimary
+          title="Save"
+          type="primary"
+          extraProps={{className: 'w-full'}}
+          onClick={() => onSave()}
+        />
+      }>
+      <Text className="mb-4 text-base	font-normal text-textprimary">
+        Pick-up details
+      </Text>
+      <TouchableOpacity
+        onPress={() => {
+          toggleClock(true, 'date');
+        }}>
+        <InputPrimary
+          label={'Select Date'}
+          errorMessage={get(dateTime, 'data.date.errorMessage') || null}
+          Props={{
+            value: get(dateTime, 'data.date.value')
+              ? moment(get(dateTime, 'data.date.value'), 'YYYY-MM-DD').format(
+                  'DD-MM-YYYY',
+                )
+              : null,
+            disabled: true,
+          }}
+        />
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => {
+          toggleClock(true, 'time');
+        }}>
+        <InputPrimary
+          Props={{
+            value: get(dateTime, 'data.time.value')
+              ? moment(get(dateTime, 'data.time.value'), 'hh:mm A').format(
+                  'h:mm a',
+                )
+              : null,
+            disabled: true,
+          }}
+          label={'Select Time'}
+          errorMessage={get(dateTime, 'data.time.errorMessage') || null}
+        />
+      </TouchableOpacity>
+      <DatePicker
+        modal
+        mode={get(dateTime, 'type')}
+        open={get(dateTime, 'visible')}
+        date={
+          get(job, 'date.value')
+            ? get(dateTime, 'type') === 'date'
+              ? moment(get(job, 'date.value'), 'YYYY-MM-DD').toDate()
+              : moment(get(job, 'time.value'), 'HH:mm').toDate()
+            : moment().add(1, 'days').toDate()
+        }
+        minimumDate={
+          get(dateTime, 'type') === 'date'
+            ? moment().add(1, 'days').toDate()
+            : moment(get(dateTime, 'data.date.value')).isAfter(
+                moment().add(1, 'days'),
+              )
+            ? undefined
+            : moment().add(1, 'days').toDate()
+        }
+        onConfirm={d => {
+          onDateTimeConfirm(d);
+          closeModal();
+        }}
+        onCancel={() => {
+          closeModal();
+        }}
+      />
+    </Overlay>
+  );
+};
+
+const JobPickUpDate = ({job, setJob}) => {
+  const [visible, setVisible] = useState(false);
+  const toggleModal = () => {
+    setVisible(!visible);
+  };
 
   return (
     <View>
@@ -132,81 +223,17 @@ const JobPickUpDate = ({job, setJob}) => {
           </View>
         </View>
       </JobEntitySection>
-      <Overlay
-        visible={visible}
-        toggle={toggleModal}
-        footer={
-          <ButtonPrimary
-            title="Save"
-            type="primary"
-            extraProps={{className: 'w-full'}}
-            onClick={() => onSave()}
-          />
-        }>
-        <Text className="mb-4 text-base	font-normal text-textprimary">
-          Pick-up details
-        </Text>
-        <TouchableOpacity
-          onPress={() => {
-            toggleClock(true, 'date');
-          }}>
-          <InputPrimary
-            label={'Select Date'}
-            errorMessage={get(dateTime, 'data.date.errorMessage') || null}
-            Props={{
-              value:
-              get(dateTime, 'data.date.value') ? moment(get(dateTime, 'data.date.value'), 'YYYY-MMM-DD').format(
-                  'DD-MM-YYYY',
-                ) : null,
-              disabled: true,
-            }}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => {
-            toggleClock(true, 'time');
-          }}>
-          <InputPrimary
-            Props={{
-              value:
-              get(dateTime, 'data.time.value') ?  moment(get(dateTime, 'data.time.value'), 'hh:mm A').format(
-                  'h:mm a',
-                ) : null,
-              disabled: true,
-            }}
-            label={'Select Time'}
-            errorMessage={get(dateTime, 'data.time.errorMessage') || null}
-          />
-        </TouchableOpacity>
-        <DatePicker
-          modal
-          mode={get(dateTime, 'type')}
-          open={get(dateTime, 'visible')}
-          date={
-            get(job, 'date.value')
-              ? get(dateTime, 'type') === 'date'
-                ? moment(get(job, 'date.value'), 'YYYY-MM-DD').toDate()
-                : moment(get(job, 'time.value'), 'HH:mm').toDate()
-              : moment().add(1, 'days').toDate()
-          }
-          minimumDate={
-            get(dateTime, 'type') === 'date'
-              ? moment().add(1, 'days').toDate()
-              : moment(get(dateTime, 'data.date.value')).isAfter(
-                  moment().add(1, 'days'),
-                )
-              ? undefined
-              : moment().add(1, 'days').toDate()
-          }
-          onConfirm={d => {
-            onDateTimeConfirm(d);
-            closeModal();
-          }}
-          onCancel={() => {
-            closeModal();
+      {visible && (
+        <JobPickUpForm
+          job={job}
+          visible={visible}
+          toggleModal={toggleModal}
+          onSubmitValue={jobObject => {
+            setJob({...jobObject});
+            toggleModal();
           }}
         />
-      </Overlay>
+      )}
     </View>
   );
 };

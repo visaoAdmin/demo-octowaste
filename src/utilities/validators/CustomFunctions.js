@@ -9,7 +9,7 @@ import {
       name: 'validate_phone', 
       callback: checkValidMobileNumber,
       message:
-        'Invalid phone number format, Make sure phone number start with Country code Ex +61XXXXX!',
+        'Invalid phone number format. Please enter a valid Australian mobile number...!',
     },
     {
       name: 'validate_confirm_password',

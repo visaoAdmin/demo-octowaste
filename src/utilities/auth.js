@@ -3,6 +3,7 @@ import get from 'lodash/get';
 import assign from 'lodash/assign';
 import pick from 'lodash/pick';
 import AuthValidator from './validators/AuthValidors';
+import {getButtonDisabled} from './helpers';
 
 export const validateAccountDetails = (formValues, setFormValues) => {
   let payload = {};
@@ -96,4 +97,25 @@ export const getSignupPayload = (payload, isSkip = false) => {
           trade_name: get(payload, 'trade_name'),
         },
       };
+};
+
+export const getButtonDisabledState = (step, values) => {
+  switch (step) {
+    case 1:
+      return getButtonDisabled(values, [
+        'email',
+        'password',
+        'confirm_password',
+      ]);
+    case 3:
+      return getButtonDisabled(values, ['name', 'phone']);
+    case 4:
+      return getButtonDisabled(values, [
+        'company_name',
+        'trade_name',
+        'abn_number',
+      ]);
+    default:
+      return false;
+  }
 };

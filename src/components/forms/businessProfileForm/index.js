@@ -101,7 +101,7 @@ const BusinessDetailsForm = ({
             }}
           />
         </View>
-        <View>
+        {/* <View>
           <InputPrimary
             label="Account Number"
             Props={{
@@ -111,7 +111,7 @@ const BusinessDetailsForm = ({
               },
             }}
           />
-        </View>
+        </View> */}
       </View>
       <View className="basis-15p justify-end  ">
         <View className="border-b-4 border-gray-300" />

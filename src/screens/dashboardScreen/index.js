@@ -21,10 +21,10 @@ import {
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
 
-const StatsCard = ({title, value, prefix, onCickCard}) => {
+const StatsCard = ({title, value, prefix, onClickCard}) => {
   return (
     <TouchableOpacity
-      onPress={onCickCard}
+      onPress={onClickCard}
       className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
       <InfoIcon />
       <Text className="text-3xl	text-label font-bold">
@@ -84,7 +84,7 @@ const DashboardScreen = ({navigation}) => {
     getDashBoardStats({...get(statistics, 'filter'), ...dates});
   };
 
-  const onCickCard = redirect => {
+  const onClickCard = redirect => {
     navigation.navigate(HOME_SCREEN, {
       screen: redirect,
       params: redirect === 'Jobs' ? {...get(statistics, 'filter')} : undefined,
@@ -155,13 +155,13 @@ const DashboardScreen = ({navigation}) => {
             title={get(statsArr, `0.label`)}
             prefix={get(statsArr, `0.prefix`)}
             value={get(statistics, `data.${get(statsArr, `0.key`)}`)}
-            onCickCard={() => onCickCard(get(statsArr, `0.redirect`))}
+            onClickCard={() => onClickCard(get(statsArr, `0.redirect`))}
           />
           <StatsCard
             title={get(statsArr, `1.label`)}
             prefix={get(statsArr, `1.prefix`)}
             value={get(statistics, `data.${get(statsArr, `1.key`)}`)}
-            onCickCard={() => onCickCard(get(statsArr, `1.redirect`))}
+            onClickCard={() => onClickCard(get(statsArr, `1.redirect`))}
           />
         </View>
         <View className="flex flex-row basis-3/12 p-3">
@@ -169,13 +169,13 @@ const DashboardScreen = ({navigation}) => {
             title={get(statsArr, `2.label`)}
             prefix={get(statsArr, `2.prefix`)}
             value={get(statistics, `data.${get(statsArr, `2.key`)}`)}
-            onCickCard={() => onCickCard(get(statsArr, `2.redirect`))}
+            onClickCard={() => onClickCard(get(statsArr, `2.redirect`))}
           />
           <StatsCard
             title={get(statsArr, `3.label`)}
             prefix={get(statsArr, `3.prefix`)}
             value={get(statistics, `data.${get(statsArr, `3.key`)}`)}
-            onCickCard={() => onCickCard(get(statsArr, `3.redirect`))}
+            onClickCard={() => onClickCard(get(statsArr, `3.redirect`))}
           />
         </View>
       </View>

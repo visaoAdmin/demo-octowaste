@@ -1,7 +1,6 @@
 import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 import assign from 'lodash/assign';
-import map from 'lodash/map';
 
 import {FlatList, View, Text, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
@@ -11,7 +10,7 @@ import {COLOR_PRIMARY} from '../../../styles/style-constants';
 import AddItem from '../../forms/job/addItem';
 import Loader from '../../../common/Loader';
 import Overlay from '../../../common/overlay';
-
+import {generateFormattedJobConfig} from '../../../utilities/jobs';
 import {getJobsConfig} from '../../../redux/actions/jobAction';
 
 const JobItemDetails = ({jobItems}) => {
@@ -46,7 +45,7 @@ const JobItemDetails = ({jobItems}) => {
             <View className="basis-3/5 px-4 py-2 space-y-1">
               <View className="flex-row space-x-3 ">
                 <Text className="text-tertiaryLight text-sm">
-                  {get(item, 'type')}
+                  {get(item, 'type_name')}
                 </Text>
                 <Text>|</Text>
                 <Text className="text-tertiaryLight text-sm">
@@ -85,42 +84,7 @@ const JobItemDetails = ({jobItems}) => {
     setLoading(true);
     dispatch(getJobsConfig())
       .then(result => {
-        assign(jobConfig, {
-          itemType: map(get(result, 'item_types'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            key: key,
-          })),
-          brands : map(get(result, 'brands'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-            key: key,
-          })),
-          categories : map(get(result, 'categories'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-            key: key,
-          })),
-          packageTypes : map(get(result, 'packaging_types'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-            key: key,
-          })),
-
-          weightUnits: map(get(result, 'weight_units'), (item, key) => ({
-            ...item,
-            key: key,
-            label: get(item, 'name'),
-          })),
-          dimensionsUnits: map(get(result, 'dimensions_units'), item => ({
-            ...item,
-            label: get(item, 'name'),
-          })),
-        });
-        setJobConfig({...jobConfig});
+        setJobConfig({...generateFormattedJobConfig(jobConfig, result)});
         setLoading(false);
       })
       .catch(() => {
@@ -134,7 +98,7 @@ const JobItemDetails = ({jobItems}) => {
 
   return (
     <>
-    <Loader loading={loading} />
+      <Loader loading={loading} />
       <JobEntitySection label="Items" isIcon={false}>
         {jobItems.length > 0 ? (
           <FlatList

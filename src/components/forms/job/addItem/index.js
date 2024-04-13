@@ -281,7 +281,8 @@ const AddItem = ({
                       handleInput(text, 'width');
                     },
                     returnKeyType: 'next',
-                    onSubmitEditing: () =>get(formValues, 'dimension.show') &&
+                    onSubmitEditing: () =>
+                      get(formValues, 'dimension.show') &&
                       get(focusRef, 'lengthRef').current.focus(),
                     ref: get(focusRef, 'widthRef'),
                   }}
@@ -305,7 +306,8 @@ const AddItem = ({
                       handleInput(text, 'length');
                     },
                     returnKeyType: 'next',
-                    onSubmitEditing: () =>get(formValues, 'dimension.show') &&
+                    onSubmitEditing: () =>
+                      get(formValues, 'dimension.show') &&
                       get(focusRef, 'heightRef').current.focus(),
                     ref: get(focusRef, 'lengthRef'),
                   }}
@@ -329,7 +331,8 @@ const AddItem = ({
                       handleInput(text, 'height');
                     },
                     returnKeyType: 'next',
-                    onSubmitEditing: () =>get(formValues, 'serial_number.show') &&
+                    onSubmitEditing: () =>
+                      get(formValues, 'serial_number.show') &&
                       get(focusRef, 'serialRef').current.focus(),
                     ref: get(focusRef, 'heightRef'),
                   }}

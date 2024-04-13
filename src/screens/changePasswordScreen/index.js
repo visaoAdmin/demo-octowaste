@@ -7,9 +7,9 @@ import ChangePasswordForm from '../../components/forms/changePasswordForm';
 import Loader from '../../common/Loader';
 
 import {changePassword} from '../../redux/actions/authAction';
-import { HOME_SCREEN } from '../../constants/routes';
-import { showMessage } from '../../utilities/helpers';
-import { PASSWORD_UPDATE_SUCCESS } from '../../constants/messages';
+import {HOME_SCREEN} from '../../constants/routes';
+import {showMessage} from '../../utilities/helpers';
+import {PASSWORD_UPDATE_SUCCESS} from '../../constants/messages';
 
 const PasswordScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -25,9 +25,8 @@ const PasswordScreen = ({navigation}) => {
     dispatch(changePassword(payload))
       .then(() => {
         setLoading(false);
-        showMessage(PASSWORD_UPDATE_SUCCESS)
-        navigation.navigate(HOME_SCREEN)
-        
+        showMessage(PASSWORD_UPDATE_SUCCESS);
+        navigation.navigate(HOME_SCREEN);
       })
       .catch(error => {
         if (get(error, 'message')) {

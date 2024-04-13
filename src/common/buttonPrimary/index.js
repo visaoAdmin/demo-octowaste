@@ -4,7 +4,7 @@ import {Button} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import styles from './styles';
-import {COLOR_PRIMARY} from '../../styles/style-constants';
+import {COLOR_PRIMARY, COLOR_WHITE} from '../../styles/style-constants';
 
 const getVariant = type => {
   switch (type) {
@@ -16,6 +16,30 @@ const getVariant = type => {
       return 'contained';
     default:
       return;
+  }
+};
+
+const getTextColor = type => {
+  switch (type) {
+    case 'primary':
+      return COLOR_WHITE;
+    case 'disabled':
+      return '#181D18';
+    default:
+      return COLOR_PRIMARY;
+  }
+};
+
+const getStyle = type => {
+  switch (type) {
+    case 'primary':
+      return styles.primaryButton;
+    case 'disabled':
+      return styles.disbaledButton;
+    case 'secondary':
+      return styles.secondaryButton;
+    default:
+      return {};
   }
 };
 
@@ -34,20 +58,18 @@ const ButtonPrimary = props => {
     libraryName,
   } = props;
 
-  const getIconLibrary = (icon, color,size) => {
+  const getIconLibrary = (icon, color, size) => {
     switch (libraryName) {
       case 'material':
-        return <MaterialIcon name={icon} color={color} size={size} />       
+        return <MaterialIcon name={icon} color={color} size={size} />;
       default:
-        return <Icon name={icon} color={color} size={size} />
+        return <Icon name={icon} color={color} size={size} />;
     }
   };
 
   return (
     <Button
-      icon={({color, size}) => (
-         getIconLibrary(icon, color, size)
-      )}
+      icon={({color, size}) => getIconLibrary(icon, color, size)}
       className="w-full"
       uppercase={false}
       leading={props => leftIcon && <Icon name={leftIcon} {...props} />}
@@ -55,10 +77,9 @@ const ButtonPrimary = props => {
       onPress={onClick}
       disabled={disabled}
       mode={getVariant(type)}
-      textColor={type !== 'primary' ? COLOR_PRIMARY : 'white'}
+      textColor={getTextColor(type)}
       style={[
-        type === 'primary' && styles.primaryButton,
-        type === 'secondary' && styles.secondayButton,
+        getStyle(type),
         {
           ...styles.defaultStyle,
           ...buttonStyle,

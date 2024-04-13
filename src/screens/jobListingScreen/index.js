@@ -32,7 +32,7 @@ const EmptyJobList = () => {
     <View className="justify-center items-center h-full flex-1 space-y-3">
       <JobIcon />
       <View className="items-center">
-        <Text className="text-xl text-label">No Active job available </Text>
+        <Text className="text-xl text-label">No active job available </Text>
         <Text className="text-textprimary">Your job will be appear here </Text>
       </View>
     </View>
@@ -57,6 +57,23 @@ const AdminActions = ({navigation, job}) => {
   );
 };
 
+const getInitialFilters = (isRecycler, params) => {
+  const filter = {};
+
+  if (isRecycler) {
+    assign(filter, {status: undefined});
+  } else {
+    assign(filter, {state: 'upcoming'});
+  }
+  if (get(params, 'start_date') && get(params, 'end_date')) {
+    assign(filter, {
+      start_date: get(params, 'start_date'),
+      end_date: get(params, 'end_date'),
+    });
+  }
+  return filter;
+};
+
 const JobListingScreen = props => {
   const params = get(props, 'route.params');
   const isFocused = useIsFocused();
@@ -66,14 +83,11 @@ const JobListingScreen = props => {
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const isRecycler = role === 3;
   const filters = isRecycler ? recyclerJobFilters : jobFilters;
-  const initialFilters = {
-    [isRecycler ? 'status' : 'state']: isRecycler ? undefined : 'upcoming',
-    start_date: get(params, 'start_date'),
-    end_date: get(params, 'end_date'),
-  };
+  const initialFilters = getInitialFilters(isRecycler,params);
+
   const [jobs, setJobs] = useState({
     data: [],
-    pagination: {per_page: 7, current_page: 1},
+    pagination: {per_page: 20, current_page: 1},
     filter: {
       ...initialFilters,
     },

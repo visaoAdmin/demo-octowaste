@@ -23,7 +23,7 @@ const EmptyJobList = () => {
     <View className="justify-center items-center h-full flex-1 space-y-3">
       <JobIcon />
       <View className="items-center">
-        <Text className="text-xl text-label">No Active job available </Text>
+        <Text className="text-xl text-label">No active job available </Text>
         <Text className="text-textprimary">Your job will be appear here </Text>
       </View>
     </View>

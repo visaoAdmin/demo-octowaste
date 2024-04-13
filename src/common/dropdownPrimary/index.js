@@ -1,11 +1,10 @@
 import {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import DropDown from 'react-native-paper-dropdown';
-import {PaperProvider} from 'react-native-paper';
+import {PaperProvider, DefaultTheme} from 'react-native-paper';
 import {
   COLOR_PRIMARY,
   COLOR_BACKGROUND_PRIMARY,
-  theme,
 } from '../../styles/style-constants';
 
 const DropDownPrimary = ({
@@ -19,12 +18,19 @@ const DropDownPrimary = ({
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
-  const toggleDropDown=()=>{
-    !disabled && setShowDropDown(!showDropDown)
-  }
+  const toggleDropDown = () => {
+    !disabled && setShowDropDown(!showDropDown);
+  };
+  const theme = {
+    ...DefaultTheme,
+    mode: 'adaptive',
+    disabled: {
+      opacity: 0.5,
+    },
+  };
 
   return (
-    <PaperProvider>
+    <PaperProvider theme={theme}>
       <DropDown
         label={label}
         inputProps={{
@@ -33,13 +39,12 @@ const DropDownPrimary = ({
           },
           disabled: disabled,
         }}
-        theme={theme}
         mode={'outlined'}
         dropDownStyle={style.dropDownStyle}
         dropDownItemStyle={style.dropDownItemStyle}
         dropDownItemSelectedTextStyle={style.dropDownItemSelectedTextStyle}
         dropDownItemSelectedStyle={style.dropDownItemSelectedStyle}
-        visible={!disabled &&showDropDown}
+        visible={!disabled && showDropDown}
         showDropDown={toggleDropDown}
         onDismiss={toggleDropDown}
         value={value}

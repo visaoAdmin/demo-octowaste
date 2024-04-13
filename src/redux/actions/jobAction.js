@@ -138,3 +138,16 @@ export const markJobCompleted =
         throw error;
       });
   };
+
+export const updateJob =
+  (uuid, payload) =>
+  (dispatch, getState, {api}) => {
+    return api
+      .put(`${JOBS}/${uuid}`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };

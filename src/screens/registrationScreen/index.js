@@ -19,6 +19,7 @@ import {
   validateUserDetails,
   validateBusinessDetails,
   getSignupPayload,
+  getButtonDisabledState,
 } from '../../utilities/auth';
 
 import {validateRegistrationStep, signup} from '../../redux/actions/authAction';
@@ -184,7 +185,14 @@ const RegistrationScreen = ({navigation}) => {
       </View>
       <View className="basis-5/6 justify-between">
         {getregistrationForm(get(registration, 'screen'))}
-        <RegistrationFooter registration={registration} onNext={onNext} />
+        <RegistrationFooter
+          isDisabled={getButtonDisabledState(
+            get(registration, 'screen'),
+            formValues,
+          )}
+          registration={registration}
+          onNext={onNext}
+        />
       </View>
       {registrationSuccess && (
         <SuccessRegistration

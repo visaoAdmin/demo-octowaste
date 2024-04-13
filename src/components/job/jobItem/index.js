@@ -6,8 +6,8 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import pullAt from 'lodash/pullAt';
-import map from 'lodash/map';
 
+import {generateFormattedJobConfig} from '../../../utilities/jobs';
 import JobEntitySection from '../jobEntitySection';
 import AddItem from '../../forms/job/addItem';
 import Overlay from '../../../common/overlay';
@@ -104,7 +104,9 @@ const JobItem = ({job, setJob}) => {
                 <Text className="text-label text-sm">{get(item, 'brand')}</Text>
               </View>
 
-              <Text className="text-tertiaryLight text-xs">Qty : {get(item, 'qty')}</Text>
+              <Text className="text-tertiaryLight text-xs">
+                Qty : {get(item, 'qty')}
+              </Text>
             </View>
 
             <View className="basis-1/4 flex-row items-center justify-center space-x-3">
@@ -139,38 +141,7 @@ const JobItem = ({job, setJob}) => {
     setLoading(true);
     dispatch(getJobsConfig())
       .then(result => {
-        assign(jobConfig, {
-          itemType: map(get(result, 'item_types'), (item, key) => ({
-            ...item,
-            label: get(item, 'name'),
-            key: key,
-          })),
-          brands: map(get(result, 'brands'), item => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-          })),
-          categories: map(get(result, 'categories'), item => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-          })),
-          packageTypes: map(get(result, 'packaging_types'), item => ({
-            ...item,
-            label: get(item, 'name'),
-            value: get(item, 'name'),
-          })),
-          weightUnits: map(get(result, 'weight_units'), (item, key) => ({
-            ...item,
-            key: key,
-            label: get(item, 'name'),
-          })),
-          dimensionsUnits: map(get(result, 'dimensions_units'), item => ({
-            ...item,
-            label: get(item, 'name'),
-          })),
-        });
-        setJobConfig({...jobConfig});
+        setJobConfig({...generateFormattedJobConfig(jobConfig, result)});
         setLoading(false);
       })
       .catch(() => {

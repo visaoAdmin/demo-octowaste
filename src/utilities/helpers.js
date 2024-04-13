@@ -5,6 +5,9 @@ import Config from 'react-native-config';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
+import isNull from 'lodash/isNull';
+import isUndefined from 'lodash/isUndefined';
+import isEmpty from 'lodash/isEmpty';
 
 export const getSource = () => {
   return Platform.OS === 'ios' ? 2 : 3;
@@ -51,7 +54,7 @@ export const getUrl = (apiPath, params = null) => {
   return `${apiPath}${paramString}`;
 };
 
-export const extractAddress = (place) => {
+export const extractAddress = place => {
   const address = {
     city: '',
     suburb: '',
@@ -66,7 +69,7 @@ export const extractAddress = (place) => {
     return address;
   }
 
-  place.address_components.forEach((component) => {
+  place.address_components.forEach(component => {
     const types = get(component, 'types');
     const value = get(component, 'long_name');
 
@@ -89,7 +92,7 @@ export const extractAddress = (place) => {
       address.address_1 = address.address_1
         ? `${address.address_1},${value}`
         : value;
-        address.address_2 = address.address_2
+      address.address_2 = address.address_2
         ? `${address.address_2},${value}`
         : value;
     }
@@ -160,4 +163,16 @@ export const getAddress = addressObj => {
     : '';
 
   return `${add1}${add2}${suburb}${postalCode}`;
+};
+
+export const getButtonDisabled = (values, keys = []) => {
+  let flag = false;
+  map(keys, key => {
+    const val = get(values, `${key}.value`);
+
+    if (isEmpty(val) || isNull(val) || isUndefined(val)) {
+      flag = true;
+    }
+  });
+  return flag;
 };

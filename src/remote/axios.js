@@ -2,6 +2,7 @@ import axios from 'axios';
 import Config from 'react-native-config';
 import get from 'lodash/get';
 import Toast from 'react-native-toast-message';
+import {DEFAULT_MESSAGE} from '../constants/messages'
 
 const instance = axios.create({
   baseURL: Config.API_URL,
@@ -36,12 +37,13 @@ instance.interceptors.response.use(
         visibilityTime: 4000,
       });
     } else {
-      Toast.show({
-        type: 'error',
-        position: 'top',
-        text1: get(error, 'response.data.message'),
-        visibilityTime: 4000,
-      });
+      if (get(error, 'response.data.message') !== DEFAULT_MESSAGE)
+        Toast.show({
+          type: 'error',
+          position: 'top',
+          text1: get(error, 'response.data.message'),
+          visibilityTime: 4000,
+        });
     }
     return Promise.reject(get(error, 'response.data'));
   },
