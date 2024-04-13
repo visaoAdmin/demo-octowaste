@@ -4,6 +4,7 @@ const adminArr = [
     key: 'total_jobs',
     prefix: '',
     redirect: 'Jobs',
+    filter:{}
   },
   {
     label: 'Total Users',

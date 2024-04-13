@@ -83,7 +83,7 @@ const JobListingScreen = props => {
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const isRecycler = role === 3;
   const filters = isRecycler ? recyclerJobFilters : jobFilters;
-  const initialFilters = getInitialFilters(isRecycler,params);
+  const initialFilters = getInitialFilters(isRecycler, params);
 
   const [jobs, setJobs] = useState({
     data: [],
@@ -168,15 +168,7 @@ const JobListingScreen = props => {
   };
 
   const onRefresh = () => {
-    assign(jobs, {
-      data: [],
-    });
-    fetchJobs(
-      1,
-      params
-        ? omit(initialFilters, [isRecycler ? 'status' : 'state'])
-        : initialFilters,
-    );
+    fetchJobs(1, initialFilters);
   };
 
   useEffect(() => {
