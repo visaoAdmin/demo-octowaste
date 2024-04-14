@@ -26,14 +26,18 @@ const EmptyList = () => {
 };
 
 const UserListingScreen = props => {
+  const params = get(props, 'route.params', {})
+    ? get(props, 'route.params', {})
+    : {};
+
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [initialLoader, setInitialLoader] = useState(true);
   const [users, setUsers] = useState({
     data: [],
-    pagination: {per_page: 7, current_page: 1},
-    status: 2,
+    pagination: {per_page: 100, current_page: 1},
+    status: 'status' in params ? get(params, 'status') : 2,
   });
 
   const fetchUsers = (page = 1, status) => {
@@ -79,12 +83,13 @@ const UserListingScreen = props => {
     assign(users, {
       data: [],
     });
+    console.log('users', users);
     fetchUsers(1, get(users, 'status'));
   };
 
   useEffect(() => {
-    if(isFocused){
-      setInitialLoader(true)
+    if (isFocused) {
+      setInitialLoader(true);
       onRefresh();
     }
   }, [isFocused]);

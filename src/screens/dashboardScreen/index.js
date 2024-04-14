@@ -21,12 +21,12 @@ import {
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
 
-const StatsCard = ({title, value, prefix, onClickCard}) => {
+const StatsCard = ({icon,title, value, prefix, onClickCard}) => {
   return (
     <TouchableOpacity
       onPress={onClickCard}
       className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
-      <InfoIcon />
+      {icon ? icon : <InfoIcon />}
       <Text className="text-3xl	text-label font-bold">
         {prefix}
         {value}
@@ -84,10 +84,10 @@ const DashboardScreen = ({navigation}) => {
     getDashBoardStats({...get(statistics, 'filter'), ...dates});
   };
 
-  const onClickCard = redirect => {
+  const onClickCard = (redirect, params = {}) => {
     navigation.navigate(HOME_SCREEN, {
       screen: redirect,
-      params: redirect === 'Jobs' ? {...get(statistics, 'filter')} : undefined,
+      params: {...get(statistics, 'filter'), ...params},
     });
   };
 
@@ -152,30 +152,54 @@ const DashboardScreen = ({navigation}) => {
       <View className="basis-11/12 flex flex-col mt-20 ">
         <View className="flex flex-row basis-3/12 p-3">
           <StatsCard
+            icon={get(statsArr, `0.icon`)}
             title={get(statsArr, `0.label`)}
             prefix={get(statsArr, `0.prefix`)}
             value={get(statistics, `data.${get(statsArr, `0.key`)}`)}
-            onClickCard={() => onClickCard(get(statsArr, `0.redirect`))}
+            onClickCard={() =>
+              onClickCard(
+                get(statsArr, `0.redirect`),
+                get(statsArr, `0.filter`),
+              )
+            }
           />
           <StatsCard
+            icon={get(statsArr, `1.icon`)}
             title={get(statsArr, `1.label`)}
             prefix={get(statsArr, `1.prefix`)}
             value={get(statistics, `data.${get(statsArr, `1.key`)}`)}
-            onClickCard={() => onClickCard(get(statsArr, `1.redirect`))}
+            onClickCard={() =>
+              onClickCard(
+                get(statsArr, `1.redirect`),
+                get(statsArr, `1.filter`),
+              )
+            }
           />
         </View>
         <View className="flex flex-row basis-3/12 p-3">
           <StatsCard
+            icon={get(statsArr, `2.icon`)}
             title={get(statsArr, `2.label`)}
             prefix={get(statsArr, `2.prefix`)}
             value={get(statistics, `data.${get(statsArr, `2.key`)}`)}
-            onClickCard={() => onClickCard(get(statsArr, `2.redirect`))}
+            onClickCard={() =>
+              onClickCard(
+                get(statsArr, `2.redirect`),
+                get(statsArr, `2.filter`),
+              )
+            }
           />
           <StatsCard
+            icon={get(statsArr, `3.icon`)}
             title={get(statsArr, `3.label`)}
             prefix={get(statsArr, `3.prefix`)}
             value={get(statistics, `data.${get(statsArr, `3.key`)}`)}
-            onClickCard={() => onClickCard(get(statsArr, `3.redirect`))}
+            onClickCard={() =>
+              onClickCard(
+                get(statsArr, `3.redirect`),
+                get(statsArr, `3.filter`),
+              )
+            }
           />
         </View>
       </View>

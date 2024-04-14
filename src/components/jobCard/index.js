@@ -63,7 +63,7 @@ const JobCard = ({job, actions, role}) => {
         </View>
       </View>
 
-      <View className="h-14   flex flex-row flex-1 justify-between px-5  items-center">
+      <View className="h-14   flex flex-row justify-between px-5  items-center">
         {actions}
       </View>
       {footer && footer}

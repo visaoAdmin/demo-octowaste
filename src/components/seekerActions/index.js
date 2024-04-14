@@ -99,7 +99,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
           <Menu
             visible={menu}
             onDismiss={toggleMenu}
-            anchor={<Action title="more" onClick={toggleMenu} />}>
+            anchor={<Action title="More Options" onClick={toggleMenu} />}>
             {map(moreItems, menuItem => (
               <Menu.Item
                 style={{minWidth: 160}}

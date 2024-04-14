@@ -2,11 +2,13 @@ import {View, Text, Linking, TouchableOpacity} from 'react-native';
 import LocationIcon from '../../../assets/common/navigation.svg';
 import PhoneIcon from '../../../assets/common/phone.svg';
 import get from 'lodash/get';
+import moment from 'moment';
 import {ExpandableCalendar, CalendarProvider} from 'react-native-calendars';
 import {
   COLOR_PRIMARY,
   COLOR_TERTIARY_LIGHT,
 } from '../../styles/style-constants';
+import {useEffect, useState} from 'react';
 
 export const EmptyLocation = () => {
   return (
@@ -52,7 +54,7 @@ export const AdminJobCardFooter = ({job}) => {
     <View
       className={`bg-selectedprimary px-5 h-${
         get(job, 'recyler') ? 20 : 8
-      } items-center rounded-b-lg justify-around flex-1`}>
+      } items-center rounded-b-lg justify-around flex`}>
       <View className="flex-row items-center justify-between  w-full">
         <Text className="text-label text-xs font-normal">
           Created by : {get(job, 'contact_person_details.name')}
@@ -78,17 +80,20 @@ export const AdminJobCardFooter = ({job}) => {
 };
 
 export const Calender = ({onChangeDate, value}) => {
+  const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
   const onDate = val => {
     onChangeDate(get(val, 'dateString'));
   };
 
+  useEffect(() => {
+    setCurrentDate(value);
+  }, [value]);
+
   return (
-    <CalendarProvider date={value}>
+    <CalendarProvider date={currentDate}>
       <ExpandableCalendar
         onDayPress={onDate}
-        selectedDate={value}
-        initialDate={value}
-        current={value}
+        current={currentDate}
         theme={{
           selectedDayBackgroundColor: COLOR_PRIMARY,
           arrowColor: COLOR_PRIMARY,

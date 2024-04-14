@@ -9,7 +9,6 @@ import isEmpty from 'lodash/isEmpty';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
 import omitBy from 'lodash/omitBy';
-import omit from 'lodash/omit';
 import moment from 'moment';
 
 import DateRangePicker from '../../common/dateRangePicker';
@@ -57,7 +56,7 @@ const AdminActions = ({navigation, job}) => {
   );
 };
 
-const getInitialFilters = (isRecycler, params) => {
+const getInitialFilters = (isRecycler, params = {}) => {
   const filter = {};
 
   if (isRecycler) {
@@ -69,6 +68,16 @@ const getInitialFilters = (isRecycler, params) => {
     assign(filter, {
       start_date: get(params, 'start_date'),
       end_date: get(params, 'end_date'),
+    });
+  }
+  if ('state' in params) {
+    assign(filter, {
+      state: get(params, 'state'),
+    });
+  }
+  if ('status' in params) {
+    assign(filter, {
+      status: get(params, 'status'),
     });
   }
   return filter;
