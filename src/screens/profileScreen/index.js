@@ -19,6 +19,7 @@ import Loader from '../../common/Loader';
 import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
+  PAYMENTS
 } from '../../constants/routes';
 
 import styles from './styles';
@@ -32,6 +33,11 @@ const buttons = navigation => [
     text: 'Change Password',
     icon: <LockIcon width={35} height={35} />,
     redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
+  },
+  {
+    text: 'Payments',
+    icon: <LockIcon width={35} height={35} />,
+    redirect: () => navigation.navigate(PAYMENTS),
   },
   {
     text: 'Privacy Policy',
