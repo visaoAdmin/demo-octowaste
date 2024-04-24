@@ -15,7 +15,7 @@ export default class JobValidator extends BaseValidator {
       case 'create-job-step2':
         rules = {
           name: 'required',
-          phone: 'required|numeric|validate_phone',
+          phone: 'required|numeric',
           date: 'required',
           time: 'required',
           pickup_address: 'required',

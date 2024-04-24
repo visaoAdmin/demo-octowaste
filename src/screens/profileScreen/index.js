@@ -19,37 +19,44 @@ import Loader from '../../common/Loader';
 import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
-  PAYMENTS
+  PAYMENTS,
 } from '../../constants/routes';
 
 import styles from './styles';
-const buttons = navigation => [
-  {
-    text: 'Business Profile',
-    icon: <UserIcon width={35} height={35} />,
-    redirect: () => navigation.navigate(BUSINESS_PROFILE_SCREEN),
-  },
-  {
-    text: 'Change Password',
-    icon: <LockIcon width={35} height={35} />,
-    redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
-  },
-  {
-    text: 'Payments',
-    icon: <LockIcon width={35} height={35} />,
-    redirect: () => navigation.navigate(PAYMENTS),
-  },
-  {
-    text: 'Privacy Policy',
-    icon: <PrivacyIcon width={35} height={35} />,
-    redirect: () => {},
-  },
-  {
-    text: 'Help & Support',
-    icon: <HelpIcon width={35} height={35} />,
-    redirect: () => {},
-  },
-];
+const buttons = (navigation, isSeeker) => {
+  const navigationLinks = [
+    {
+      text: 'Business Profile',
+      icon: <UserIcon width={35} height={35} />,
+      redirect: () => navigation.navigate(BUSINESS_PROFILE_SCREEN),
+    },
+    {
+      text: 'Change Password',
+      icon: <LockIcon width={35} height={35} />,
+      redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
+    },
+  ];
+  if (isSeeker) {
+    navigationLinks.push({
+      text: 'Payment Settings',
+      icon: <LockIcon width={35} height={35} />,
+      redirect: () => navigation.navigate(PAYMENTS),
+    });
+  }
+  navigationLinks.push(
+    {
+      text: 'Privacy Policy',
+      icon: <PrivacyIcon width={35} height={35} />,
+      redirect: () => {},
+    },
+    {
+      text: 'Help & Support',
+      icon: <HelpIcon width={35} height={35} />,
+      redirect: () => {},
+    },
+  );
+  return navigationLinks;
+};
 
 const ProfileButtons = ({icon, text, redirect}) => {
   return (
@@ -70,6 +77,7 @@ const ProfileScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const user = useSelector(state => get(state, 'user.user'));
   const fcm = useSelector(state => get(state, 'user.fcm_id'));
+  const isSeeker = get(user, 'role.value') === 2;
 
   const onLogout = () => {
     if (fcm) {
@@ -94,10 +102,10 @@ const ProfileScreen = ({navigation}) => {
   return (
     <View className="flex flex-col p-3 h-full space-y-1 bg-white">
       <Loader loading={loading} />
-      <View className="basis-10p justify-center">
+      <View className="basis-1/12 justify-center">
         <Text className="text-3xl text-tertiary">Profile</Text>
       </View>
-      <View className="basis-15p bg-backgroundprimary rounded-3xl  flex-row align-center">
+      <View className="basis-2/12 bg-backgroundprimary rounded-3xl  flex-row align-center">
         <View className="basis-1/4  items-center justify-center">
           <Image source={Avatar} resizeMode="cover" />
         </View>
@@ -107,11 +115,10 @@ const ProfileScreen = ({navigation}) => {
           </Text>
           <Text>{get(user, 'email')}</Text>
           <Text className="font-medium">{get(user, 'role.name')}</Text>
- 
         </View>
       </View>
-      <View className="basis-3/6 pt-6">
-        {map(buttons(navigation), button => (
+      <View className="basis-7/12 pt-6">
+        {map(buttons(navigation, isSeeker), button => (
           <ProfileButtons
             icon={get(button, 'icon')}
             text={get(button, 'text')}
@@ -119,8 +126,7 @@ const ProfileScreen = ({navigation}) => {
           />
         ))}
       </View>
-
-      <View className=" justify-center items-center ">
+      <View className="justify-center items-center ">
         <View className="w-30">
           <ButtonPrimary
             title="logout"

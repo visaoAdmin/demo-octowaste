@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {View, Text, ScrollView, FlatList} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
+import Icon from 'react-native-vector-icons/AntDesign';
 import {FAB} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
 
@@ -25,6 +26,8 @@ import JobIcon from '../../../assets/common/noJob.svg';
 import RecyclerActions from '../../components/recyclerActions';
 import FilterChip from '../../common/filterChip';
 import SeekerActions from '../../components/seekerActions';
+import Overlay from '../../common/overlay';
+import ButtonPrimary from '../../common/buttonPrimary';
 
 const EmptyJobList = () => {
   return (
@@ -88,11 +91,13 @@ const JobListingScreen = props => {
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
+  const [paymentMethodOverlay, setPaymentOverLay] = useState(false);
   const [initialLoader, setInitialLoader] = useState(true);
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const isRecycler = role === 3;
   const filters = isRecycler ? recyclerJobFilters : jobFilters;
   const initialFilters = getInitialFilters(isRecycler, params);
+  const user = useSelector(state => get(state, 'user.user'));
 
   const [jobs, setJobs] = useState({
     data: [],
@@ -108,10 +113,11 @@ const JobListingScreen = props => {
       limit: get(jobs, 'pagination.per_page'),
       ...omitBy(filter, value => value === undefined),
     };
+
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
-        assign(jobs, {
+        setJobs({
           data:
             page === 1
               ? get(result, 'data')
@@ -119,7 +125,6 @@ const JobListingScreen = props => {
           pagination: get(result, 'meta.pagination'),
           filter: filter,
         });
-        setJobs({...jobs});
         setLoading(false);
         if (initialLoader) {
           setInitialLoader(false);
@@ -173,6 +178,7 @@ const JobListingScreen = props => {
       start_date: get(date, 'start'),
       end_date: get(date, 'end'),
     };
+
     fetchJobs(1, {...get(jobs, 'filter'), ...dates});
   };
 
@@ -214,6 +220,7 @@ const JobListingScreen = props => {
                       </Text>
                     </>
                   )}
+                  <Text>{get(jobs, 'data', []).length}</Text>
                   <View className="pt-1 ml-1">
                     <CalendarIcon height={14} width={14} />
                   </View>
@@ -247,20 +254,22 @@ const JobListingScreen = props => {
               data={get(jobs, 'data')}
               className="px-5"
               contentContainerStyle={{paddingBottom: 10}}
-              renderItem={({item}) => (
+              renderItem={({item, index}) => (
                 <JobCard
                   job={item}
+                  index={index}
                   navigation={props.navigation}
                   actions={getActions(role, item, setInitialLoader)}
                   role={role}
                 />
               )}
               keyExtractor={item => get(item, 'id')}
-              onEndReachedThreshold={0.3}
+              onEndReachedThreshold={0.5}
               onEndReached={() => {
                 if (
                   get(jobs, 'pagination.current_page') <
-                  get(jobs, 'pagination.total_pages')
+                    get(jobs, 'pagination.total_pages') &&
+                  !loading
                 ) {
                   fetchJobs(
                     get(jobs, 'pagination.current_page') + 1,
@@ -281,6 +290,13 @@ const JobListingScreen = props => {
           )}
         </View>
       </View>
+      <PaymentMethodPendingOverlay
+        visible={paymentMethodOverlay}
+        navigation={props.navigation}
+        toggle={() => {
+          setPaymentOverLay(false);
+        }}
+      />
       {role === 2 && (
         <FAB
           icon="plus"
@@ -291,14 +307,49 @@ const JobListingScreen = props => {
             bottom: 0,
           }}
           className="bg-backgroundprimary"
-          onPress={() =>
+          onPress={() => {
+            if (!get(user, 'default_payment_method')) {
+              setPaymentOverLay(true);
+              return;
+            }
             props.navigation.navigate(ADD_JOB_SCREEN, {
               navigation: props.navigation,
-            })
-          }
+            });
+          }}
         />
       )}
     </>
+  );
+};
+
+const PaymentMethodPendingOverlay = ({visible, navigation, toggle}) => {
+  return (
+    <Overlay visible={visible} toggle={toggle}>
+      <View className="flex, flex-Col rounded-t-3xl bg-white h-72">
+        <View className=" basis-4/12  flex justify-center items-center">
+          <Icon name="creditcard" size={50} />
+        </View>
+        <View className="basis-4/12 items-center">
+          <Text className="text-lg text-tertiary font-medium">
+            Add a Payment Method to Create Jobs
+          </Text>
+          <Text className="text-sm text-center mt-2">
+            Start your journey by adding your card details. It's quick and easy
+            – just a few clicks away!
+          </Text>
+        </View>
+        <View className="basis-4/12 mx-5 mt-2">
+          <ButtonPrimary
+            title="Add Payment Method"
+            type="primary"
+            onClick={() => {
+              toggle();
+              navigation.navigate('PAYMENTS');
+            }}
+          />
+        </View>
+      </View>
+    </Overlay>
   );
 };
 

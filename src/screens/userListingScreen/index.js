@@ -29,7 +29,9 @@ const UserListingScreen = props => {
   const params = get(props, 'route.params', {})
     ? get(props, 'route.params', {})
     : {};
-
+    console.log('@@@@@', {
+      params,
+    });
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -37,10 +39,14 @@ const UserListingScreen = props => {
   const [users, setUsers] = useState({
     data: [],
     pagination: {per_page: 100, current_page: 1},
-    status: 'status' in params ? get(params, 'status') : 2,
+    status: 2
   });
 
   const fetchUsers = (page = 1, status) => {
+    console.log("#######",{
+      page,
+      status,
+    });
     let params = {
       page: page,
       limit: get(users, 'pagination.per_page'),
@@ -90,7 +96,7 @@ const UserListingScreen = props => {
   useEffect(() => {
     if (isFocused) {
       setInitialLoader(true);
-      onRefresh();
+      fetchUsers(1, 'status' in params ? get(params, 'status') : 2);
     }
   }, [isFocused]);
 
@@ -121,9 +127,10 @@ const UserListingScreen = props => {
               data={get(users, 'data')}
               className="px-5"
               contentContainerStyle={{paddingBottom: 10}}
-              renderItem={({item}) => (
+              renderItem={({item,index}) => (
                 <UserCard
                   user={item}
+                  index={index}
                   navigation={props.navigation}
                   onRefresh={onRefresh}
                 />

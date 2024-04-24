@@ -18,3 +18,6 @@ export const NOTIFICATIONS = 'notifications';
 export const FORGOT_PASSWORD = '/forgot-password';
 export const VERIFY_FORGOT_PASSWORD = '/verify-code';
 export const DASHBOARD = 'dashboard';
+export const PAYMENT_CONFIG = '/payments/config';
+export const SETUP_PAYMENT_INTENT = '/payments/setup-intent';
+export const PAYMENT_METHODS = '/payments/methods';

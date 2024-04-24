@@ -5,7 +5,7 @@ import OvalIcon from '../../../assets/icons/common/oval.svg';
 import {StatusTag} from '../../common/statustags';
 import {getJobCardFooter} from '../../utilities/jobs';
 
-const JobCard = ({job, actions, role}) => {
+const JobCard = ({job, actions, role,index}) => {
   const footer = getJobCardFooter(role, job);
   return (
     <View
@@ -15,7 +15,7 @@ const JobCard = ({job, actions, role}) => {
           <OvalIcon />
           <Text className="text-xs text-label font-semibold">
             {' '}
-            {get(job, 'pickup_date_formatted')}
+            {get(job, 'pickup_date_formatted')} [{index}]
           </Text>
         </View>
         <View className="basis-1/3 items-end px-2 ">

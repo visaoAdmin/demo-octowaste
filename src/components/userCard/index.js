@@ -21,7 +21,7 @@ export const Action = ({title, extraClass, onClick}) => {
   );
 };
 
-const UserCard = ({user, onRefresh}) => {
+const UserCard = ({user, onRefresh,index}) => {
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
     message: '',
@@ -74,7 +74,8 @@ const UserCard = ({user, onRefresh}) => {
 
             <View className="flex-row items-center space-x-1">
               <MaterialIcon name="email"></MaterialIcon>
-              <Text>{get(user, 'email')}</Text>
+              <Text>{get(user, 'email')} [{index}]</Text>
+              <Text>{get(user, 'user_id')}</Text>
             </View>
           </View>
         </View>

@@ -1,7 +1,6 @@
 import {Text, View, Linking, TouchableOpacity} from 'react-native';
 import JobEntitySection from '../../job/jobEntitySection';
 import get from 'lodash/get';
-import Icon from 'react-native-vector-icons/FontAwesome';
 import {getAddress} from '../../../utilities/helpers';
 import MapIcon from '../../../../assets/common/direction.svg';
 

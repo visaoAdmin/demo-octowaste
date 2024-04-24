@@ -136,9 +136,10 @@ const JobScheduleScreen = props => {
                   </Text>
                 </View>
               }
-              renderItem={({item}) => (
+              renderItem={({item,index}) => (
                 <JobCard
                   job={item}
+                  index={index}
                   navigation={props.navigation}
                   actions={getActions(role, item, setInitialLoader)}
                   role={role}

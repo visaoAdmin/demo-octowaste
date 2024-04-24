@@ -21,7 +21,7 @@ import {
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
 
-const StatsCard = ({icon,title, value, prefix, onClickCard}) => {
+const StatsCard = ({icon, title, value, prefix, onClickCard}) => {
   return (
     <TouchableOpacity
       onPress={onClickCard}

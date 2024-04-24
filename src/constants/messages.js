@@ -10,4 +10,12 @@ export const VERIFICATION_CODE_SENT_SUCCESS =
 export const CODE_VERIFY_SUCCESS = 'Code verify successfully';
 export const CHANGE_PASSWORD_SUCCESS = 'Password Changed successfully';
 export const PRICE_UPDATE_SUCCESS = 'Job price updated successfully';
-export const PICKUP_DATE_UPDATE_SUCCESS = 'Pickup date time updated successfully';
+export const PICKUP_DATE_UPDATE_SUCCESS =
+  'Pickup date time updated successfully';
+export const ADD_PAYMENT_FAILURE =
+  'Something is wrong with your payment details please check again..!';
+export const CARDHOLDER_NAME_REQUIRED = 'Please enter cardholder name....!';
+export const COMPLETE_CARD_REQUIRED = 'Please enter card details...!';
+export const ADD_CARD_SUCCESS = 'Card added Successfully...!';
+export const ADD_DEFAULT_CARD = 'Are you sure, You want to add this card as default card?';
+export const DELETE_DEFAULT_CARD = 'Are you sure, You want to delete this saved card ?';

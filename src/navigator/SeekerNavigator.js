@@ -11,12 +11,13 @@ import {
   PAYMENTS,
 } from '../constants/routes';
 import MyTabs from './BottomNavigator';
+import PaymentNavigator from './PaymentNavigator';
+
 import BusinessProfileScreen from '../screens/businessProfileScreen';
 import PasswordScreen from '../screens/changePasswordScreen';
 import NotificationScreen from '../screens/notificationScreen';
 import AddJobScreen from '../screens/addJobScreen';
 import JobDetailsScreen from '../screens/jobDetailsScreen';
-import PaymentScreen from '../screens/paymentScreen';
 
 const OnBoardkNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -31,7 +32,7 @@ const OnBoardkNavigator = () => {
         component={BusinessProfileScreen}
       />
       <Stack.Screen name={CHANGE_PASSWORD_SCREEN} component={PasswordScreen} />
-      <Stack.Screen name={PAYMENTS} component={PaymentScreen} />
+      <Stack.Screen name={PAYMENTS} component={PaymentNavigator} />
       <Stack.Screen name={NOTIFICATION_SCREEN} component={NotificationScreen} />
       <Stack.Screen name={ADD_JOB_SCREEN} component={AddJobScreen} />
       <Stack.Screen name={JOB_DETAILS_SCREEN} component={JobDetailsScreen} />

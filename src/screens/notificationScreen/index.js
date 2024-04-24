@@ -10,10 +10,7 @@ import assign from 'lodash/assign';
 import BackArrow from '../../../assets/common/backArrow.svg';
 import ChevronRightArrow from '../../../assets/common/chevron_right.svg';
 import NotificationIcon from '../../../assets/common/notification.svg';
-import {
-  fetchNotifications,
-  markReadNotification,
-} from '../../redux/actions/authAction';
+import {fetchNotifications} from '../../redux/actions/authAction';
 import Loader from '../../common/Loader';
 import style from './styles';
 import {notificationRedirect} from '../../utilities/pushNotification';
@@ -56,10 +53,10 @@ const NotificationScreen = ({navigation}) => {
     dispatch(fetchNotifications(params))
       .then(result => {
         setNotifications({
-          data: 
-          page === 1
-            ? get(result, 'data')
-            : [...get(notifications, 'data'), ...get(result, 'data')],
+          data:
+            page === 1
+              ? get(result, 'data')
+              : [...get(notifications, 'data'), ...get(result, 'data')],
           pagination: get(result, 'meta.pagination'),
           seen,
         });

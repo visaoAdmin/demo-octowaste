@@ -9,6 +9,10 @@ import isNull from 'lodash/isNull';
 import isUndefined from 'lodash/isUndefined';
 import isEmpty from 'lodash/isEmpty';
 
+import VisaIcon from '../../assets/icons/payment/visa.svg';
+import MastercardIcon from '../../assets/icons/payment/mastercard.svg';
+import DefaultIcon from '../../assets/icons/payment/card.svg';
+
 export const getSource = () => {
   return Platform.OS === 'ios' ? 2 : 3;
 };
@@ -175,4 +179,15 @@ export const getButtonDisabled = (values, keys = []) => {
     }
   });
   return flag;
+};
+
+export const getCardIcon = type => {
+  switch (type) {
+    case 'visa':
+      return <VisaIcon width={60} height={30} />;
+    case 'mastercard':
+      return <MastercardIcon width={60} height={25} />;
+    default:
+      return <DefaultIcon width={60} height={30} />;
+  }
 };

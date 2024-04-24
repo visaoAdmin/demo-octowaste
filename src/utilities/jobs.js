@@ -105,6 +105,7 @@ export const validatejobStep2 = (job, setJob) => {
     'create-job-step2',
     payload,
   );
+  console.log("Enter here with step 2",validatorObj)
   let isError = false;
   if (get(validatorObj, 'error')) {
     isError = true;
@@ -177,6 +178,7 @@ export const getJobStep1Payload = job => {
   return {
     price: get(job, 'price.value'),
     items: get(job, 'items.value'),
+    additional_info:get(job,'comments.value',undefined)
   };
 };
 export const getJobStep2Payload = job => {

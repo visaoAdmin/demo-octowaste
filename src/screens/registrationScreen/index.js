@@ -46,7 +46,7 @@ const RegistrationScreen = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
 
-  const [formValues, setFormValues] = useState(initialFormValues);
+  const [formValues, setFormValues] = useState({...initialFormValues});
 
   const onSignup = payload => {
     setLoading(true);

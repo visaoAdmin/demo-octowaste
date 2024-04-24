@@ -1,10 +1,10 @@
-import AddCircular from '../../assets/icons/dashboard/addCircular.svg'
-import People from '../../assets/icons/dashboard/people.svg'
-import PeopleOutline from '../../assets/icons/dashboard/peopleOutline.svg'
-import StackedLineChart from '../../assets/icons/dashboard/stackedLineChart.svg'
-import FileBlank from '../../assets/icons/dashboard/fileBlank.svg'
-import CheckCircle from '../../assets/icons/dashboard/checkCircle.svg'
-import Wallet from '../../assets/icons/dashboard/wallet.svg'
+import AddCircular from '../../assets/icons/dashboard/addCircular.svg';
+import People from '../../assets/icons/dashboard/people.svg';
+import PeopleOutline from '../../assets/icons/dashboard/peopleOutline.svg';
+import StackedLineChart from '../../assets/icons/dashboard/stackedLineChart.svg';
+import FileBlank from '../../assets/icons/dashboard/fileBlank.svg';
+import CheckCircle from '../../assets/icons/dashboard/checkCircle.svg';
+import Wallet from '../../assets/icons/dashboard/wallet.svg';
 
 const adminArr = [
   {
@@ -15,14 +15,24 @@ const adminArr = [
     filter: {
       state: undefined,
     },
-    icon:<AddCircular/>
+    icon: <AddCircular />,
+  },
+  {
+    label: 'Total Sales',
+    key: 'total_sales',
+    prefix: '$',
+    redirect: 'Jobs',
+    filter: {
+      state: 'past',
+    },
+    icon: <StackedLineChart />,
   },
   {
     label: 'Total Users',
     key: 'total_users',
     prefix: '',
     redirect: 'Users',
-    icon:<PeopleOutline/>
+    icon: <PeopleOutline />,
   },
   {
     label: 'Total Active Users',
@@ -32,17 +42,7 @@ const adminArr = [
     filter: {
       status: 1,
     },
-    icon:<People/>
-  },
-  {
-    label: 'Total Sales',
-    key: 'total_sales',
-    prefix: '$',
-    redirect: 'Jobs',
-    filter: {
-      status: 2,
-    },
-    icon:<StackedLineChart/>
+    icon: <People />,
   },
 ];
 
@@ -55,7 +55,7 @@ const seekerArr = [
     filter: {
       state: 'past',
     },
-    icon:<CheckCircle/>
+    icon: <CheckCircle />,
   },
   {
     label: 'Spending',
@@ -65,7 +65,7 @@ const seekerArr = [
     filter: {
       state: 'past',
     },
-    icon:<Wallet/>
+    icon: <Wallet />,
   },
 
   {
@@ -76,7 +76,7 @@ const seekerArr = [
     filter: {
       state: undefined,
     },
-    icon:<FileBlank/>
+    icon: <FileBlank />,
   },
   {
     label: 'Unfinished Jobs',
@@ -86,7 +86,7 @@ const seekerArr = [
     filter: {
       state: 'unfinished',
     },
-    icon:<AddCircular/>
+    icon: <AddCircular />,
   },
 ];
 
@@ -99,7 +99,7 @@ const recyclerArr = [
     filter: {
       status: 3,
     },
-    icon:<CheckCircle/>
+    icon: <CheckCircle />,
   },
   {
     label: 'Total Earnings',
@@ -109,7 +109,7 @@ const recyclerArr = [
     filter: {
       status: 3,
     },
-    icon:<Wallet/>
+    icon: <Wallet />,
   },
 
   {
@@ -120,7 +120,7 @@ const recyclerArr = [
     filter: {
       status: 0,
     },
-    icon:<FileBlank/>
+    icon: <FileBlank />,
   },
   {
     label: 'Total Accepted',
@@ -130,7 +130,7 @@ const recyclerArr = [
     filter: {
       status: 1,
     },
-    icon:<AddCircular/>
+    icon: <AddCircular />,
   },
 ];
 

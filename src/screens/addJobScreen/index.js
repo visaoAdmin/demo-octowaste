@@ -68,6 +68,7 @@ const AddJobScreen = ({route}) => {
   };
 
   const onClickSave = () => {
+    
     switch (step) {
       case 1:
         if (!validatejobStep1(job, setJob)) {
