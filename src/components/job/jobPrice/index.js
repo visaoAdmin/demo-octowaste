@@ -14,9 +14,13 @@ export const JobPriceForm = ({visible, toggleModal, onSubmitValue, initialValue}
   const [errorMessage, setErrorMessage] = useState(undefined);
 
   const onSubmit = () => {
-    if (!price || price <= 0) {
+    if (!price || price <= 0 ) {
       setErrorMessage('Please input a valid price....for job! ');
       return;
+    }
+    if(price > 2147483647){
+      setErrorMessage('Price should be less than 2147483647');
+      return
     }
     onSubmitValue(price);
   };

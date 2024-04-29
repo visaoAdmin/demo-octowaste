@@ -9,12 +9,12 @@ import {LogBox,SafeAreaView} from 'react-native';
 import {Provider as PaperProvider} from 'react-native-paper';
 import {Provider as StoreProvider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
-import Toast from 'react-native-toast-message';
 import {navigationRef} from './src/utilities/rootNavigation'
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
 import {THEME} from './src/styles/style-constants';
 import {store, persistor} from './src/redux/store';
+import ToastComponent from './src/common/Toast';
 
 function App() {
   LogBox.ignoreAllLogs();
@@ -25,7 +25,7 @@ function App() {
         <PaperProvider theme={THEME}>
           <NavigationContainer ref={navigationRef}>
             <MainNavigator />
-            <Toast bottomOffset={10} coverScreen={false} />
+            <ToastComponent />
           </NavigationContainer>
         </PaperProvider>
       </PersistGate>

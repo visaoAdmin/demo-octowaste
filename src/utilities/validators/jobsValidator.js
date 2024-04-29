@@ -9,7 +9,7 @@ export default class JobValidator extends BaseValidator {
       case 'create-job-step1':
         rules = {
           items: 'required',
-          price: 'required|numeric',
+          price: 'required|numeric|max:2147483647',
         };
         break;
       case 'create-job-step2':
@@ -27,7 +27,7 @@ export default class JobValidator extends BaseValidator {
           brand: 'required',
           category: 'required',
           package_type: 'required',
-          quantity: 'required|numeric',
+          quantity: 'required|numeric|max:2147483647|min:1',
           weight: 'required|numeric',
         };
         break;
@@ -37,11 +37,11 @@ export default class JobValidator extends BaseValidator {
           brand: 'required',
           category: 'required',
           package_type: 'required',
-          quantity: 'required|numeric|min:1',
-          weight: 'required|numeric',
-          width: 'required|numeric',
-          length: 'required|numeric',
-          height: 'required|numeric',
+          quantity: 'required|numeric|min:1|max:2147483647',
+          weight: 'required|numeric|max:2147483647',
+          width: 'required|numeric|max:2147483647',
+          length: 'required|numeric|max:2147483647',
+          height: 'required|numeric|max:2147483647',
         };
         break;
       case 'person-contact':

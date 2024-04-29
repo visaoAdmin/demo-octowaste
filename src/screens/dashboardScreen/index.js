@@ -20,6 +20,7 @@ import {
 } from '../../utilities/pushNotification';
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
+import {getFontSize} from '../../utilities/helpers';
 
 const StatsCard = ({icon, title, value, prefix, onClickCard}) => {
   return (
@@ -27,7 +28,9 @@ const StatsCard = ({icon, title, value, prefix, onClickCard}) => {
       onPress={onClickCard}
       className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
       {icon ? icon : <InfoIcon />}
-      <Text className="text-3xl	text-label font-bold">
+      <Text
+        className={`${getFontSize(value)}	text-label font-bold text-ellipsis`}
+        numberOfLines={2}>
         {prefix}
         {value}
       </Text>

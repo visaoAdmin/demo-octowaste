@@ -36,7 +36,7 @@ export const SeekerJobCardFooter = ({job}) => {
 export const RecyclerJobCardFooter = ({job}) => {
   return (
     <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
-      <Text className="text-label text-xs font-normal">
+      <Text className="text-label text-xs font-normal text-ellipsis" numberOfLines={1}>
         Created by: {get(job, 'contact_person_details.name')}
       </Text>
       <TouchableOpacity

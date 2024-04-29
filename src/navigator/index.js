@@ -2,7 +2,7 @@ import React from 'react';
 import {useSelector} from 'react-redux';
 import AuthNavigator from './AuthNavigator';
 import SeekerNavigator from './SeekerNavigator';
-import AdminNavigator from './AdminNavigator';
+import AdminNavigator from './adminNavigator';
 
 import get from 'lodash/get';
 
