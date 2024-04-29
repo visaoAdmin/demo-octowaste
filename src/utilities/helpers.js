@@ -21,7 +21,7 @@ export const showMessage = (
   text1 = '',
   type = 'success',
   position = 'top',
-  visibilityTime = 3000,
+  visibilityTime = 4000,
   text2 = '',
 ) => {
   Toast.show({

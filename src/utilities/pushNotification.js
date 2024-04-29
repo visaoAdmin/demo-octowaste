@@ -85,7 +85,7 @@ export const notificationListner = () => {
       get(remoteMessage, 'notification.title'),
       'info',
       'top',
-      3000,
+      4000,
       get(remoteMessage, 'notification.body'),
     );
   });

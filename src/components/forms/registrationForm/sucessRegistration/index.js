@@ -4,7 +4,7 @@ import Modal from 'react-native-modal';
 import ButtonPrimary from '../../../../common/buttonPrimary';
 import userImage from '../../../../../assets/images/user.png';
 import { WELCOME_SCREEN } from '../../../../constants/routes';
-import Toast from 'react-native-toast-message';
+import ToastComponent from '../../../../common/Toast';
 
 const SuccessRegistration = ({visible, navigation, message, type, setVisible}) => {
   return (
@@ -28,7 +28,7 @@ const SuccessRegistration = ({visible, navigation, message, type, setVisible}) =
             <ButtonPrimary title="Done" type="primary" onClick={()=>type==="login" ? setVisible(false)  :  navigation.navigate(WELCOME_SCREEN)} />
           </View>
         </View>
-        <Toast />
+        <ToastComponent />
       </Modal>
   );
 };

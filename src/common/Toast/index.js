@@ -1,4 +1,4 @@
-import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
+import Toast, {BaseToast, ErrorToast, InfoToast} from 'react-native-toast-message';
 
 const ToastComponent = () => {
   const toastConfig = {
@@ -30,6 +30,21 @@ const ToastComponent = () => {
         text2NumberOfLines={2}
       />
     ),
+    info : (props) =>(
+      <InfoToast
+        {...props}
+        text1Style={{
+          fontSize: 12,
+        }}
+        style={{borderLeftColor: '#ADD8E6'}}
+        text2Style={{
+          fontSize: 10,
+        }}
+        text1NumberOfLines={2}
+        text2NumberOfLines={2}
+      />
+      ),
+    
   };
 
   return <Toast bottomOffset={10} config={toastConfig} />;

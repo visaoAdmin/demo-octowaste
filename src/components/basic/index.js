@@ -36,15 +36,21 @@ export const SeekerJobCardFooter = ({job}) => {
 export const RecyclerJobCardFooter = ({job}) => {
   return (
     <View className="bg-selectedprimary px-5 flex-row items-center rounded-b-lg justify-between h-8">
-      <Text className="text-label text-xs font-normal text-ellipsis" numberOfLines={1}>
-        Created by: {get(job, 'contact_person_details.name')}
-      </Text>
-      <TouchableOpacity
-        onPress={() =>
-          Linking.openURL(`tel:${get(job, 'contact_person_details.phone')}`)
-        }>
-        <PhoneIcon />
-      </TouchableOpacity>
+      <View className="basis-11/12">
+        <Text
+          className="text-label text-xs font-normal text-ellipsis"
+          numberOfLines={1}>
+          Created by: {get(job, 'contact_person_details.name')}
+        </Text>
+      </View>
+      <View className="basis-1/12 justify-end items-end">
+        <TouchableOpacity
+          onPress={() =>
+            Linking.openURL(`tel:${get(job, 'contact_person_details.phone')}`)
+          }>
+          <PhoneIcon />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -55,24 +61,34 @@ export const AdminJobCardFooter = ({job}) => {
       className={`bg-selectedprimary px-5 h-${
         get(job, 'recyler') ? 20 : 8
       } items-center rounded-b-lg justify-around flex`}>
-      <View className="flex-row items-center justify-between  w-full">
-        <Text className="text-label text-xs font-normal">
-          Created by : {get(job, 'contact_person_details.name')}
-        </Text>
-        <TouchableOpacity
-          onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
-          <PhoneIcon />
-        </TouchableOpacity>
-      </View>
-      {get(job, 'recyler') && (
-        <View className="flex-row items-center justify-between  w-full">
-          <Text className="text-label text-xs font-normal">
-            Pickup by : {get(job, 'recyler.name')}
+      <View className="flex-row flex items-center justify-between  w-full">
+        <View className="basis-11/12">
+          <Text className="text-label text-xs font-normal" numberOfLines={1}>
+            Created by : {get(job, 'contact_person_details.name')}
           </Text>
+        </View>
+        <View className="basis-1/12 items-end">
           <TouchableOpacity
             onPress={() => Linking.openURL(`tel:${get(job, 'seeker.phone')}`)}>
             <PhoneIcon />
           </TouchableOpacity>
+        </View>
+      </View>
+      {get(job, 'recyler') && (
+        <View className="flex-row items-center justify-between  w-full">
+          <View className="basis-11/12">
+            <Text className="text-label text-xs font-normal" numberOfLines={1}>
+              Pickup by : {get(job, 'recyler.name')}
+            </Text>
+          </View>
+          <View className="basis-1/12 items-end">
+            <TouchableOpacity
+              onPress={() =>
+                Linking.openURL(`tel:${get(job, 'seeker.phone')}`)
+              }>
+              <PhoneIcon />
+            </TouchableOpacity>
+          </View>
         </View>
       )}
     </View>

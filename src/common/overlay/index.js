@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import Toast from 'react-native-toast-message';
+import ToastComponent from '../Toast';
 
 const {height: windowHeight} = Dimensions.get('window');
 
@@ -34,7 +34,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
           )}
         </ScrollView>
       </View>
-      <Toast />
+      <ToastComponent />
     </Modal>
   );
 };

@@ -4,6 +4,7 @@ import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import ButtonPrimary from '../buttonPrimary';
 import Toast from 'react-native-toast-message';
+import ToastComponent from '../Toast';
 
 export default function ConfirmationModal({
   closeHandler,
@@ -51,7 +52,7 @@ export default function ConfirmationModal({
           </View>
         )}
       </View>
-      <Toast />
+      <ToastComponent />
     </Modal>
   );
 }

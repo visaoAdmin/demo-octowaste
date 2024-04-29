@@ -5,11 +5,11 @@
  * @format
  */
 
-import {LogBox,SafeAreaView} from 'react-native';
+import {LogBox, SafeAreaView} from 'react-native';
 import {Provider as PaperProvider} from 'react-native-paper';
 import {Provider as StoreProvider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
-import {navigationRef} from './src/utilities/rootNavigation'
+import {navigationRef} from './src/utilities/rootNavigation';
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
 import {THEME} from './src/styles/style-constants';
@@ -19,18 +19,18 @@ import ToastComponent from './src/common/Toast';
 function App() {
   LogBox.ignoreAllLogs();
   return (
-    <SafeAreaView className="h-full">
-    <StoreProvider store={store}>
-      <PersistGate persistor={persistor}>
-        <PaperProvider theme={THEME}>
-          <NavigationContainer ref={navigationRef}>
-            <MainNavigator />
-            <ToastComponent />
-          </NavigationContainer>
-        </PaperProvider>
-      </PersistGate>
-    </StoreProvider>
-    </SafeAreaView>
+      <SafeAreaView className="h-full">
+        <StoreProvider store={store}>
+          <PersistGate persistor={persistor}>
+            <PaperProvider theme={THEME}>
+              <NavigationContainer ref={navigationRef}>
+                <MainNavigator />
+                <ToastComponent />
+              </NavigationContainer>
+            </PaperProvider>
+          </PersistGate>
+        </StoreProvider>
+      </SafeAreaView>
   );
 }
 
