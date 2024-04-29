@@ -3,6 +3,8 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import {TextInput} from 'react-native-paper';
 import styles from './styles';
+import get from 'lodash/get';
+import {truncateText} from '../../utilities/helpers';
 
 const InputPrimary = props => {
   const {
@@ -16,11 +18,20 @@ const InputPrimary = props => {
     onClickLeftIcon,
     onClickRightIcon,
     toggleField,
+    textLimit = 45,
   } = props;
   return (
     <View className="space-y-0">
       <TextInput
         {...Props}
+        value={
+          edit
+            ? get(Props, 'value')
+            : truncateText(
+                get(Props, 'value') ? get(Props, 'value') : '',
+                textLimit,
+              )
+        }
         theme={{
           colors: {
             background: 'white',

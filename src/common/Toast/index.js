@@ -12,7 +12,8 @@ const ToastComponent = () => {
           fontSize: 10,
         }}
         style={{borderLeftColor: '#04cc2f'}}
-        text1NumberOfLines={3}
+        text1NumberOfLines={2}
+        text2NumberOfLines={2}
       />
     ),
     error: (props) => (
@@ -25,7 +26,8 @@ const ToastComponent = () => {
         text2Style={{
           fontSize: 10,
         }}
-        text1NumberOfLines={3}
+        text1NumberOfLines={2}
+        text2NumberOfLines={2}
       />
     ),
   };
