@@ -4,6 +4,7 @@ import VersionInfo from 'react-native-version-info';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
+import Config from 'react-native-config';
 
 import {unSubscribeFcmToken} from '../../redux/actions/authAction';
 import Avatar from '../../../assets/images/Avatars.png';
@@ -99,6 +100,17 @@ const ProfileScreen = ({navigation}) => {
     }
   };
 
+  const getEnviorment = () => {
+    switch (Config.NODE_ENV) {
+      case 'development':
+        return 'D';
+      case 'staging':
+        return 'S';
+      case 'production':
+        return 'P';
+    }
+  };
+
   return (
     <View className="flex flex-col p-3 h-full space-y-1 bg-white">
       <Loader loading={loading} />
@@ -138,7 +150,8 @@ const ProfileScreen = ({navigation}) => {
         <View className="pt-10">
           <Text className="text-primary">
             {' '}
-            Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion})
+            Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion}) [
+            {`${getEnviorment()}`}]
           </Text>
         </View>
       </View>

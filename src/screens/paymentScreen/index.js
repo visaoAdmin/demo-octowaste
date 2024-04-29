@@ -14,6 +14,7 @@ import {
   fetchPaymentMethods,
   detachPaymentMethods,
   markDefaultPaymentMethods,
+  fetchPaymentConfig,
 } from '../../redux/actions/paymentAction';
 
 import BackArrow from '../../../assets/common/backArrow.svg';
@@ -44,6 +45,7 @@ const PaymentScreen = ({navigation}) => {
     visible: false,
     message: ADD_DEFAULT_CARD,
   });
+  const [publishableKey, setPublishableKey] = useState(undefined);
   const [paymentMethods, setPaymentMethods] = useState([]);
   const user = useSelector(state => get(state, 'user.user'));
   const dispatch = useDispatch();
@@ -113,11 +115,32 @@ const PaymentScreen = ({navigation}) => {
       });
   };
 
+  const getPaymentConfig = () => {
+    setLoading(true);
+    dispatch(fetchPaymentConfig())
+      .then(result => {
+        setLoading(false);
+        setPublishableKey(get(result, 'publishable_key'));
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
   useEffect(() => {
-    if (isFocused) getPaymentMethods();
+    if (isFocused) {
+      getPaymentMethods();
+      getPaymentConfig();
+    }
   }, [isFocused]);
 
   const isSeeker = get(user, 'role.value') === 2;
+
+  const navigateToAddCard = () => {
+    navigation.navigate(PAYMENTS_ADD_CARD, {
+      publishableKey,
+    });
+  };
 
   return (
     <View className=" h-full ">
@@ -146,7 +169,8 @@ const PaymentScreen = ({navigation}) => {
           ListEmptyComponent={
             <EmptyComponent
               onAdd={() => {
-                navigation.navigate(PAYMENTS_ADD_CARD);
+                // navigation.navigate(PAYMENTS_ADD_CARD);
+                navigateToAddCard();
               }}
             />
           }
@@ -194,7 +218,7 @@ const PaymentScreen = ({navigation}) => {
           label="Add Card"
           className="bg-backgroundprimary  absolute bottom-4 right-4"
           onPress={() => {
-            navigation.navigate(PAYMENTS_ADD_CARD);
+            navigateToAddCard();
           }}
         />
       )}

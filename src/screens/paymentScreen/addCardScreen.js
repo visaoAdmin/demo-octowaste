@@ -1,6 +1,6 @@
 import get from 'lodash/get';
-import {useDispatch, useSelector} from 'react-redux';
-import {useEffect, useState} from 'react';
+import {useDispatch} from 'react-redux';
+import {useState} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
 import {
   StripeProvider,
@@ -17,7 +17,6 @@ import {
 import ButtonPrimary from '../../common/buttonPrimary';
 import Loader from '../../common/Loader';
 import {
-  fetchPaymentConfig,
   fetchClientSecret,
   markDefaultPaymentMethods,
 } from '../../redux/actions/paymentAction';
@@ -26,11 +25,12 @@ import {showMessage} from '../../utilities/helpers';
 import BackArrow from '../../../assets/common/backArrow.svg';
 import InputPrimary from '../../common/inputPrimary';
 
-const AddPaymentCard = ({navigation}) => {
+const AddPaymentCard = ({navigation, route}) => {
+  const params = get(route, 'params', {});
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
+  const publishableKey = get(params, 'publishableKey');
   const {confirmSetupIntent, addcardstatus} = useConfirmSetupIntent();
-  const [publishableKey, setPublishableKey] = useState(undefined);
   const [name, setName] = useState({
     value: undefined,
     errorMessage: undefined,
@@ -79,8 +79,8 @@ const AddPaymentCard = ({navigation}) => {
           showMessage(ADD_PAYMENT_FAILURE, 'error');
         }
         showMessage(ADD_CARD_SUCCESS);
-        dispatch(markDefaultPaymentMethods('default')).then(()=>{
-            onSuccess()
+        dispatch(markDefaultPaymentMethods('default')).then(() => {
+          onSuccess();
         });
         navigation.goBack();
         setLoading(false);
@@ -90,22 +90,7 @@ const AddPaymentCard = ({navigation}) => {
       });
   };
 
-  const getPaymentConfig = () => {
-    setLoading(true);
-    dispatch(fetchPaymentConfig())
-      .then(result => {
-        setLoading(false);
-        setPublishableKey(get(result, 'publishable_key'));
-      })
-      .catch(() => {
-        setLoading(false);
-      });
-  };
-
-  useEffect(() => {
-    getPaymentConfig();
-  }, []);
-  console.log('cardDetails', get(cardDetails, 'complete'));
+  console.log('cardDetails', {cardDetails, publishableKey});
   return (
     <StripeProvider publishableKey={publishableKey}>
       <View className=" bg-white p-4  h-full ">
