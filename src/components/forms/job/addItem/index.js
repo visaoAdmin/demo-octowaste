@@ -355,6 +355,7 @@ const AddItem = ({
                       errorMessage={
                         get(formValues, 'serial_number.errorMessage') || null
                       }
+                      textLimit ={ 30}
                       Props={{
                         key: index,
                         disabled: isDisabled,

@@ -2,6 +2,7 @@ import {View, Text} from 'react-native';
 import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get';
 import assign from 'lodash/assign'
+import trim from 'lodash/trim'
 
 const AccountDetails = ({formValues,setFormValues, handleInput}) => {
   return (
@@ -34,8 +35,24 @@ const AccountDetails = ({formValues,setFormValues, handleInput}) => {
             value:get(formValues, 'password.value') || null,
             secureTextEntry: get(formValues, 'password.secureText'),
             onChangeText: text => {
-              handleInput(text.trim().toLowerCase(), 'password');
+              handleInput(text, 'password');
             },
+            onBlur:()=>{
+              if(!trim(get(formValues, 'password.value'))){
+                assign(get(formValues, 'password'),{
+                  value : undefined,
+                  errorMessage : "Space not allowed in password fields"
+                })
+                setFormValues({...formValues})
+              }
+              else {
+                assign(get(formValues, 'password'),{
+                  value : trim(get(formValues, 'password.value')),
+                  errorMessage : undefined
+                })
+                setFormValues({...formValues})
+              }
+            }
           }}
         />
       </View>
@@ -54,7 +71,7 @@ const AccountDetails = ({formValues,setFormValues, handleInput}) => {
             value:get(formValues, 'confirm_password.value') || null,
             secureTextEntry: get(formValues, 'confirm_password.secureText'),
             onChangeText: text => {
-              handleInput(text.trim().toLowerCase(), 'confirm_password');
+              handleInput(text, 'confirm_password');
             },
           }}
         />

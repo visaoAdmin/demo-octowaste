@@ -56,7 +56,7 @@ const JobCard = ({job, actions, role,index}) => {
         </View>
 
         <View className="basis-1/2 bg-selectedprimary justify-center items-center rounded-lg m-3 ">
-          <Text className="text-base font-semibold text-label">
+          <Text className="text-base font-semibold text-label" adjustsFontSizeToFit={true} numberOfLines={1}>
             ${get(job, 'price')}
           </Text>
           <Text className="text-xs font-normal text-primary">Job price</Text>

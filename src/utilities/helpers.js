@@ -21,7 +21,7 @@ export const showMessage = (
   text1 = '',
   type = 'success',
   position = 'top',
-  visibilityTime = 2000,
+  visibilityTime = 3000,
   text2 = '',
 ) => {
   Toast.show({
@@ -189,5 +189,21 @@ export const getCardIcon = type => {
       return <MastercardIcon width={60} height={25} />;
     default:
       return <DefaultIcon width={60} height={30} />;
+  }
+};
+
+export const getFontSize = text => {
+  const valueLength = String(text).length;
+  switch (true) {
+    case valueLength <= 6:
+      return 'text-3xl';
+    case valueLength <= 9:
+      return 'text-2xl';
+    case valueLength <= 11:
+      return 'text-xl';
+    case valueLength <= 13:
+      return 'text-lg';
+    default:
+      return 'text-base';
   }
 };

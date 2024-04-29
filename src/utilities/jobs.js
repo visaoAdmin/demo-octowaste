@@ -6,7 +6,7 @@ import pick from 'lodash/pick';
 import moment from 'moment';
 import find from 'lodash/find';
 import JobValidator from './validators/jobsValidator';
-
+import { truncateText } from './helpers';
 import {RecyclerJobCardFooter, AdminJobCardFooter} from '../components/basic';
 
 export const getitemsInitialValues = (edit, item) => {
@@ -313,24 +313,24 @@ export const generateFormattedJobConfig = (jobConfig, result) => {
   assign(jobConfig, {
     itemType: map(get(result, 'item_types'), (item, key) => ({
       ...item,
-      label: get(item, 'name'),
+      label: truncateText(get(item, 'name'),45),
       key: key,
     })),
     brands: map(get(result, 'brands'), (item, key) => ({
       ...item,
-      label: get(item, 'name'),
+      label: truncateText(get(item, 'name'),45),
       value: get(item, 'name'),
       key: key,
     })),
     categories: map(get(result, 'categories'), (item, key) => ({
       ...item,
-      label: get(item, 'name'),
+      label: truncateText(get(item, 'name'),45),
       value: get(item, 'name'),
       key: key,
     })),
     packageTypes: map(get(result, 'packaging_types'), (item, key) => ({
       ...item,
-      label: get(item, 'name'),
+      label: truncateText(get(item, 'name'),45),
       value: get(item, 'name'),
       key: key,
     })),

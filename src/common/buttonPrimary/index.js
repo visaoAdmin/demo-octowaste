@@ -86,7 +86,7 @@ const ButtonPrimary = props => {
         },
       ]}
       contentStyle={[styles.contentStyle, contentStyle]}>
-      <Text style={{textStyle}}>{title}</Text>
+      <Text style={textStyle}>{title}</Text>
     </Button>
   );
 };
