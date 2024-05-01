@@ -10,6 +10,7 @@ import {StatusTag, getUserTag} from '../../common/statustags';
 import ConfirmationModal from '../../common/confirmationModal';
 import Overlay from '../../common/overlay';
 import UserDetails from '../userDetails';
+import {truncateText} from '../../utilities/helpers';
 
 export const Action = ({title, extraClass, onClick}) => {
   return (
@@ -62,7 +63,7 @@ const UserCard = ({user, onRefresh,index}) => {
           </View>
           <View className="basis-10/12 ">
             <View className="flex-row justify-between">
-              <Text className="text-xl text-tertiary">{get(user, 'name')}</Text>
+              <Text className="text-xl text-tertiary">{truncateText(get(user, 'name'),26)}</Text>
               <FeatherIcon
                 name="eye"
                 size={18}
@@ -74,7 +75,7 @@ const UserCard = ({user, onRefresh,index}) => {
 
             <View className="flex-row items-center space-x-1">
               <MaterialIcon name="email"></MaterialIcon>
-              <Text>{get(user, 'email')} [{index}]</Text>
+              <Text>{get(user, 'email')}</Text>
               <Text>{get(user, 'user_id')}</Text>
             </View>
           </View>

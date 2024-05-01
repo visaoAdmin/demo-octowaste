@@ -90,7 +90,6 @@ const AddPaymentCard = ({navigation, route}) => {
       });
   };
 
-  console.log('cardDetails', {cardDetails, publishableKey});
   return (
     <StripeProvider publishableKey={publishableKey}>
       <View className=" bg-white p-4  h-full ">
@@ -108,6 +107,7 @@ const AddPaymentCard = ({navigation, route}) => {
           label="Cardholder Name"
           errorMessage={get(name, 'errorMessage') || null}
           Props={{
+            value:get(name,'value'),
             onChangeText: text => {
               setName({
                 value: text,

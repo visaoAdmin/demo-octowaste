@@ -16,6 +16,7 @@ import HelpIcon from '../../../assets/common/help.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
+import {truncateText} from '../../utilities/helpers'
 
 import {
   BUSINESS_PROFILE_SCREEN,
@@ -123,7 +124,7 @@ const ProfileScreen = ({navigation}) => {
         </View>
         <View className="basis-3/4  justify-center">
           <Text className="text-lg text-tertiary font-medium">
-            {get(user, 'name')}
+            {truncateText(`${get(user, 'name')}`, 22)}
           </Text>
           <Text>{get(user, 'email')}</Text>
           <Text className="font-medium">{get(user, 'role.name')}</Text>

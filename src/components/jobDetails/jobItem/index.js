@@ -10,6 +10,7 @@ import {COLOR_PRIMARY} from '../../../styles/style-constants';
 import AddItem from '../../forms/job/addItem';
 import Loader from '../../../common/Loader';
 import Overlay from '../../../common/overlay';
+import {truncateText} from '../../../utilities/helpers';
 import {generateFormattedJobConfig} from '../../../utilities/jobs';
 import {getJobsConfig} from '../../../redux/actions/jobAction';
 
@@ -49,7 +50,7 @@ const JobItemDetails = ({jobItems}) => {
                 </Text>
                 <Text>|</Text>
                 <Text className="text-tertiaryLight text-sm">
-                  {get(item, 'brand')}
+                  {truncateText(get(item, 'brand'),14)}
                 </Text>
               </View>
               <View>

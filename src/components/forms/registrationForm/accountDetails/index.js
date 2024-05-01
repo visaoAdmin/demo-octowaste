@@ -41,7 +41,7 @@ const AccountDetails = ({formValues, setFormValues, handleInput}) => {
               if (!trim(get(formValues, 'password.value'))) {
                 assign(get(formValues, 'password'), {
                   value: undefined,
-                  errorMessage: 'Only space not allowed in password fields',
+                  errorMessage: 'Blank spaces are not allowed in password fields',
                 });
                 setFormValues({...formValues});
               } else {
@@ -80,7 +80,7 @@ const AccountDetails = ({formValues, setFormValues, handleInput}) => {
               if (!trim(get(formValues, 'confirm_password.value'))) {
                 assign(get(formValues, 'confirm_password'), {
                   value: undefined,
-                  errorMessage: 'Only space not allowed in password fields',
+                  errorMessage: 'Blank spaces are not allowed in password fields',
                 });
                 setFormValues({...formValues});
               } else {

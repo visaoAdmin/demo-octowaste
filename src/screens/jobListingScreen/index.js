@@ -220,7 +220,6 @@ const JobListingScreen = props => {
                       </Text>
                     </>
                   )}
-                  <Text>{get(jobs, 'data', []).length}</Text>
                   <View className="pt-1 ml-1">
                     <CalendarIcon height={14} width={14} />
                   </View>

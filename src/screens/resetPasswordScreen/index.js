@@ -91,6 +91,7 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
               : null
           }
           Props={{
+            value:get(formValues,'password.value'),
             secureTextEntry: true,
             onChangeText: text => {
               handleInput(text, 'password');
@@ -106,6 +107,7 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
               : null
           }
           Props={{
+            value:get(formValues,'confirm_password.value'),
             secureTextEntry: true,
             onChangeText: text => {
               handleInput(text, 'confirm_password');
@@ -144,6 +146,7 @@ const EmailSection = ({formValues, handleInput, onSubmitEmail}) => {
               : null
           }
           Props={{
+            value:get(formValues,'email.value'),
             onChangeText: text => {
               handleInput(text, 'email');
             },
