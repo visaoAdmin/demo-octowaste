@@ -313,24 +313,24 @@ export const generateFormattedJobConfig = (jobConfig, result) => {
   assign(jobConfig, {
     itemType: map(get(result, 'item_types'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),45),
+      label: truncateText(get(item, 'name'),35),
       key: key,
     })),
     brands: map(get(result, 'brands'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),45),
+      label: truncateText(get(item, 'name'),35),
       value: get(item, 'name'),
       key: key,
     })),
     categories: map(get(result, 'categories'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),45),
+      label: truncateText(get(item, 'name'),35),
       value: get(item, 'name'),
       key: key,
     })),
     packageTypes: map(get(result, 'packaging_types'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),45),
+      label: truncateText(get(item, 'name'),35),
       value: get(item, 'name'),
       key: key,
     })),

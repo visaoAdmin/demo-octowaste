@@ -14,7 +14,7 @@ import PasswordScreen from '../screens/changePasswordScreen';
 import NotificationScreen from '../screens/notificationScreen';
 import AddJobScreen from '../screens/addJobScreen';
 import JobDetailsScreen from '../screens/jobDetailsScreen';
-import AdminTabs from './AdminTabs';
+import AdminTabs from './adminTabs';
 import JobScheduleScreen from '../screens/jobScheduleScreen';
 
 const AdminNavigator = () => {
