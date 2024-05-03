@@ -22,7 +22,7 @@ const InputPrimary = props => {
     required
   } = props;
   return (
-    <View className="space-y-0 relative ">
+    <View className="space-y-0">
       <TextInput
         {...Props}
         value={
