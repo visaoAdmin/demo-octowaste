@@ -90,17 +90,6 @@ const BusinessDetailsForm = ({
             }}
           />
         </View>
-        <View>
-          <InputPrimary
-            label="BSB Number"
-            Props={{
-              value: get(formValues, 'bsb_number.value') || null,
-              onChangeText: text => {
-                handleInput(text, 'bsb_number');
-              },
-            }}
-          />
-        </View>
         {/* <View>
           <InputPrimary
             label="Account Number"

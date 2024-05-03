@@ -92,7 +92,6 @@ export const getSignupPayload = (payload, isSkip = false) => {
         organisation: {
           name: get(payload, 'company_name'),
           abn: get(payload, 'abn_number'),
-          bsb: get(payload, 'bsb_number'),
           // account_details: get(payload, 'account_number'),
           trade_name: get(payload, 'trade_name'),
         },
