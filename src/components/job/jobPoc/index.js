@@ -141,6 +141,7 @@ const JobPoc = ({job, setJob}) => {
         <InputPrimary
           label={'Name'}
           errorMessage={get(personContact, 'data.name.errorMessage') || null}
+          required={true}
           Props={{
             value: get(personContact, 'data.name.value') || null,
             onChangeText: text => {
@@ -151,6 +152,7 @@ const JobPoc = ({job, setJob}) => {
         <InputPrimary
           label={'Contact Number'}
           errorMessage={get(personContact, 'data.phone.errorMessage') || null}
+          required={true}
           Props={{
             keyboardType: 'phone-pad',
             value: get(personContact, 'data.phone.value') || null,

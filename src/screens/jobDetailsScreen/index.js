@@ -14,17 +14,13 @@ import JobPickUpdate from '../../components/jobDetails/jobPickUpdate';
 import JobPickupAddress from '../../components/jobDetails/JobPickupAddress';
 import JobComment from '../../components/jobDetails/jobComment';
 import RejectJob from '../../components/jobDetails/rejectJob';
+import {EmptyComponent} from '../../components/basic';
 
 import {HOME_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader';
 import {showMessage} from '../../utilities/helpers';
-import {
-  getJobsDetails,
-  applyJob,
-} from '../../redux/actions/jobAction';
-import {
-  JOB_ACCEPTED_SUCCESS,
-} from '../../constants/messages';
+import {getJobsDetails, applyJob} from '../../redux/actions/jobAction';
+import {JOB_ACCEPTED_SUCCESS} from '../../constants/messages';
 import Overlay from '../../common/overlay';
 import ConfirmationModal from '../../common/confirmationModal';
 import SuccessIcon from '../../../assets/common/success.svg';
@@ -151,7 +147,7 @@ const JobDetailsScreen = props => {
 
   return (
     <View
-      className="flex-column   bg-white"
+      className="flex-column   bg-white h-full"
       style={{
         position: 'relative',
         zIndex: 1,
@@ -165,114 +161,133 @@ const JobDetailsScreen = props => {
           <Text className="text-2xl ml-3 text-tertiary">Job details</Text>
         </View>
       </TouchableOpacity>
-      <View className="basis-5/6 pt-10  relative">
-        <ScrollView className="px-4">
-          <JobItemDetails jobItems={get(jobDetails, 'items')} />
-          <JobPrice job={get(jobDetails, 'data')} refresh={fetchJobDetails} />
-          {get(jobDetails, 'data.action.can_view_poc') && (
-            <JobPoc contact={get(jobDetails, 'data.contact_person_details')} />
-          )}
-          <JobPickUpdate
-            pickupDate={get(jobDetails, 'data.pickup_date')}
-            job={get(jobDetails, 'data')}
-            refresh={fetchJobDetails}
-          />
-          <JobPickupAddress
-            pickupAddress={get(jobDetails, 'data.pick_up_address')}
-            label={'Pick-up address'}
-          />
-          {!isEmpty(get(jobDetails, 'data.drop_off_address')) &&
-            get(jobDetails, 'data.drop_off_address') && (
-              <JobPickupAddress
-                pickupAddress={get(jobDetails, 'data.drop_off_address')}
-                label={'Drop off address (optional)'}
-              />
-            )}
-          {get(jobDetails, 'data.additional_info') && (
-            <JobComment comments={get(jobDetails, 'data.additional_info')} />
-          )}
-        </ScrollView>
-      </View>
-      {get(user, 'role.value') === 3 ? (
-        <View className="basis-1/12 flex-row justify-between space-x-2 items-center px-4 border-t border-t-selectedprimary ">
-          <View className="flex-1 w-full">
-            <ButtonPrimary
-              title="Back"
-              type="secondary"
-              onClick={() => {
-                navigation.navigate(HOME_SCREEN);
-              }}
-            />
-          </View>
-
-          {get(jobDetails, 'data.action.can_accept') && (
-            <View className="flex-1">
-              <ButtonPrimary
-                icon="check"
-                title={'Accept'}
-                type="primary"
-                onClick={() =>
-                  toggleConfirmationModal(
-                    'Are you sure you want to accept ?',
-                    onAcceptJob,
-                  )
-                }
-              />
-            </View>
-          )}
-          {get(jobDetails, 'data.action.can_decline') && (
-            <View className="flex-1">
-              <RejectJob
-                setLoading={setLoading}
-                toggleActionModal={toggleActionModal}
-                navigation={navigation}
-                fetchJobDetails={fetchJobDetails}
-                jobId={get(params, 'jobId')}
-              />
-            </View>
-          )}
-        </View>
+      {!get(jobDetails, 'data.action.view_details') ? (
+        <EmptyComponent
+          text="This job has already taken by someone"
+          buttonText={'Back'}
+          onClick={() => navigation.goBack()}
+        />
       ) : (
-        <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
-          <ButtonPrimary
-            title="Close"
-            type="secondary"
-            onClick={() => {
-              navigation.navigate(HOME_SCREEN);
-            }}
-          />
-        </View>
-      )}
-      {get(jobAction, 'visible') && (
-        <Overlay
-          visible={get(jobAction, 'visible')}
-          toggle={() => toggleActionModal(false)}>
-          <View className="justify-center items-center p-5 space-y-3">
-            <SuccessIcon />
-            <Text className="text-xl text-textprimary">
-              {get(jobAction, 'heading')}
-            </Text>
-            <Text className="text-center">{get(jobAction, 'subHeading')}</Text>
-            <View className="flex-1 w-full pt-5">
+        <>
+          <View className="basis-5/6 pt-10  relative">
+            <ScrollView className="px-4">
+              <JobItemDetails jobItems={get(jobDetails, 'items')} />
+              <JobPrice
+                job={get(jobDetails, 'data')}
+                refresh={fetchJobDetails}
+              />
+              {get(jobDetails, 'data.action.can_view_poc') && (
+                <JobPoc
+                  contact={get(jobDetails, 'data.contact_person_details')}
+                />
+              )}
+              <JobPickUpdate
+                pickupDate={get(jobDetails, 'data.pickup_date')}
+                job={get(jobDetails, 'data')}
+                refresh={fetchJobDetails}
+              />
+              <JobPickupAddress
+                pickupAddress={get(jobDetails, 'data.pick_up_address')}
+                label={'Pick-up address'}
+              />
+              {!isEmpty(get(jobDetails, 'data.drop_off_address')) &&
+                get(jobDetails, 'data.drop_off_address') && (
+                  <JobPickupAddress
+                    pickupAddress={get(jobDetails, 'data.drop_off_address')}
+                    label={'Drop off address (optional)'}
+                  />
+                )}
+              {get(jobDetails, 'data.additional_info') && (
+                <JobComment
+                  comments={get(jobDetails, 'data.additional_info')}
+                />
+              )}
+            </ScrollView>
+          </View>
+          {get(user, 'role.value') === 3 ? (
+            <View className="basis-1/12 flex-row justify-between space-x-2 items-center px-4 border-t border-t-selectedprimary ">
+              <View className="flex-1 w-full">
+                <ButtonPrimary
+                  title="Back"
+                  type="secondary"
+                  onClick={() => {
+                    navigation.navigate(HOME_SCREEN);
+                  }}
+                />
+              </View>
+
+              {get(jobDetails, 'data.action.can_accept') && (
+                <View className="flex-1">
+                  <ButtonPrimary
+                    icon="check"
+                    title={'Accept'}
+                    type="primary"
+                    onClick={() =>
+                      toggleConfirmationModal(
+                        'Are you sure you want to accept ?',
+                        onAcceptJob,
+                      )
+                    }
+                  />
+                </View>
+              )}
+              {get(jobDetails, 'data.action.can_decline') && (
+                <View className="flex-1">
+                  <RejectJob
+                    setLoading={setLoading}
+                    toggleActionModal={toggleActionModal}
+                    navigation={navigation}
+                    fetchJobDetails={fetchJobDetails}
+                    jobId={get(params, 'jobId')}
+                  />
+                </View>
+              )}
+            </View>
+          ) : (
+            <View className="basis-1/12 justify-center px-4 border-t border-t-selectedprimary ">
               <ButtonPrimary
-                title={get(jobAction, 'buttonText')}
-                type="primary"
-                onClick={get(jobAction, 'onSuccess')}
+                title="Close"
+                type="secondary"
+                onClick={() => {
+                  navigation.navigate(HOME_SCREEN);
+                }}
               />
             </View>
-          </View>
-        </Overlay>
-      )}
+          )}
+          {get(jobAction, 'visible') && (
+            <Overlay
+              visible={get(jobAction, 'visible')}
+              toggle={() => toggleActionModal(false)}>
+              <View className="justify-center items-center p-5 space-y-3">
+                <SuccessIcon />
+                <Text className="text-xl text-textprimary">
+                  {get(jobAction, 'heading')}
+                </Text>
+                <Text className="text-center">
+                  {get(jobAction, 'subHeading')}
+                </Text>
+                <View className="flex-1 w-full pt-5">
+                  <ButtonPrimary
+                    title={get(jobAction, 'buttonText')}
+                    type="primary"
+                    onClick={get(jobAction, 'onSuccess')}
+                  />
+                </View>
+              </View>
+            </Overlay>
+          )}
 
-      {get(confirmationModal, 'visible') && (
-        <ConfirmationModal
-          cancelHanlder={toggleConfirmationModal}
-          closeHandler={toggleConfirmationModal}
-          isVisible={confirmationModal}
-          onPressOk={get(confirmationModal, 'onOk')}
-          footerShow>
-          <Text>{get(confirmationModal, 'message')}</Text>
-        </ConfirmationModal>
+          {get(confirmationModal, 'visible') && (
+            <ConfirmationModal
+              cancelHanlder={toggleConfirmationModal}
+              closeHandler={toggleConfirmationModal}
+              isVisible={confirmationModal}
+              onPressOk={get(confirmationModal, 'onOk')}
+              footerShow>
+              <Text>{get(confirmationModal, 'message')}</Text>
+            </ConfirmationModal>
+          )}
+        </>
       )}
     </View>
   );

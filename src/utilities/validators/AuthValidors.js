@@ -16,21 +16,27 @@ export default class AuthValidator extends BaseValidator {
       case 'signup_account_details':
         rules = {
           email: 'required|email|regex:/^[^+]+$/',
-          password: 'required|min:6',
-          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+          password: `required|min:6|validate_strong_password:${get(
             data,
             'password',
           )}`,
+          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+            data,
+            'password',
+          )}|validate_strong_password:${get(data, 'confirm_password')}`,
         };
         break;
       case 'change_password':
         rules = {
           current_password: 'required',
-          new_password: 'required|min:6',
+          new_password: `required|min:6|validate_strong_password:${get(
+            data,
+            'password',
+          )}`,
           confirm_password: `required|min:6|validate_confirm_password:password@${get(
             data,
             'new_password',
-          )}`,
+          )}|validate_strong_password:${get(data, 'confirm_password')}`,
         };
         break;
 
@@ -53,11 +59,14 @@ export default class AuthValidator extends BaseValidator {
           name: 'required',
           email: 'required|email|regex:/^[^+]+$/',
           phone: 'required|numeric|validate_phone',
-          password: 'required|min:6',
-          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+          password: `required|min:6|validate_strong_password:${get(
             data,
             'password',
           )}`,
+          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+            data,
+            'password',
+          )}|validate_strong_password:${get(data, 'confirm_password')}`,
         };
 
         break;
@@ -68,11 +77,14 @@ export default class AuthValidator extends BaseValidator {
         break;
       case 'verify-new-password':
         rules = {
-          password: 'required|min:6',
-          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+          password: `required|min:6|validate_strong_password:${get(
             data,
             'password',
           )}`,
+          confirm_password: `required|min:6|validate_confirm_password:password@${get(
+            data,
+            'password',
+          )}|validate_strong_password:${get(data, 'password')}`,
         };
         break;
     }

@@ -129,8 +129,9 @@ const AddItem = ({
         <View style={{zIndex: 999}}>
           <DropDownPrimary
             list={get(jobConfig, 'itemType', [])}
-            label={'Item'}
+            label={'Select Item'}
             placeholder="Select item type"
+            required={true}
             value={get(formValues, 'item_type.value')}
             onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
             disabled={isDisabled}
@@ -147,9 +148,10 @@ const AddItem = ({
                 null,
               )}
               toggleField={() => toggleField(get(fields, 'name'))}
+              required={true}
               Props={{
                 ref: inputRefs[get(fields, 'name')],
-                placeholder: get(fields, 'placeholder'),
+                placeholder: get(fields, 'label'),
                 disabled: isDisabled,
                 value: get(formValues, `${get(fields, 'name')}.value`, null),
                 onChangeText: text => {
@@ -161,11 +163,12 @@ const AddItem = ({
             <View style={{zIndex: 100 - index + 1}}>
               <DropDownPrimary
                 list={get(fields, 'list', [])}
-                label={get(fields, 'label')}
+                label={get(fields, 'placeholder')}
                 value={get(formValues, `${get(fields, 'name')}.value`)}
                 onSelectValue={val =>
                   onSelectDropDownValue(val, get(fields, 'name'))
                 }
+                required={true}
                 disabled={isDisabled}
                 errorMessage={get(
                   formValues,
@@ -181,6 +184,7 @@ const AddItem = ({
         <InputPrimary
           label={'Quantity'}
           errorMessage={get(formValues, 'quantity.errorMessage', null)}
+          required={true}
           Props={{
             placeholder: 'Quantity of items',
             disabled: isDisabled,
@@ -221,6 +225,7 @@ const AddItem = ({
         <InputPrimary
           label={'Weight'}
           errorMessage={get(formValues, 'weight.errorMessage', null)}
+          required={true}
           Props={{
             disabled: isDisabled,
             keyboardType: 'numeric',
@@ -267,6 +272,7 @@ const AddItem = ({
                 <InputPrimary
                   label={'Width'}
                   errorMessage={get(formValues, 'width.errorMessage', null)}
+                  required={true}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
@@ -292,6 +298,7 @@ const AddItem = ({
                 <InputPrimary
                   label={'Length'}
                   errorMessage={get(formValues, 'length.errorMessage', null)}
+                  required={true}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
@@ -317,6 +324,7 @@ const AddItem = ({
                 <InputPrimary
                   label={'Height'}
                   errorMessage={get(formValues, 'height.errorMessage', null)}
+                  required={true}
                   Props={{
                     keyboardType: 'numeric',
                     disabled: isDisabled,
@@ -355,7 +363,7 @@ const AddItem = ({
                       errorMessage={
                         get(formValues, 'serial_number.errorMessage') || null
                       }
-                      textLimit ={ 30}
+                      textLimit={30}
                       Props={{
                         key: index,
                         disabled: isDisabled,

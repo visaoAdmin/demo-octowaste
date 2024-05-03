@@ -19,9 +19,10 @@ const InputPrimary = props => {
     onClickRightIcon,
     toggleField,
     textLimit = 45,
+    required
   } = props;
   return (
-    <View className="space-y-0">
+    <View className="space-y-0 relative ">
       <TextInput
         {...Props}
         value={
@@ -51,7 +52,11 @@ const InputPrimary = props => {
         editable={edit}
         placeholderTextColor={COLOR_LIGHT_GREY}
         mode="outlined"
-        label={label}
+        label={
+          <Text>
+            {label} {required && <Text className="text-red-500">*</Text>}
+          </Text>
+        }
       />
       <View className="flex-row justify-between">
         <Text className="text-red-500">{errorMessage ? errorMessage : ''}</Text>

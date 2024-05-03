@@ -90,6 +90,7 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
               ? get(formValues, 'password.errorMessage')
               : null
           }
+          required={true}
           Props={{
             value:get(formValues,'password.value'),
             secureTextEntry: true,
@@ -106,6 +107,7 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
               ? get(formValues, 'confirm_password.errorMessage')
               : null
           }
+          required={true}
           Props={{
             value:get(formValues,'confirm_password.value'),
             secureTextEntry: true,
@@ -145,6 +147,7 @@ const EmailSection = ({formValues, handleInput, onSubmitEmail}) => {
               ? get(formValues, 'email.errorMessage')
               : null
           }
+          required={true}
           Props={{
             value:get(formValues,'email.value'),
             onChangeText: text => {

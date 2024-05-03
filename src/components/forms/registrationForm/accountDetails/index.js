@@ -12,6 +12,7 @@ const AccountDetails = ({formValues, setFormValues, handleInput}) => {
         <InputPrimary
           label="Email Address"
           errorMessage={get(formValues, 'email.errorMessage') || null}
+          required={true}
           Props={{
             value: get(formValues, 'email.value') || null,
             onChangeText: text => {
@@ -31,6 +32,7 @@ const AccountDetails = ({formValues, setFormValues, handleInput}) => {
             setFormValues({...formValues});
           }}
           errorMessage={get(formValues, 'password.errorMessage') || null}
+          required={true}
           Props={{
             value: get(formValues, 'password.value') || null,
             secureTextEntry: get(formValues, 'password.secureText'),
@@ -70,6 +72,7 @@ const AccountDetails = ({formValues, setFormValues, handleInput}) => {
           errorMessage={
             get(formValues, 'confirm_password.errorMessage') || null
           }
+          required={true}
           Props={{
             value: get(formValues, 'confirm_password.value') || null,
             secureTextEntry: get(formValues, 'confirm_password.secureText'),

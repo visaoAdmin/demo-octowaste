@@ -58,6 +58,7 @@ const BusinessDetailsForm = ({
           <InputPrimary
             label="Company Name"
             errorMessage={get(formValues, 'company_name.errorMessage', null)}
+            required={true}
             Props={{
               value: get(formValues, 'company_name.value') || null,
               onChangeText: text => {
@@ -70,6 +71,7 @@ const BusinessDetailsForm = ({
           <InputPrimary
             label="Trade Name"
             errorMessage={get(formValues, 'trade_name.errorMessage', null)}
+            required={true}
             Props={{
               value: get(formValues, 'trade_name.value') || null,
               onChangeText: text => {
@@ -82,6 +84,7 @@ const BusinessDetailsForm = ({
           <InputPrimary
             label="ABN Number"
             errorMessage={get(formValues, 'abn_number.errorMessage', null)}
+            required={true}
             Props={{
               value: get(formValues, 'abn_number.value') || null,
               onChangeText: text => {

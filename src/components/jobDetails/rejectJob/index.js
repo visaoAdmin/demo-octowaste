@@ -97,6 +97,7 @@ const RejectJob = ({
               label={'Reason'}
               style={{height: 115}}
               errorMessage={get(reason, 'errorMessage')}
+              required={true}
               Props={{
                 multiline: true,
                 numberOfLines: 4,

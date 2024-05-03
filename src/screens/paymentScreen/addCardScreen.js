@@ -106,6 +106,7 @@ const AddPaymentCard = ({navigation, route}) => {
         <InputPrimary
           label="Cardholder Name"
           errorMessage={get(name, 'errorMessage') || null}
+          required={true}
           Props={{
             value:get(name,'value'),
             onChangeText: text => {

@@ -15,6 +15,7 @@ const DropDownPrimary = ({
   disabled = false,
   errorMessage,
   toggleField,
+  required,
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
 
@@ -32,7 +33,12 @@ const DropDownPrimary = ({
   return (
     <PaperProvider theme={theme}>
       <DropDown
-        label={label}
+        label={
+          <Text>
+            {label}{' '}
+            {required && <Text className="text-red-500">*</Text>}
+          </Text>
+        }
         inputProps={{
           style: {
             backgroundColor: 'white',

@@ -121,6 +121,7 @@ const JobDropUpAddress = ({job, setJob}) => {
             <InputPrimary
               label={'Address 1'}
               errorMessage={get(formValues, 'address_1.errorMessage') || null}
+              required={true}
               Props={{
                 key: '1',
                 value: get(formValues, 'address_1.value') || null,
@@ -132,6 +133,7 @@ const JobDropUpAddress = ({job, setJob}) => {
             <InputPrimary
               label={'Address 2'}
               errorMessage={get(formValues, 'address_2.errorMessage') || null}
+              required={true}
               Props={{
                 key: '2',
                 value: get(formValues, 'address_2.value') || null,
@@ -143,6 +145,7 @@ const JobDropUpAddress = ({job, setJob}) => {
              <InputPrimary
               label={'Suburb'}
               errorMessage={get(formValues, 'suburb.errorMessage') || null}
+              required={true}
               Props={{
                 key: '4',
                 value: get(formValues, 'suburb.value') || null,
@@ -154,6 +157,7 @@ const JobDropUpAddress = ({job, setJob}) => {
             <InputPrimary
               label={'Postal code'}
               errorMessage={get(formValues, 'postal_code.errorMessage') || null}
+              required={true}
               Props={{
                 key: '3',
                 value: get(formValues, 'postal_code.value') || null,
