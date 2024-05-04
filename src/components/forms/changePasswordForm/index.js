@@ -70,10 +70,11 @@ const ChangePasswordForm = ({
             errorMessage={
               get(formValues, 'current_password.errorMessage') || null
             }
+            required={true}
             Props={{
               value: get(formValues, 'current_password.value') || null,
               onChangeText: text => {
-                handleInput(text.trim().toLowerCase(), 'current_password');
+                handleInput(text.trim(), 'current_password');
               },
             }}
           />
@@ -91,11 +92,12 @@ const ChangePasswordForm = ({
               setFormValues({...formValues});
             }}
             errorMessage={get(formValues, 'new_password.errorMessage') || null}
+            required={true}
             Props={{
               value: get(formValues, 'new_password.value') || null,
               secureTextEntry: get(formValues, 'new_password.secureText'),
               onChangeText: text => {
-                handleInput(text.trim().toLowerCase(), 'new_password');
+                handleInput(text.trim(), 'new_password');
               },
             }}
           />
@@ -115,11 +117,12 @@ const ChangePasswordForm = ({
             errorMessage={
               get(formValues, 'confirm_password.errorMessage') || null
             }
+            required={true}
             Props={{
               value: get(formValues, 'confirm_password.value') || null,
               secureTextEntry: get(formValues, 'confirm_password.secureText'),
               onChangeText: text => {
-                handleInput(text.trim().toLowerCase(), 'confirm_password');
+                handleInput(text.trim(), 'confirm_password');
               },
             }}
           />

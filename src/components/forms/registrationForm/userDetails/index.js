@@ -10,6 +10,7 @@ const UserDetails = ({formValues, handleInput}) => {
         <InputPrimary
           label="Name"
           errorMessage={get(formValues, 'name.errorMessage') || null}
+          required={true}
           Props={{
             value: get(formValues, 'name.value') || null,
             onChangeText: text => {
@@ -22,6 +23,7 @@ const UserDetails = ({formValues, handleInput}) => {
         <InputPrimary
           label="Mobile Number"
           errorMessage={get(formValues, 'phone.errorMessage') || null}
+          required={true}
           Props={{
             keyboardType: 'phone-pad',
             value: get(formValues, 'phone.value') || null,

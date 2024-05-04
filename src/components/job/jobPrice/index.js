@@ -17,7 +17,7 @@ export const JobPriceForm = ({visible, toggleModal, onSubmitValue, initialValue}
     if (!price || price <= 0 ) {
       setErrorMessage('Please input a valid price....for job! ');
       return;
-    }
+    }35
     if(price > 2147483647){
       setErrorMessage('Price should be less than 2147483647');
       return
@@ -46,6 +46,7 @@ export const JobPriceForm = ({visible, toggleModal, onSubmitValue, initialValue}
         <InputPrimary
           label={'Price'}
           errorMessage={errorMessage}
+          required={true}
           Props={{
             keyboardType: 'numeric',
             placeholder: 'Enter Price (in AUD)',

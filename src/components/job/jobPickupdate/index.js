@@ -119,6 +119,7 @@ export const JobPickUpForm = ({job, visible, toggleModal, onSubmitValue}) => {
         <InputPrimary
           label={'Select Date'}
           errorMessage={get(dateTime, 'data.date.errorMessage') || null}
+          required={true}
           Props={{
             value: get(dateTime, 'data.date.value')
               ? moment(get(dateTime, 'data.date.value'), 'YYYY-MM-DD').format(
@@ -142,6 +143,7 @@ export const JobPickUpForm = ({job, visible, toggleModal, onSubmitValue}) => {
               : null,
             disabled: true,
           }}
+          required={true}
           label={'Select Time'}
           errorMessage={get(dateTime, 'data.time.errorMessage') || null}
         />

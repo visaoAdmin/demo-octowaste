@@ -2,15 +2,14 @@ import isEmpty from 'lodash/isEmpty';
 import startsWith from 'lodash/startsWith';
 import countBy from 'lodash/countBy';
 
+
 export const checkValidMobileNumber = value => {
-
   const pattern = /^(\+61|0)4\d{8}$/;
-    if (pattern.test(value)) {
-      return true
-    } else {
-     return false
-    }
-
+  if (pattern.test(value)) {
+    return true;
+  } else {
+    return false;
+  }
 };
 
 export const checkConfirmPassword = (value, requirement) => {
@@ -29,4 +28,9 @@ export const checkPassword = (value, requirement) => {
     return true;
   }
   return false;
+};
+
+export const checkStrongPassword = password => {
+  const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  return regex.test(password);
 };

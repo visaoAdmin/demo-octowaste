@@ -1,5 +1,6 @@
 import {View, Text, Linking, TouchableOpacity} from 'react-native';
 import LocationIcon from '../../../assets/common/navigation.svg';
+import NoJobIcon from '../../../assets/common/noJob.svg';
 import PhoneIcon from '../../../assets/common/phone.svg';
 import get from 'lodash/get';
 import moment from 'moment';
@@ -9,6 +10,7 @@ import {
   COLOR_TERTIARY_LIGHT,
 } from '../../styles/style-constants';
 import {useEffect, useState} from 'react';
+import ButtonPrimary from '../../common/buttonPrimary';
 
 export const EmptyLocation = () => {
   return (
@@ -118,5 +120,20 @@ export const Calender = ({onChangeDate, value}) => {
         }}
       />
     </CalendarProvider>
+  );
+};
+
+export const EmptyComponent = ({text, buttonText, onClick}) => {
+  return (
+    <View className="relative items-center h-full	space-y-4 flex-1 flex-col	p-3 	">
+      <View className="justify-center items-center flex-1 " >
+        <NoJobIcon />
+        <Text className="text-lg text-label mt-5">{text}</Text>
+      </View>
+
+      <View className="absolute bottom-0 p-3 flex w-full justify-end items-end ">
+        <ButtonPrimary type="primary" title={buttonText} onClick={onClick} />
+      </View>
+    </View>
   );
 };

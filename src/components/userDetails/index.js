@@ -54,6 +54,7 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
         setLoading(false);
       });
   };
+
   return (
     <>
       <Loader loading={loading} />
@@ -98,19 +99,11 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
               <Text className="text-sm text-label">Trade no. : </Text>
               <Text className="text-sm text-tertiary">
                 {' '}
-                {get(user, 'organisation.trade_number')}
+                {get(user, 'organisation.trade_name')}
               </Text>
             </View>
 
-            {get(user, 'organisation.bsb') && (
-              <View className="flex-row basis-1/2">
-                <Text className="text-sm text-label">Bsb : </Text>
-                <Text className="text-sm text-tertiary">
-                  {' '}
-                  {get(user, 'organisation.bsb')}
-                </Text>
-              </View>
-            )}
+            
             {get(user, 'organisation.account_details') && (
               <View className="flex-row basis-1/2">
                 <Text className="text-sm text-label">Account Details : </Text>

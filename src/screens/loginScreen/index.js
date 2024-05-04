@@ -85,6 +85,7 @@ const LoginScreen = ({navigation}) => {
             <InputPrimary
               label="Email Address"
               errorMessage={get(formValues, 'email.errorMessage') || null}
+              required={true}
               Props={{
                 value: get(formValues, 'email.value') || null,
                 onChangeText: text => {
@@ -106,6 +107,7 @@ const LoginScreen = ({navigation}) => {
                 });
                 setFormValues({...formValues});
               }}
+              required={true}
               Props={{
                 value: get(formValues, 'password.value') || null,
                 secureTextEntry: get(formValues, 'password.secureText'),

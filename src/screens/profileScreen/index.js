@@ -46,11 +46,11 @@ const buttons = (navigation, isSeeker) => {
     });
   }
   navigationLinks.push(
-    {
-      text: 'Privacy Policy',
-      icon: <PrivacyIcon width={35} height={35} />,
-      redirect: () => {},
-    },
+    // {
+    //   text: 'Privacy Policy',
+    //   icon: <PrivacyIcon width={35} height={35} />,
+    //   redirect: () => {},
+    // },
     {
       text: 'Help & Support',
       icon: <HelpIcon width={35} height={35} />,
