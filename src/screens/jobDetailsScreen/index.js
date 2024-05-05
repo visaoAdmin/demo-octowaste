@@ -163,7 +163,7 @@ const JobDetailsScreen = props => {
       </TouchableOpacity>
       {!get(jobDetails, 'data.action.view_details') ? (
         <EmptyComponent
-          text="This job has already taken by someone"
+          text="This job has already been taken by someone."
           buttonText={'Back'}
           onClick={() => navigation.goBack()}
         />
