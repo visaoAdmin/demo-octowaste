@@ -6,6 +6,7 @@ import {
   COLOR_PRIMARY,
   COLOR_BACKGROUND_PRIMARY,
 } from '../../styles/style-constants';
+import { editable } from 'deprecated-react-native-prop-types/DeprecatedTextInputPropTypes';
 
 const DropDownPrimary = ({
   label,
@@ -43,7 +44,7 @@ const DropDownPrimary = ({
           style: {
             backgroundColor: 'white',
           },
-          disabled: disabled,
+          editable: !disabled,
         }}
         mode={'outlined'}
         dropDownStyle={style.dropDownStyle}

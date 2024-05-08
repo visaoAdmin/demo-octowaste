@@ -185,9 +185,9 @@ const AddItem = ({
           label={'Quantity'}
           errorMessage={get(formValues, 'quantity.errorMessage', null)}
           required={true}
+          edit={!isDisabled}
           Props={{
             placeholder: 'Quantity of items',
-            disabled: isDisabled,
             keyboardType: 'numeric',
             value: get(formValues, 'quantity.value', '').toString(),
             onChangeText: text => {
@@ -226,8 +226,8 @@ const AddItem = ({
           label={'Weight'}
           errorMessage={get(formValues, 'weight.errorMessage', null)}
           required={true}
+          edit={!isDisabled}
           Props={{
-            disabled: isDisabled,
             keyboardType: 'numeric',
             value: String(get(formValues, 'weight.value', '')),
             onChangeText: text => {
@@ -273,9 +273,10 @@ const AddItem = ({
                   label={'Width'}
                   errorMessage={get(formValues, 'width.errorMessage', null)}
                   required={true}
+                  edit={!isDisabled}
                   Props={{
                     keyboardType: 'numeric',
-                    disabled: isDisabled,
+                    
                     value:
                       String(
                         get(get(formValues, 'dimension.value', []), '0'),
@@ -299,9 +300,9 @@ const AddItem = ({
                   label={'Length'}
                   errorMessage={get(formValues, 'length.errorMessage', null)}
                   required={true}
+                  edit={!isDisabled}
                   Props={{
                     keyboardType: 'numeric',
-                    disabled: isDisabled,
                     value:
                       String(
                         get(get(formValues, 'dimension.value', []), '1'),
@@ -325,9 +326,9 @@ const AddItem = ({
                   label={'Height'}
                   errorMessage={get(formValues, 'height.errorMessage', null)}
                   required={true}
+                  edit={!isDisabled}
                   Props={{
                     keyboardType: 'numeric',
-                    disabled: isDisabled,
                     value:
                       String(
                         get(get(formValues, 'dimension.value', []), '2'),
@@ -364,9 +365,10 @@ const AddItem = ({
                         get(formValues, 'serial_number.errorMessage') || null
                       }
                       textLimit={30}
+                      edit={!isDisabled}
                       Props={{
                         key: index,
-                        disabled: isDisabled,
+                        
                         value:
                           get(
                             get(formValues, 'serial_number.value', []),
