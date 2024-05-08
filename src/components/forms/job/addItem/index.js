@@ -208,7 +208,7 @@ const AddItem = ({
                 get(formValues, 'weight.unit'),
               )}
             </Text>
-            <View style={{zIndex: 100}}>
+            <View style={{zIndex: 90}}>
               <MenuPrimary
                 label={<Icon name="arrow-drop-down" size={40} />}
                 menuItems={get(jobConfig, 'weightUnits', [])}
@@ -252,7 +252,7 @@ const AddItem = ({
                     get(formValues, 'dimension.unit'),
                   )}
                 </Text>
-                <View style={{zIndex: 90}}>
+                <View style={{zIndex: 80}}>
                   <MenuPrimary
                     label={<Icon name="arrow-drop-down" size={40} />}
                     menuItems={get(jobConfig, 'dimensionsUnits', [])}
