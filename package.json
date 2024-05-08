@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "prod:build": "cd android && ENVFILE=.env.production ./gradlew assembleRelease && cd .."
+    "prod:build": "cd android && ENVFILE=.env.production ./gradlew assembleRelease && cd ..",
+    "staging:build": "cd android && ENVFILE=.env.staging ./gradlew assembleRelease && cd .."
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.23.1",

@@ -49,8 +49,10 @@ const JobItemDetails = ({jobItems}) => {
                   {get(item, 'type_name')}
                 </Text>
                 <Text>|</Text>
-                <Text className="text-tertiaryLight text-sm">
-                  {truncateText(get(item, 'brand'),14)}
+                <Text
+                  className="text-tertiaryLight text-sm flex-1"
+                  numberOfLines={1}>
+                  {get(item, 'brand')}
                 </Text>
               </View>
               <View>

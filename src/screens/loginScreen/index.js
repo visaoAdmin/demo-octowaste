@@ -112,7 +112,7 @@ const LoginScreen = ({navigation}) => {
                 value: get(formValues, 'password.value') || null,
                 secureTextEntry: get(formValues, 'password.secureText'),
                 onChangeText: text => {
-                  handleInput(text.trim().toLowerCase(), 'password');
+                  handleInput(text, 'password');
                 },
               }}
             />
