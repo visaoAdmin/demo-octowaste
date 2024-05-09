@@ -43,7 +43,7 @@ const JobItemDetails = ({jobItems}) => {
       return (
         <View className="py-1">
           <View className="flex-row">
-            <View className="basis-3/5 px-4 py-2 space-y-1">
+            <View className="px-4 py-2 space-y-1">
               <View className="flex-row space-x-3 ">
                 <Text className="text-tertiaryLight text-sm">
                   {get(item, 'type_name')}
@@ -55,24 +55,25 @@ const JobItemDetails = ({jobItems}) => {
                   {get(item, 'brand')}
                 </Text>
               </View>
-              <View>
+              <View className="w-full flex-row justify-between items-center">
                 <Text className="text-tertiaryLight text-xs">
                   {get(item, 'qty')} items
                 </Text>
+                <View>
+                  <TouchableOpacity
+                    className="basis-2/5 flex-row items-center justify-center space-x-3"
+                    onPress={() => toggleModal(item)}>
+                    <Icon
+                      name="eye"
+                      size={24}
+                      onPress={() => {}}
+                      color={COLOR_PRIMARY}
+                    />
+                    <Text className="text-primary">View Details</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             </View>
-
-            <TouchableOpacity
-              className="basis-2/5 flex-row items-center justify-center space-x-3"
-              onPress={() => toggleModal(item)}>
-              <Icon
-                name="eye"
-                size={24}
-                onPress={() => {}}
-                color={COLOR_PRIMARY}
-              />
-              <Text className="text-primary">View Details</Text>
-            </TouchableOpacity>
           </View>
           {index + 1 < jobItems.length && (
             <View className="border  border-selectedprimary" />

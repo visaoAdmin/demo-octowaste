@@ -183,13 +183,13 @@ const JobListingScreen = props => {
   };
 
   const onRefresh = () => {
-    fetchJobs(1, initialFilters);
+    fetchJobs(1, get(jobs, 'filter'));
   };
 
   useEffect(() => {
     if (isFocused) {
       setInitialLoader(true);
-      onRefresh();
+      fetchJobs(1, initialFilters);
     }
   }, [isFocused]);
 
