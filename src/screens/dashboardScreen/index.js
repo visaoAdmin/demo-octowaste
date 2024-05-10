@@ -32,7 +32,7 @@ const StatsCard = ({icon, title, value, prefix, onClickCard}) => {
         className={`${getFontSize(value)}	text-label font-bold text-ellipsis`}
         numberOfLines={2}>
         {prefix}
-        {value}
+        {value ? value : 0}
       </Text>
       <Text className="text-sm font-medium">{title}</Text>
     </TouchableOpacity>

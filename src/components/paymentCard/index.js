@@ -37,7 +37,7 @@ const PaymentCard = ({
       )}
       right={() => (
         <View className="justify-between h-20 p-0 items-center">
-          <Checkbox
+          <Checkbox.Android
             status={checked ? 'checked' : 'unchecked'}
             style={{borderRadius: 50}}
             onPress={() => {
