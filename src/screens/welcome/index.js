@@ -56,8 +56,8 @@ const WelcomeScreen = ({navigation}) => {
         <Slider />
       </View>
       <View className="basis-3/12  justify-center items-center mx-3">
-        <Text className="text-6xl text-center  text-tertiary">
-          Recyle & Reuse goes hand in hand
+        <Text className="text-6xl text-center  text-tertiary" adjustsFontSizeToFit={true} numberOfLines={3} >
+          Recycle & Reuse goes hand in hand
         </Text>
       </View>
 

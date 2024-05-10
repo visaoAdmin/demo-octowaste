@@ -3,6 +3,7 @@ import HomeIcon from '../../../assets/icons/tabicons/home.svg';
 import CalendarIcon from '../../../assets/icons/tabicons/calendar.svg';
 import JobIcon from '../../../assets/icons/tabicons/jobs.svg';
 import ProfileIcon from '../../../assets/icons/tabicons/profile.svg';
+import Icon from 'react-native-vector-icons/Feather';
 
 const getLabel = (label, isFocused) => {
   let icon = undefined;
@@ -15,6 +16,9 @@ const getLabel = (label, isFocused) => {
       break;
     case 'Calendar':
       icon = <CalendarIcon />;
+      break;
+    case 'Users':
+      icon = <Icon name="users" size={20} color="black" />;
       break;
     case 'Profile':
       icon = <ProfileIcon />;
@@ -53,7 +57,7 @@ function TabBar({state, descriptors, navigation}) {
           });
 
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+            navigation.navigate(route.name);
           }
         };
 
@@ -77,9 +81,7 @@ function TabBar({state, descriptors, navigation}) {
             <Text
               className={`${
                 isFocused ? 'font-semibold	' : 'font-medium'
-              } text-xs ${
-                isFocused ? 'text-tertiary' : 'text-tertiaryLight'
-              }`}>
+              } text-xs ${isFocused ? 'text-tertiary' : 'text-tertiaryLight'}`}>
               {label}
             </Text>
           </TouchableOpacity>

@@ -4,30 +4,33 @@
  *
  * @format
  */
-import {LogBox} from 'react-native';
-import {DefaultTheme, Provider as PaperProvider} from 'react-native-paper';
 
+import {LogBox, SafeAreaView} from 'react-native';
+import {Provider as PaperProvider} from 'react-native-paper';
+import {Provider as StoreProvider} from 'react-redux';
+import {PersistGate} from 'redux-persist/integration/react';
+import {navigationRef} from './src/utilities/rootNavigation';
 import {NavigationContainer} from '@react-navigation/native';
 import MainNavigator from './src/navigator';
-import {COLOR_PRIMARY} from './src/styles/style-constants';
-
-const theme = {
-  ...DefaultTheme,
-  dark: false,
-  colors: {
-    ...DefaultTheme.colors,
-    primary: COLOR_PRIMARY,
-  },
-};
+import {THEME} from './src/styles/style-constants';
+import {store, persistor} from './src/redux/store';
+import ToastComponent from './src/common/Toast';
 
 function App() {
   LogBox.ignoreAllLogs();
   return (
-    <PaperProvider theme={theme}>
-      <NavigationContainer>
-        <MainNavigator />
-      </NavigationContainer>
-    </PaperProvider>
+      <SafeAreaView className="h-full">
+        <StoreProvider store={store}>
+          <PersistGate persistor={persistor}>
+            <PaperProvider theme={THEME}>
+              <NavigationContainer ref={navigationRef}>
+                <MainNavigator />
+                <ToastComponent />
+              </NavigationContainer>
+            </PaperProvider>
+          </PersistGate>
+        </StoreProvider>
+      </SafeAreaView>
   );
 }
 
