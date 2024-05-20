@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
+import map from "lodash/map"
 import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 import JobItem from '../../components/job/jobItem';
@@ -62,7 +63,11 @@ const AddJobScreen = ({route}) => {
         step === 1 ? setStep(2) : addJob(finalPayload);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((error) => {
+        map(get(error, 'errors'), (message, index) => {
+          job[`${index==="pickup_date" ? "date" : {index}}`].errorMessage = message[0];
+        });
+        setJob({...job});
         setLoading(false);
       });
   };

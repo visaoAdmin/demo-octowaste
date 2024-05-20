@@ -191,7 +191,7 @@ const JobPickUpDate = ({job, setJob}) => {
       <JobEntitySection
         errorMessage={
           get(job, 'date.errorMessage')
-            ? 'Pick-up Date & Time are required.'
+            ? get(job, 'date.errorMessage')
             : ''
         }
         label="Pick-up Date & Time"
