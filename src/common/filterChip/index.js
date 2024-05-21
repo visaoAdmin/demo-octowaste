@@ -9,14 +9,13 @@ const FilterChip = ({selected, label, value, onClick}) => {
     <Chip
       mode="outlined"
       selected={selected}
-      className={`h-8 mx-1 justify-center items-center rounded-lg   ${
+      className={`mx-1 justify-center items-center rounded-lg ${
         selected ? 'bg-backgroundprimary ' : 'bg-white'
       }`}
       showSelectedOverlay={true}
       selectedColor={selected ? COLOR_PRIMARY : COLOR_TERTIARY_LIGHT}
       onPress={() => onClick(value)}
-      showSelectedCheck={false}
-      textStyle={{marginTop: 5}}>
+      showSelectedCheck={false}>
       {label}
     </Chip>
   );

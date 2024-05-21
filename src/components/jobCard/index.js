@@ -10,15 +10,15 @@ const JobCard = ({job, actions, role,index}) => {
   return (
     <View
       className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 flex flex-col`}>
-      <View className=" h-8 items-center flex flex-row my-1 ">
-        <View className="flex flex-row items-center basis-2/3  px-5 ">
+      <View className=" h-8 items-center flex flex-row my-1 justify-between ">
+        <View className="flex flex-row items-center px-5 ">
           <OvalIcon />
           <Text className="text-xs text-label font-semibold">
             {' '}
             {get(job, 'pickup_date_formatted')}
           </Text>
         </View>
-        <View className="basis-1/3 items-end px-2 ">
+        <View className=" items-end px-2 ">
           <StatusTag type={get(job, 'status.name')} />
         </View>
       </View>

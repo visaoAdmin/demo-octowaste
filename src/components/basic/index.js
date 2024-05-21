@@ -42,7 +42,7 @@ export const RecyclerJobCardFooter = ({job}) => {
         <Text
           className="text-label text-xs font-normal text-ellipsis"
           numberOfLines={1}>
-          Created by: {get(job, 'contact_person_details.name')}
+          Contact: {get(job, 'contact_person_details.name')}
         </Text>
       </View>
       <View className="basis-1/12 justify-end items-end">
