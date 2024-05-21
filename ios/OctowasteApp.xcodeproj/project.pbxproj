@@ -20,6 +20,7 @@
 		66FD6078A082444782DB6556 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BA34245233B448469B2571D6 /* Roboto-Bold.ttf */; };
 		7699B88040F8A987B510C191 /* libPods-OctowasteApp-OctowasteAppTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-OctowasteApp-OctowasteAppTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		943E38172BEF40FF00D7FAB3 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 943E38162BEF40FF00D7FAB3 /* UserNotifications.framework */; };
 		9C212F3EE57F44E29ED3B65F /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70218B23ECAC40748B4376E2 /* Roboto-Thin.ttf */; };
 		9DD406D8D79547E08C54F7B5 /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 158FAE6F975D45BDA3EC329D /* Roboto-LightItalic.ttf */; };
 		AEBAA5862DEA4BE692B8E8B8 /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 80FBF2F53BA44898BBDDBCF3 /* Roboto-Medium.ttf */; };
@@ -63,6 +64,7 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = OctowasteApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-OctowasteApp-OctowasteAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OctowasteApp-OctowasteAppTests.release.xcconfig"; path = "Target Support Files/Pods-OctowasteApp-OctowasteAppTests/Pods-OctowasteApp-OctowasteAppTests.release.xcconfig"; sourceTree = "<group>"; };
 		93E9CE3CC35941E4967544DD /* Roboto-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-ThinItalic.ttf"; path = "../assets/fonts/Roboto-ThinItalic.ttf"; sourceTree = "<group>"; };
+		943E38162BEF40FF00D7FAB3 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		A244DA6F4FAF4F668CA873EC /* Roboto-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; };
 		BA34245233B448469B2571D6 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Bold.ttf"; path = "../assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		BFBEF3FFA8594369971BF5BB /* Roboto-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-BoldItalic.ttf"; path = "../assets/fonts/Roboto-BoldItalic.ttf"; sourceTree = "<group>"; };
@@ -83,6 +85,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				943E38172BEF40FF00D7FAB3 /* UserNotifications.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-OctowasteApp.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -123,6 +126,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				943E38162BEF40FF00D7FAB3 /* UserNotifications.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-OctowasteApp.a */,
 				19F6CBCC0A4E27FBF8BF4A61 /* libPods-OctowasteApp-OctowasteAppTests.a */,
@@ -576,7 +580,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.octowasteapp;
 				PRODUCT_NAME = OctowasteApp;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
