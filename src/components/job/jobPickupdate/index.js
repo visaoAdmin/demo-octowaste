@@ -112,41 +112,47 @@ export const JobPickUpForm = ({job, visible, toggleModal, onSubmitValue}) => {
       <Text className="mb-4 text-base	font-normal text-textprimary">
         Pick-up details
       </Text>
+
       <TouchableOpacity
         onPress={() => {
+          console.log('@@called TouchableOpacity');
           toggleClock(true, 'date');
         }}>
-        <InputPrimary
-          label={'Select Date'}
-          errorMessage={get(dateTime, 'data.date.errorMessage') || null}
-          required={true}
-          Props={{
-            value: get(dateTime, 'data.date.value')
-              ? moment(get(dateTime, 'data.date.value'), 'YYYY-MM-DD').format(
-                  'DD-MM-YYYY',
-                )
-              : null,
-            disabled: true,
-          }}
-        />
+        <View pointerEvents="none">
+          <InputPrimary
+            label={'Select Date'}
+            errorMessage={get(dateTime, 'data.date.errorMessage') || null}
+            required={true}
+            Props={{
+              value: get(dateTime, 'data.date.value')
+                ? moment(get(dateTime, 'data.date.value'), 'YYYY-MM-DD').format(
+                    'DD-MM-YYYY',
+                  )
+                : null,
+              disabled: true,
+            }}
+          />
+        </View>
       </TouchableOpacity>
       <TouchableOpacity
         onPress={() => {
           toggleClock(true, 'time');
         }}>
-        <InputPrimary
-          Props={{
-            value: get(dateTime, 'data.time.value')
-              ? moment(get(dateTime, 'data.time.value'), 'hh:mm A').format(
-                  'h:mm a',
-                )
-              : null,
-            disabled: true,
-          }}
-          required={true}
-          label={'Select Time'}
-          errorMessage={get(dateTime, 'data.time.errorMessage') || null}
-        />
+        <View pointerEvents="none">
+          <InputPrimary
+            Props={{
+              value: get(dateTime, 'data.time.value')
+                ? moment(get(dateTime, 'data.time.value'), 'hh:mm A').format(
+                    'h:mm a',
+                  )
+                : null,
+              disabled: true,
+            }}
+            required={true}
+            label={'Select Time'}
+            errorMessage={get(dateTime, 'data.time.errorMessage') || null}
+          />
+        </View>
       </TouchableOpacity>
       <DatePicker
         modal
@@ -190,9 +196,7 @@ const JobPickUpDate = ({job, setJob}) => {
     <View>
       <JobEntitySection
         errorMessage={
-          get(job, 'date.errorMessage')
-            ? get(job, 'date.errorMessage')
-            : ''
+          get(job, 'date.errorMessage') ? get(job, 'date.errorMessage') : ''
         }
         label="Pick-up Date & Time"
         onClickIcon={toggleModal}
