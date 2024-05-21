@@ -75,8 +75,17 @@ const AddPaymentCard = ({navigation, route}) => {
             billingDetails,
           },
         });
+        console.log('error', error);
         if (error) {
-          showMessage(ADD_PAYMENT_FAILURE, 'error');
+          showMessage(
+            'Card Declined',
+            'error',
+            'top',
+            4000,
+            ADD_PAYMENT_FAILURE,
+          );
+          setLoading(false);
+          return;
         }
         showMessage(ADD_CARD_SUCCESS);
         dispatch(markDefaultPaymentMethods('default')).then(() => {
@@ -108,7 +117,7 @@ const AddPaymentCard = ({navigation, route}) => {
           errorMessage={get(name, 'errorMessage') || null}
           required={true}
           Props={{
-            value:get(name,'value'),
+            value: get(name, 'value'),
             onChangeText: text => {
               setName({
                 value: text,
