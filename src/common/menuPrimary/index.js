@@ -1,8 +1,8 @@
-import {useState} from 'react';
-import {TouchableOpacity} from 'react-native';
-import {PaperProvider, Menu} from 'react-native-paper';
+import React, {useState} from 'react';
 import map from 'lodash/map';
 import get from 'lodash/get';
+import {View, TouchableOpacity} from 'react-native';
+import {Menu, MenuItem} from 'react-native-material-menu';
 
 const MenuPrimary = ({label, menuItems, onSelectValue}) => {
   const [showMenu, setShowMenu] = useState(false);
@@ -10,32 +10,25 @@ const MenuPrimary = ({label, menuItems, onSelectValue}) => {
     setShowMenu(!showMenu);
   };
   return (
-    <PaperProvider>
+    <View style={{alignItems: 'center', justifyContent: 'center'}}>
       <Menu
         visible={showMenu}
-        onDismiss={toggleMenu}
-        style={{
-          zIndex: 999,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-        }}
-        anchorPosition="top"
         anchor={
           <TouchableOpacity onPress={toggleMenu}>{label}</TouchableOpacity>
-        }>
+        }
+        onRequestClose={toggleMenu}>
         {map(menuItems, menuItem => (
-          <Menu.Item
+          <MenuItem
             style={{minWidth: 150}}
             onPress={() => {
               onSelectValue(get(menuItem, 'value'));
               toggleMenu();
-            }}
-            title={get(menuItem, 'label')}
-          />
+            }}>
+            {get(menuItem, 'label')}
+          </MenuItem>
         ))}
       </Menu>
-    </PaperProvider>
+    </View>
   );
 };
 
