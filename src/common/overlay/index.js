@@ -17,7 +17,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
       transparent
       visible={visible}
       avoidKeyboard={true}
-      className="m-0  bg-overlaybackground bg-opacity-50 justify-end items-center"
+      className="m-0  bg-overlaybackground bg-opacity-50 justify-end items-center w-full"
       >
       <View
         className=" w-full bg-white rounded-t-3xl"
