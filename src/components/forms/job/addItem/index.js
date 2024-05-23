@@ -237,7 +237,7 @@ const AddItem = ({
             keyboardType: 'numeric',
             value: String(get(formValues, 'weight.value', '')),
             onChangeText: text => {
-              handleInput(text, 'weight');
+               handleInput(text, 'weight');
             },
             returnKeyType: 'next',
             onSubmitEditing: () => get(focusRef, 'widthRef').current.focus(),

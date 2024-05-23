@@ -164,11 +164,11 @@ export const getItemPayload = item => {
     qty: get(item, 'quantity.value'),
     weight: {
       unit: get(item, 'weight.unit'),
-      value: get(item, 'weight.value'),
+      value: parseFloat(get(item, 'weight.value')),
     },
     package_dimension: {
       unit: get(item, 'dimension.unit'),
-      size: get(item, 'dimension.value'),
+      size: map(get(item, 'dimension.value'),val=>parseFloat(val)) ,
     },
   };
 };

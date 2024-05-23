@@ -28,7 +28,7 @@ export default class JobValidator extends BaseValidator {
           category: 'required',
           package_type: 'required',
           quantity: 'required|numeric|max:2147483647|min:1',
-          weight: 'required|numeric',
+          weight: 'required|numeric|max:2147483647|validate_greater_than_0',
         };
         break;
       case 'job-item-with-dimension':
@@ -38,10 +38,10 @@ export default class JobValidator extends BaseValidator {
           category: 'required',
           package_type: 'required',
           quantity: 'required|numeric|min:1|max:2147483647',
-          weight: 'required|numeric|min:1|max:2147483647',
-          width: 'required|numeric|max:2147483647',
-          length: 'required|numeric|max:2147483647',
-          height: 'required|numeric|max:2147483647',
+          weight: 'required|numeric|max:2147483647|validate_greater_than_0',
+          width: 'required|numeric|max:2147483647|validate_greater_than_0',
+          length: 'required|numeric|max:2147483647|validate_greater_than_0',
+          height: 'required|numeric|max:2147483647|validate_greater_than_0',
         };
         break;
       case 'person-contact':
