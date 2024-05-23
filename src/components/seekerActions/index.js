@@ -1,3 +1,7 @@
+import {useEffect, useState} from 'react';
+import get from 'lodash/get';
+import assign from 'lodash/assign';
+import map from 'lodash/map';
 import {useDispatch} from 'react-redux';
 import {View, Text} from 'react-native';
 import {Menu} from 'react-native-paper';
@@ -11,11 +15,8 @@ import {
 } from '../../constants/routes';
 import {deleteJob} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
-
-import get from 'lodash/get';
-import assign from 'lodash/assign';
-import map from 'lodash/map';
-import {useEffect, useState} from 'react';
+import { showMessage } from '../../utilities/helpers';
+import { JOB_DELETE_SUCCESS } from '../../constants/messages';
 
 const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
   const dispatch = useDispatch();
@@ -45,6 +46,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
     dispatch(deleteJob(get(job, 'id')))
       .then(() => {
         onRefresh();
+        showMessage(JOB_DELETE_SUCCESS)
         setLoading(false);
       })
       .catch(() => {

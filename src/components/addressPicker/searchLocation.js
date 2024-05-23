@@ -23,7 +23,7 @@ const SearchLocation = props => {
       <GooglePlacesAutocomplete
         currentLocation={true}
         currentLocationLabel="you point"
-        fetchDetails={true}
+        fetchDetails={true} 
         placeholder="123, parnell street,Sydney"
         renderLeftButton={() => (
           <TouchableOpacity onPress={onClose}>
@@ -42,7 +42,10 @@ const SearchLocation = props => {
         styles={{
           textInputContainer: styles.textInputContainer,
           textInput: styles.textInput,
-          predefinedPlacesDescription: styles.predefinedPlacesDescription,
+          predefinedPlacesDescription: styles.predefinedPlacesDescription, 
+        }}
+        textInputProps={{
+          placeholderTextColor: 'gray',
         }}
         keepResultsAfterBlur={true}      
       />

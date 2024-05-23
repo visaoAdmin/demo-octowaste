@@ -115,7 +115,6 @@ export const JobPickUpForm = ({job, visible, toggleModal, onSubmitValue}) => {
 
       <TouchableOpacity
         onPress={() => {
-          console.log('@@called TouchableOpacity');
           toggleClock(true, 'date');
         }}>
         <View pointerEvents="none">

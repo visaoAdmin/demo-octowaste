@@ -3,6 +3,7 @@ import {
   checkConfirmPassword,
   checkPassword,
   checkStrongPassword,
+  validateGreaterThanZero
 } from './auth';
 
 export default [
@@ -28,4 +29,11 @@ export default [
     message:
       'Password should contain Lowercase letter, Uppercase letter, Interger and Special symbol. eg : Password@123',
   },
+  {
+    name: 'validate_greater_than_0',
+    callback: validateGreaterThanZero,
+    message:
+      'Value should be greater than 0 ',
+  },
+
 ];

@@ -19,3 +19,4 @@ export const COMPLETE_CARD_REQUIRED = 'Please enter card details...!';
 export const ADD_CARD_SUCCESS = 'Card added Successfully...!';
 export const ADD_DEFAULT_CARD = 'Are you sure, You want to add this card as default card?';
 export const DELETE_DEFAULT_CARD = 'Are you sure, You want to delete this saved card ?';
+export const JOB_DELETE_SUCCESS = "Job deleted successfully...!"

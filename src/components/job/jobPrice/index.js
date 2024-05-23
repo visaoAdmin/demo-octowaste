@@ -98,7 +98,7 @@ const JobPrice = ({job, setJob}) => {
           initialValue={get(job, 'price.value')}
           onSubmitValue={price => {
             assign(get(job, 'price'), {
-              value: parseInt(price),
+              value: parseFloat(price),
               errorMessage: null,
             });
             setJob({...job});
