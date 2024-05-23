@@ -6,7 +6,7 @@ import pick from 'lodash/pick';
 import moment from 'moment';
 import find from 'lodash/find';
 import JobValidator from './validators/jobsValidator';
-import { truncateText } from './helpers';
+import {truncateText} from './helpers';
 import {RecyclerJobCardFooter, AdminJobCardFooter} from '../components/basic';
 
 export const getitemsInitialValues = (edit, item) => {
@@ -19,12 +19,12 @@ export const getitemsInitialValues = (edit, item) => {
     brand: {
       value: edit ? get(item, 'brand') : undefined,
       errorMessage: null,
-      customField: false,
+      customField: edit ? get(item, 'brandCustomField') : false,
     },
     category: {
       value: edit ? get(item, 'category') : undefined,
       errorMessage: null,
-      customField: false,
+      customField: edit ? get(item, 'categoryCustomField') : false,
     },
     quantity: {
       value: edit ? get(item, 'qty') : '',
@@ -33,7 +33,7 @@ export const getitemsInitialValues = (edit, item) => {
     package_type: {
       value: edit ? get(item, 'packaging_type') : undefined,
       errorMessage: null,
-      customField: false,
+      customField: edit ? get(item, 'packageCustomField') : false,
     },
     dimension: {
       value: edit ? get(item, 'package_dimension.size') : ['', '', ''],
@@ -105,7 +105,6 @@ export const validatejobStep2 = (job, setJob) => {
     'create-job-step2',
     payload,
   );
-  console.log("Enter here with step 2",validatorObj)
   let isError = false;
   if (get(validatorObj, 'error')) {
     isError = true;
@@ -178,7 +177,7 @@ export const getJobStep1Payload = job => {
   return {
     price: get(job, 'price.value'),
     items: get(job, 'items.value'),
-    additional_info:get(job,'comments.value',undefined)
+    additional_info: get(job, 'comments.value', undefined),
   };
 };
 export const getJobStep2Payload = job => {
@@ -313,24 +312,24 @@ export const generateFormattedJobConfig = (jobConfig, result) => {
   assign(jobConfig, {
     itemType: map(get(result, 'item_types'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),35),
+      label: truncateText(get(item, 'name'), 35),
       key: key,
     })),
     brands: map(get(result, 'brands'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),35),
+      label: truncateText(get(item, 'name'), 35),
       value: get(item, 'name'),
       key: key,
     })),
     categories: map(get(result, 'categories'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),35),
+      label: truncateText(get(item, 'name'), 35),
       value: get(item, 'name'),
       key: key,
     })),
     packageTypes: map(get(result, 'packaging_types'), (item, key) => ({
       ...item,
-      label: truncateText(get(item, 'name'),35),
+      label: truncateText(get(item, 'name'), 35),
       value: get(item, 'name'),
       key: key,
     })),

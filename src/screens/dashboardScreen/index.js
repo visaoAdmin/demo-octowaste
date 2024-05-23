@@ -76,7 +76,6 @@ const DashboardScreen = ({navigation}) => {
         .catch(() => {});
       notificationListner();
     }
-    getDashBoardStats(get(statistics, 'filter'));
   };
 
   const onSelectDate = date => {
@@ -97,6 +96,7 @@ const DashboardScreen = ({navigation}) => {
   useEffect(() => {
     if (isFocused) {
       listeinNotification();
+      getDashBoardStats(get(statistics, 'filter'));
     }
   }, [isFocused]);
 

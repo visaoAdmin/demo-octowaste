@@ -7,6 +7,7 @@ import assign from 'lodash/assign';
 import find from 'lodash/find';
 import map from 'lodash/map';
 import pullAt from 'lodash/pullAt';
+import some from 'lodash/some'
 
 import InputPrimary from '../../../../common/inputPrimary';
 import ButtonPrimary from '../../../../common/buttonPrimary';
@@ -40,8 +41,15 @@ const AddItem = ({
     package_type: useRef(),
   };
 
+  const itemModalData = {
+    ...get(itemModal, 'data'),
+    brandCustomField : !some(get(jobConfig,'brands'),{name : get(itemModal, 'data.brand')}),
+    categoryCustomField : !some(get(jobConfig,'categories'),{name : get(itemModal, 'data.category')}),
+    packageCustomField : !some(get(jobConfig,'packageTypes'),{name : get(itemModal, 'data.packaging_type')})
+  }
+
   const [formValues, setFormValues] = useState(
-    getitemsInitialValues(get(itemModal, 'edit'), get(itemModal, 'data')),
+    getitemsInitialValues(get(itemModal, 'edit'), itemModalData),
   );
 
   const focusRef = {

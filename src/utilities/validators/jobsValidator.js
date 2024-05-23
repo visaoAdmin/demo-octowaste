@@ -38,7 +38,7 @@ export default class JobValidator extends BaseValidator {
           category: 'required',
           package_type: 'required',
           quantity: 'required|numeric|min:1|max:2147483647',
-          weight: 'required|numeric|max:2147483647',
+          weight: 'required|numeric|min:1|max:2147483647',
           width: 'required|numeric|max:2147483647',
           length: 'required|numeric|max:2147483647',
           height: 'required|numeric|max:2147483647',
