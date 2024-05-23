@@ -28,6 +28,7 @@ import FilterChip from '../../common/filterChip';
 import SeekerActions from '../../components/seekerActions';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
+import QuatationForm from '../../components/forms/quatationForm';
 
 const EmptyJobList = () => {
   return (
@@ -107,6 +108,19 @@ const JobListingScreen = props => {
     },
   });
 
+  const [quatationModal, setQuatationModal] = useState({
+    visible: false,
+    data: {},
+    edit: false,
+  });
+
+  const toggleQuatationModal = () => {
+    assign(quatationModal,{
+      visible : !get(quatationModal,'visible')
+    })
+    setQuatationModal({...quatationModal});
+  };
+
   const fetchJobs = (page = 1, filter) => {
     let params = {
       page: page,
@@ -157,6 +171,7 @@ const JobListingScreen = props => {
             onRefresh={onRefresh}
             setLoading={setLoading}
             setInitialLoader={setInitialLoader}
+            toggleQuatationModal={toggleQuatationModal}
           />
         );
     }
@@ -319,6 +334,13 @@ const JobListingScreen = props => {
           }}
         />
       )}
+      {
+        <QuatationForm
+          visible={get(quatationModal, 'visible')}
+          toggleModal={toggleQuatationModal}
+          navigation={props.navigation}
+        />
+      }
     </>
   );
 };
