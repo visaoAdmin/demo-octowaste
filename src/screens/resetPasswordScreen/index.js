@@ -12,7 +12,7 @@ import InputPrimary from '../../common/inputPrimary';
 import AuthValidator from '../../utilities/validators/AuthValidors.js';
 import {LOGIN_SCREEN} from '../../constants/routes';
 import Loader from '../../common/Loader/index.js';
-import { COLOR_PRIMARY } from '../../styles/style-constants.js';
+import {COLOR_PRIMARY} from '../../styles/style-constants.js';
 import {
   VERIFICATION_CODE_SENT_SUCCESS,
   CODE_VERIFY_SUCCESS,
@@ -24,7 +24,6 @@ import {
   verifyforgotPassword,
   updateforgotPassword,
 } from '../../redux/actions/userAction.js';
-
 
 const VerifyPassword = ({
   formValues,
@@ -46,18 +45,18 @@ const VerifyPassword = ({
       </View>
       <View className="space-y-11  h-32">
         <OTPTextView
-        tintColor={COLOR_PRIMARY}
+          tintColor={COLOR_PRIMARY}
           handleTextChange={code => {
             handleInput(code, 'code');
           }}
         />
         {get(formValues, 'code.errorMessage') && (
-        <Text className="text-red-500">
-          {get(formValues, 'code.errorMessage',)}
-        </Text>
-      )}
+          <Text className="text-red-500">
+            {get(formValues, 'code.errorMessage')}
+          </Text>
+        )}
       </View>
-      
+
       <TouchableOpacity
         onPress={() => {
           onSubmitEmail();
@@ -73,7 +72,12 @@ const VerifyPassword = ({
   );
 };
 
-const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
+const ChangePassword = ({
+  formValues,
+  setFormValues,
+  handleInput,
+  onChangePassword,
+}) => {
   return (
     <View className="space-y-8">
       <View className=" space-y-4">
@@ -84,6 +88,13 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
       <View className="space-y-5 h-full">
         <InputPrimary
           label="Password"
+          rightIcon={get(formValues, 'password.secureText') ? 'eye-off' : 'eye'}
+          onClickRightIcon={() => {
+            assign(get(formValues, 'password'), {
+              secureText: !get(formValues, 'password.secureText'),
+            });
+            setFormValues({...formValues});
+          }}
           placeholder="Type your password"
           errorMessage={
             get(formValues, 'password.errorMessage')
@@ -92,8 +103,8 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
           }
           required={true}
           Props={{
-            value:get(formValues,'password.value'),
-            secureTextEntry: true,
+            value: get(formValues, 'password.value'),
+            secureTextEntry: get(formValues, 'password.secureText'),
             onChangeText: text => {
               handleInput(text, 'password');
             },
@@ -101,6 +112,16 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
         />
         <InputPrimary
           label="Confirm Password"
+          rightIcon={
+            get(formValues, 'confirm_password.secureText') ? 'eye-off' : 'eye'
+          }
+          onClickRightIcon={() => {
+            assign(get(formValues, 'confirm_password'), {
+              secureText: !get(formValues, 'confirm_password.secureText'),
+            });
+            setFormValues({...formValues});
+          }}
+          
           placeholder="Type your confirm password"
           errorMessage={
             get(formValues, 'confirm_password.errorMessage')
@@ -109,12 +130,12 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
           }
           required={true}
           Props={{
-            value:get(formValues,'confirm_password.value'),
-            secureTextEntry: true,
+            value: get(formValues, 'confirm_password.value'),
+            secureTextEntry: get(formValues, 'confirm_password.secureText'),
             onChangeText: text => {
               handleInput(text, 'confirm_password');
             },
-          }}
+          }}  
         />
         <View className="pt-8">
           <ButtonPrimary
@@ -130,14 +151,14 @@ const ChangePassword = ({formValues, handleInput, onChangePassword}) => {
 
 const EmailSection = ({formValues, handleInput, onSubmitEmail}) => {
   return (
-    <View className ="space-y-9">
-      <View >
+    <View className="space-y-9">
+      <View>
         <Text className="text-7xl py-2">🔐</Text>
         <Text className="text-2xl">Password Reset </Text>
         <Text>Enter your email and we will send you a verification code</Text>
       </View>
 
-      <View >
+      <View>
         <Text className="text-base text-label mb-2">Registered Email</Text>
         <InputPrimary
           label="Registered Email"
@@ -149,7 +170,7 @@ const EmailSection = ({formValues, handleInput, onSubmitEmail}) => {
           }
           required={true}
           Props={{
-            value:get(formValues,'email.value'),
+            value: get(formValues, 'email.value'),
             onChangeText: text => {
               handleInput(text, 'email');
             },
@@ -203,8 +224,8 @@ export default function ResetPasswordScreen({navigation}) {
     email: {value: undefined, errorMessage: null},
     code_id: {value: undefined, errorMessage: null},
     code: {value: undefined, errorMessage: null},
-    password: {value: undefined, errorMessage: null},
-    confirm_password: {value: undefined, errorMessage: null},
+    password: {value: undefined, errorMessage: null, secureText: true},
+    confirm_password: {value: undefined, errorMessage: null, secureText: true},
   });
 
   const verifyPayload = (type, payload) => {
@@ -253,6 +274,7 @@ export default function ResetPasswordScreen({navigation}) {
   const handleInput = (value, key) => {
     const obj = {};
     assign(obj, {
+      ...formValues[`${key}`],
       value,
       errorMessage: null,
     });
@@ -339,6 +361,7 @@ export default function ResetPasswordScreen({navigation}) {
             formValues={formValues}
             handleInput={handleInput}
             onChangePassword={onChangePassword}
+            setFormValues={setFormValues}
           />
         )}
 

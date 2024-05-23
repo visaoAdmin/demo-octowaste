@@ -3,7 +3,8 @@ import {
   checkConfirmPassword,
   checkPassword,
   checkStrongPassword,
-  validateGreaterThanZero
+  validateGreaterThanZero,
+  validateAlphaNumeric
 } from './auth';
 
 export default [
@@ -34,6 +35,12 @@ export default [
     callback: validateGreaterThanZero,
     message:
       'Value should be greater than 0 ',
+  },
+  {
+    name: 'validate_aplha_numeric',
+    callback: validateAlphaNumeric,
+    message:
+      'Value should not contain special symbols',
   },
 
 ];
