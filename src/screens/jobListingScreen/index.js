@@ -146,6 +146,7 @@ const JobListingScreen = props => {
             job={item}
             onRefresh={onRefresh}
             setLoading={setLoading}
+            setInitialLoader={setInitialLoader}
           />
         );
       case 3:
@@ -183,7 +184,7 @@ const JobListingScreen = props => {
   };
 
   const onRefresh = () => {
-    fetchJobs(1, get(jobs, 'filter'));
+    fetchJobs(1, get(jobs, 'filter') );
   };
 
   useEffect(() => {
@@ -195,8 +196,9 @@ const JobListingScreen = props => {
 
   return (
     <>
+    {initialLoader && <Loader loading={loading} />}
       <View className="flex flex-col bg-white">
-        {initialLoader && <Loader loading={loading} />}
+        
         <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
           <View className=" mt-2">
