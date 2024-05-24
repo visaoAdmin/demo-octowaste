@@ -12,6 +12,7 @@ import Action from '../../common/action';
 import {
   JOB_DETAILS_SCREEN,
   HOME_SCREEN,
+  QUATATION_SCREEN,
 } from '../../constants/routes';
 import {deleteJob} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
@@ -63,6 +64,10 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
           'Are you sure you want to delete?',
           onDeleteJob,
         );
+      case 'viewQuotes':
+        navigation.navigate(QUATATION_SCREEN,{
+          job: job
+        })
     }
   };
 
@@ -78,8 +83,20 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
         ),
         value: 'delete',
       });
-      setMoreItems([...moreItems]);
+      
     }
+    if(true){
+      moreItems.push({
+        key: '1',
+        label: (
+          <View className="flex-row items-center space-x-3">
+            <Text className="text-textprimary">View Quotes</Text>
+          </View>
+        ),
+        value: 'viewQuotes',
+      });
+    }
+    setMoreItems([...moreItems]);
   }, []);
 
   return (

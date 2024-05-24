@@ -56,6 +56,12 @@ export default class JobValidator extends BaseValidator {
           time: 'required',
         };
         break;
+      case 'quote':
+        rules = {
+          price: 'required',
+          description: 'required',
+        };
+        break;
       case 'address':
         rules = {
           address_1: 'required',

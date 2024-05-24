@@ -114,9 +114,10 @@ const JobListingScreen = props => {
     edit: false,
   });
 
-  const toggleQuatationModal = () => {
+  const toggleQuatationModal = (data={}) => {
     assign(quatationModal,{
-      visible : !get(quatationModal,'visible')
+      visible : !get(quatationModal,'visible'),
+      data : data
     })
     setQuatationModal({...quatationModal});
   };
@@ -127,7 +128,6 @@ const JobListingScreen = props => {
       limit: get(jobs, 'pagination.per_page'),
       ...omitBy(filter, value => value === undefined),
     };
-
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
@@ -148,6 +148,8 @@ const JobListingScreen = props => {
         setLoading(false);
       });
   };
+
+  console.log('check jobs-->',jobs)
 
   const getActions = (role, item) => {
     switch (role) {
@@ -334,16 +336,20 @@ const JobListingScreen = props => {
           }}
         />
       )}
-      {
+      {get(quatationModal,'visible') &&
         <QuatationForm
           visible={get(quatationModal, 'visible')}
           toggleModal={toggleQuatationModal}
           navigation={props.navigation}
+          jobId = {get(quatationModal, 'data.id')}
+          edit={false}
+          onSuccess = {()=>{}}
         />
       }
     </>
   );
 };
+
 
 const PaymentMethodPendingOverlay = ({visible, navigation, toggle}) => {
   return (

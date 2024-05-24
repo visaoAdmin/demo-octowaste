@@ -4,9 +4,12 @@ import {Text, View} from 'react-native';
 import Action from '../../common/action';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
-import {JOB_DETAILS_SCREEN, HOME_SCREEN} from '../../constants/routes';
+import {
+  JOB_DETAILS_SCREEN,
+  HOME_SCREEN,
+  QUATATION_SCREEN,
+} from '../../constants/routes';
 import {markJobStarted, markJobCompleted} from '../../redux/actions/jobAction';
-import ConfirmationModal from '../../common/confirmationModal';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import SuccessIcon from '../../../assets/common/success.svg';
@@ -17,7 +20,7 @@ const RecyclerActions = ({
   onRefresh,
   setLoading,
   setInitialLoader,
-  toggleQuatationModal
+  toggleQuatationModal,
 }) => {
   const dispatch = useDispatch();
 
@@ -99,13 +102,20 @@ const RecyclerActions = ({
           }
         />
       )}
-      {get(job, 'action.view_details') && (
+      {get(job, 'action.quote.can_view') && (
         <Action
-          title="View Quatation"
+          title={get(job, 'action.quote.can_view') ? 'View Quotes' : 'Quote'}
           extraClass="mr-3 flex-1"
-          onClick={() => toggleQuatationModal()}
+          onClick={() => {
+            get(job, 'action.quote.can_view')
+              ? navigation.navigate(QUATATION_SCREEN, {
+                  job: job,
+                })
+              : toggleQuatationModal(job);
+          }}
         />
       )}
+
       {get(job, 'action.can_job_started') && (
         <Action
           title="Mark Started"
