@@ -81,6 +81,7 @@ const JobScheduleScreen = props => {
             job={item}
             onRefresh={onRefresh}
             setLoading={setLoading}
+            setInitialLoader={setInitialLoader}
           />
         );
       case 3:

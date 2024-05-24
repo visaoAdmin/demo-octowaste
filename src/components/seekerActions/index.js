@@ -18,7 +18,7 @@ import ConfirmationModal from '../../common/confirmationModal';
 import { showMessage } from '../../utilities/helpers';
 import { JOB_DELETE_SUCCESS } from '../../constants/messages';
 
-const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
+const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader}) => {
   const dispatch = useDispatch();
   const [moreItems, setMoreItems] = useState([]);
   const [confirmationModal, setConfirmationModal] = useState({
@@ -42,7 +42,9 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh}) => {
   };
 
   const onDeleteJob = () => {
+    toggleConfirmationModal()
     setLoading(true);
+    setInitialLoader(true)
     dispatch(deleteJob(get(job, 'id')))
       .then(() => {
         onRefresh();
