@@ -38,3 +38,8 @@ export const checkStrongPassword = password => {
 export const validateGreaterThanZero=value=>{
   return value > 0
 }
+
+export const validateAlphaNumeric=(value)=>{
+  const regex = /^[a-zA-Z0-9 ]*$/
+  return regex.test(value);
+}

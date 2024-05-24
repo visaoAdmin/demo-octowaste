@@ -44,7 +44,7 @@ export default class AuthValidator extends BaseValidator {
         rules = {
           company_name: 'required',
           trade_name: 'required',
-          abn_number: 'required|min:11|max:11',
+          abn_number: 'required|min:11|max:11|validate_aplha_numeric',
         };
         break;
       case 'signup_user_details':

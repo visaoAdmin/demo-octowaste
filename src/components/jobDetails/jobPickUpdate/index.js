@@ -1,5 +1,6 @@
 import {View, Text} from 'react-native';
 import get from 'lodash/get';
+import map from 'lodash/map';
 import moment from 'moment';
 import {useState} from 'react';
 import {useDispatch} from 'react-redux';
@@ -19,6 +20,7 @@ const JobPickUpdate = ({pickupDate, refresh, job}) => {
   const toggleModal = () => {
     setVisible(!visible);
   };
+  const [dateError, setDateError] = useState(undefined);
   const time = moment(pickupDate).format('hh:mm A');
   const date = moment(pickupDate).format('DD-MMM-YYYY');
 
@@ -33,10 +35,19 @@ const JobPickUpdate = ({pickupDate, refresh, job}) => {
         setLoading(false);
         toggleModal();
         refresh();
+        if (dateError) {
+          setDateError(undefined);
+        }
         showMessage(PICKUP_DATE_UPDATE_SUCCESS);
       })
-      .catch(() => {
+      .catch(error => {
         setLoading(false);
+        map(get(error, 'errors'), (message, index) => {
+          if (index === 'pickup_date') {
+            setDateError(get(message, '0'));
+          }
+        });
+        toggleModal();
       });
   };
   return (
@@ -45,6 +56,7 @@ const JobPickUpdate = ({pickupDate, refresh, job}) => {
       <JobEntitySection
         label="Pick-up date & time"
         isIcon={get(job, 'action.can_edit_job')}
+        errorMessage={dateError || ''}
         icon={
           <Icon name="mode-edit" size={24} onPress={() => toggleModal(true)} />
         }>

@@ -141,7 +141,7 @@ const NotificationScreen = ({navigation}) => {
             </View>
             <View className="justify-center items-center w-48 ">
               <Text className="text-xl text-tertiary">
-                No Notiifcation here
+                No Notifcation here
               </Text>
               <Text className="text-center">
                 There is no notification to show right now{' '}
