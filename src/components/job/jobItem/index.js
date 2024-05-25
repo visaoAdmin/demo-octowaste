@@ -101,7 +101,8 @@ const JobItem = ({job, setJob}) => {
                   {get(item, 'type_name')}
                 </Text>
                 <Text className="text-label ">|</Text>
-                <Text className="text-label text-sm">{get(item, 'brand')}</Text>
+                <Text className="text-label text-sm flex-1 truncate" numberOfLines={3}
+                  ellipsizeMode="tail" >{get(item, 'brand')}</Text>
               </View>
 
               <Text className="text-tertiaryLight text-xs">

@@ -25,14 +25,6 @@ const InputPrimary = props => {
     <View className="space-y-0">
       <TextInput
         {...Props}
-        value={
-          edit
-            ? get(Props, 'value')
-            : truncateText(
-                get(Props, 'value') ? get(Props, 'value') : '',
-                textLimit,
-              )
-        }
         theme={{
           colors: {
             background: 'white',
