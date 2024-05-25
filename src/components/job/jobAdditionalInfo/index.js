@@ -61,7 +61,7 @@ const JobAdditionalInfo = ({job, setJob}) => {
         </Text>
         <InputPrimary
           label={'Comments'}
-          style={{height:115}}
+          style={{height: 115}}
           Props={{
             multiline: true,
             numberOfLines: 4,

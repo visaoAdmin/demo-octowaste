@@ -15,7 +15,7 @@ const PasswordScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
-    current_password: {value: undefined, errorMessage: null},
+    current_password: {value: undefined, errorMessage: null, secureText: true},
     new_password: {value: undefined, errorMessage: null, secureText: true},
     confirm_password: {value: undefined, errorMessage: null, secureText: true},
   });

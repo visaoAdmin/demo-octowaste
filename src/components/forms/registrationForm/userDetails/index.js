@@ -25,6 +25,7 @@ const UserDetails = ({formValues, handleInput}) => {
           errorMessage={get(formValues, 'phone.errorMessage') || null}
           required={true}
           Props={{
+            returnKeyType: 'done',
             keyboardType: 'phone-pad',
             value: get(formValues, 'phone.value') || null,
             onChangeText: text => {

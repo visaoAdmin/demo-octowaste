@@ -155,6 +155,7 @@ const JobPoc = ({job, setJob}) => {
           required={true}
           Props={{
             keyboardType: 'phone-pad',
+            returnKeyType: 'done',
             value: get(personContact, 'data.phone.value') || null,
             onChangeText: text => {
               handleInput(text, 'phone');

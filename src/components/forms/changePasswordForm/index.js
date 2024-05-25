@@ -70,8 +70,18 @@ const ChangePasswordForm = ({
             errorMessage={
               get(formValues, 'current_password.errorMessage') || null
             }
+            rightIcon={
+              get(formValues, 'current_password.secureText') ? 'eye-off' : 'eye'
+            }
+            onClickRightIcon={() => {
+              assign(get(formValues, 'current_password'), {
+                secureText: !get(formValues, 'current_password.secureText'),
+              });
+              setFormValues({...formValues});
+            }}
             required={true}
             Props={{
+              secureTextEntry: get(formValues, 'current_password.secureText'),
               value: get(formValues, 'current_password.value') || null,
               onChangeText: text => {
                 handleInput(text.trim(), 'current_password');
