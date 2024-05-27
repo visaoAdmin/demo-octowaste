@@ -11,7 +11,10 @@ import JobValidator from '../../../utilities/validators/jobsValidator';
 import {showMessage} from '../../../utilities/helpers';
 import Loader from '../../../common/Loader';
 
-import {QUOTE_CREATE_SUCCESS,QUOTE_UPDATE_SUCCESS} from '../../../constants/messages';
+import {
+  QUOTE_CREATE_SUCCESS,
+  QUOTE_UPDATE_SUCCESS,
+} from '../../../constants/messages';
 
 import {createQuote, updateQuote} from '../../../redux/actions/quoteActions';
 
@@ -21,7 +24,7 @@ export const QuatationForm = ({
   jobId,
   edit,
   initialvalues,
-  onSuccess
+  onSuccess,
 }) => {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -40,7 +43,10 @@ export const QuatationForm = ({
     const obj = {};
     assign(obj, {
       value,
-      errorMessage: null,
+      errorMessage:
+        key === 'description' && value.length > 200
+          ? 'Description should be less than 200 words'
+          : null,
     });
     formValues[`${key}`] = obj;
 
@@ -54,22 +60,23 @@ export const QuatationForm = ({
         setLoading(false);
         toggleModal();
         showMessage(QUOTE_CREATE_SUCCESS);
-        onSuccess()
+        onSuccess();
       })
       .catch(() => {
         setLoading(false);
       });
   };
-  
 
   const onUpdateQuote = payload => {
     setLoading(true);
-    dispatch(updateQuote({...payload, job_uuid: jobId},get(initialvalues,'id')))
+    dispatch(
+      updateQuote({...payload, job_uuid: jobId}, get(initialvalues, 'id')),
+    )
       .then(() => {
         setLoading(false);
         toggleModal();
         showMessage(QUOTE_UPDATE_SUCCESS);
-        onSuccess()
+        onSuccess();
       })
       .catch(() => {
         setLoading(false);
@@ -94,9 +101,10 @@ export const QuatationForm = ({
       setFormValues({...formValues});
       return;
     }
-    if(edit){
-      onUpdateQuote(payload)
-      return
+    if (get(payload, 'description').length > 200) return;
+    if (edit) {
+      onUpdateQuote(payload);
+      return;
     }
     onCreateQuote(payload);
   };
@@ -109,7 +117,7 @@ export const QuatationForm = ({
         toggle={toggleModal}
         footer={
           <ButtonPrimary
-            title={edit ? "Update Quote" : "Create Quote"}
+            title={edit ? 'Update Quote' : 'Submit Quote'}
             type="primary"
             extraProps={{className: 'w-full'}}
             onClick={() => {

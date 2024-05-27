@@ -1,4 +1,5 @@
 import {View, Text, TouchableOpacity} from 'react-native';
+import {Tooltip} from 'react-native-paper';
 import get from 'lodash/get';
 import {StatusTag} from '../../common/statustags';
 import QuatationActions from '../quatationActions';
@@ -43,10 +44,20 @@ const QuatationCard = ({
                     jobId: jobId,
                   })
                 }>
-                <Text className="underline text-primary font-medium">View Job</Text>
+                <Tooltip title="View job details">
+                  <Icon
+                    name="eye"
+                    size={20}
+                    onPress={() =>
+                      navigation.navigate(JOB_DETAILS_SCREEN, {
+                        jobId: jobId,
+                      })
+                    }
+                  />
+                </Tooltip>
               </TouchableOpacity>
               <View>
-              <StatusTag type={get(quote, 'status.name')} />
+                <StatusTag type={get(quote, 'status.name')} />
               </View>
             </View>
           </View>

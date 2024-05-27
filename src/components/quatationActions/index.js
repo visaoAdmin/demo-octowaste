@@ -101,17 +101,10 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
             type="primary"
             extraProps={{className: 'w-full'}}
             onClick={() => {
-              if (!reason) {
-                assign(reason, {
-                  errorMessage: undefined,
-                });
-                setReason({...reason});
-                return;
-              } else {
+              if (get(reason, 'value').length <= 200)
                 get(actionDrawer, 'status') === -1
                   ? onRejectQuote()
                   : onAcceptQuote();
-              }
             }}
           />
         }>
@@ -128,7 +121,13 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
               numberOfLines: 4,
               value: reason || null,
               onChangeText: text => {
-                setReason({value: text, errorMessage: undefined});
+                setReason({
+                  value: text,
+                  errorMessage:
+                    text.length > 200
+                      ? 'value should be less than 200 words'
+                      : undefined,
+                });
               },
             }}
           />

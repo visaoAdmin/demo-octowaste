@@ -7,6 +7,8 @@ import {View, Text} from 'react-native';
 import {Menu} from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/AntDesign';
+import FontAwesome6Icons from 'react-native-vector-icons/FontAwesome6';
+
 import {COLOR_PRIMARY} from '../../styles/style-constants';
 import Action from '../../common/action';
 import {
@@ -90,6 +92,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
         key: '1',
         label: (
           <View className="flex-row items-center space-x-3">
+            <FontAwesome6Icons name="file-invoice-dollar" size={20} color={COLOR_PRIMARY} />
             <Text className="text-textprimary">View Quotes</Text>
           </View>
         ),
