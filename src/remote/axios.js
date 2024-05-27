@@ -5,7 +5,7 @@ import Toast from 'react-native-toast-message';
 import {DEFAULT_MESSAGE} from '../constants/messages'
 
 const instance = axios.create({
-  baseURL: "https://api.octowaste.visao.io/api/v1",
+  baseURL: Config.API_URL,
   timeout: 30000,
   headers: {
     Accept: 'application/json',

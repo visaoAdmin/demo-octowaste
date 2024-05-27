@@ -1,8 +1,9 @@
-import {View, Text} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
 import {StatusTag} from '../../common/statustags';
 import QuatationActions from '../quatationActions';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import {JOB_DETAILS_SCREEN} from '../../constants/routes';
 
 const QuatationCard = ({
   quote,
@@ -11,6 +12,7 @@ const QuatationCard = ({
   jobId,
   toggleQuatationModal,
   getQuotes,
+  navigation,
 }) => {
   return (
     <View className="">
@@ -34,8 +36,18 @@ const QuatationCard = ({
                 />
               )}
             </View>
-            <View className=" items-end ">
+            <View className=" flex flex-row items-center space-x-5 ">
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate(JOB_DETAILS_SCREEN, {
+                    jobId: jobId,
+                  })
+                }>
+                <Text className="underline text-primary font-medium">View Job</Text>
+              </TouchableOpacity>
+              <View>
               <StatusTag type={get(quote, 'status.name')} />
+              </View>
             </View>
           </View>
           <View>

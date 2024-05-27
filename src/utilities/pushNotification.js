@@ -13,8 +13,11 @@ import {
   MARK_JOB_STARTED,
   MARK_JOB_ENDED,
   NEW_JOB_ADDED,
+  NEW_QUOTE_ARRIVED,
+  QUOTE_ACCEPTED,
+  QUOTE_REJECTED
 } from '../constants';
-import {JOB_DETAILS_SCREEN, NOTIFICATION_SCREEN} from '../constants/routes';
+import {JOB_DETAILS_SCREEN, QUATATION_SCREEN} from '../constants/routes';
 import instance from '../remote/axios';
 
 const isIOS = Platform.OS === 'ios';
@@ -72,7 +75,6 @@ const markReadNotification = id => {
 export const notificationListner = () => {
   messaging().setBackgroundMessageHandler(async remoteMessage => {
     const data = get(remoteMessage, 'data');
-    console.log('check dat->', data);
     notificationNavigationRedirect(
       get(data, 'notification_type'),
       parseInt(get(data, 'notification_id')),
@@ -111,6 +113,13 @@ const notificationNavigationRedirect = (type, id, jobId) => {
       });
       markReadNotification(id);
       break;
+    case NEW_QUOTE_ARRIVED:
+    case QUOTE_REJECTED:
+    case QUOTE_ACCEPTED:
+      navigate(QUATATION_SCREEN, {
+        jobId: jobId,
+      });
+      markReadNotification(id);
   }
 };
 

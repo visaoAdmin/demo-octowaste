@@ -149,8 +149,6 @@ const JobListingScreen = props => {
       });
   };
 
-  console.log('check jobs-->',jobs)
-
   const getActions = (role, item) => {
     switch (role) {
       case 1:
@@ -343,7 +341,7 @@ const JobListingScreen = props => {
           navigation={props.navigation}
           jobId = {get(quatationModal, 'data.id')}
           edit={false}
-          onSuccess = {()=>{}}
+          onSuccess = {()=>{onRefresh()}}
         />
       }
     </>

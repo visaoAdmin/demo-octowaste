@@ -102,14 +102,14 @@ const RecyclerActions = ({
           }
         />
       )}
-      {get(job, 'action.quote.can_view') && (
+      {get(job, 'status.value') === 0 && (
         <Action
           title={get(job, 'action.quote.can_view') ? 'View Quotes' : 'Quote'}
-          extraClass="mr-3 flex-1"
+          extraClass="flex-1"
           onClick={() => {
             get(job, 'action.quote.can_view')
               ? navigation.navigate(QUATATION_SCREEN, {
-                  job: job,
+                  jobId: get(job, 'id'),
                 })
               : toggleQuatationModal(job);
           }}

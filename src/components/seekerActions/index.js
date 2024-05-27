@@ -66,7 +66,7 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
         );
       case 'viewQuotes':
         navigation.navigate(QUATATION_SCREEN,{
-          job: job
+          jobId: get(job,'id')
         })
     }
   };
