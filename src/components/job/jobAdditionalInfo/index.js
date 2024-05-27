@@ -15,7 +15,7 @@ const JobAdditionalInfo = ({job, setJob}) => {
   const toggleModal = () => {
     setVisible(!visible);
   };
-  const [comments, setComments] = useState(get(job, 'comments.value'));
+  const [comments, setComments] = useState(get(job, 'comments.value', ''));
 
   return (
     <View>
@@ -48,29 +48,36 @@ const JobAdditionalInfo = ({job, setJob}) => {
             type="primary"
             extraProps={{className: 'w-full'}}
             onClick={() => {
-              assign(get(job, 'comments'), {
-                value: comments,
-              });
-              setJob({...job});
-              setVisible(false);
+              if (comments.length < 250) {
+                assign(get(job, 'comments'), {
+                  value: comments,
+                });
+                setJob({...job});
+                setVisible(false);
+              }
             }}
           />
         }>
-        <Text className="mb-4 text-base	font-normal text-textprimary">
-          Additional Comments
-        </Text>
-        <InputPrimary
-          label={'Comments'}
-          style={{height: 115}}
-          Props={{
-            multiline: true,
-            numberOfLines: 4,
-            value: comments || null,
-            onChangeText: text => {
-              setComments(text);
-            },
-          }}
-        />
+        <View className="mb-5">
+          <Text className="mb-4 text-base	font-normal text-textprimary">
+            Additional Comments
+          </Text>
+          <InputPrimary
+            label={'Comments'}
+            style={{height: 115}}
+            errorMessage={
+              comments.length > 250 ? 'Comment should less than 250 words' : ''
+            }
+            Props={{
+              multiline: true,
+              numberOfLines: 4,
+              value: comments || null,
+              onChangeText: text => {
+                setComments(text);
+              },
+            }}
+          />
+        </View>
       </Overlay>
     </View>
   );
