@@ -165,7 +165,7 @@ const PaymentScreen = ({navigation}) => {
 
       <View className="bg-slate-100 " key="body">
         <FlatList
-          className="px-4 mb-52"
+          className="px-4"
           data={paymentMethods}
           keyExtractor={item => item.id}
           contentContainerStyle={{paddingBottom: windowHeight * 0.4}}
