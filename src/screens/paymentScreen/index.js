@@ -3,7 +3,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useEffect, useState} from 'react';
 import {FAB} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/AntDesign';
-import {View, Text, TouchableOpacity, FlatList,Dimensions} from 'react-native';
+import {View, Text, TouchableOpacity, FlatList, Dimensions} from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import assign from 'lodash/assign';
 
@@ -168,7 +168,7 @@ const PaymentScreen = ({navigation}) => {
           className="px-4 mb-52"
           data={paymentMethods}
           keyExtractor={item => item.id}
-          contentContainerStyle={{paddingBottom:windowHeight*0.4}}
+          contentContainerStyle={{paddingBottom: windowHeight * 0.4}}
           ListEmptyComponent={
             <EmptyComponent
               onAdd={() => {
