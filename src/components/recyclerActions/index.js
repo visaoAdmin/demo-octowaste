@@ -4,14 +4,24 @@ import {Text, View} from 'react-native';
 import Action from '../../common/action';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
-import {JOB_DETAILS_SCREEN, HOME_SCREEN} from '../../constants/routes';
+import {
+  JOB_DETAILS_SCREEN,
+  HOME_SCREEN,
+  QUATATION_SCREEN,
+} from '../../constants/routes';
 import {markJobStarted, markJobCompleted} from '../../redux/actions/jobAction';
-import ConfirmationModal from '../../common/confirmationModal';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import SuccessIcon from '../../../assets/common/success.svg';
 
-const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoader}) => {
+const RecyclerActions = ({
+  navigation,
+  job,
+  onRefresh,
+  setLoading,
+  setInitialLoader,
+  toggleQuatationModal,
+}) => {
   const dispatch = useDispatch();
 
   const [confirmationModal, setConfirmationModal] = useState({
@@ -42,7 +52,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoade
     const payload = {
       uuid: get(job, 'id'),
     };
-    setInitialLoader(true)
+    setInitialLoader(true);
     setLoading(true);
     dispatch(markJobStarted(payload))
       .then(() => {
@@ -59,7 +69,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoade
     const payload = {
       uuid: get(job, 'id'),
     };
-    setInitialLoader(true)
+    setInitialLoader(true);
     setLoading(true);
     dispatch(markJobCompleted(payload))
       .then(() => {
@@ -79,19 +89,33 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoade
 
   return (
     <>
-    {get(job,'action.view_details') && 
-      <Action
-        title="View details"
-        extraClass="mr-3 flex-1"
-        onClick={() =>
-          navigation.navigate(JOB_DETAILS_SCREEN, {
-            navigation: navigation,
-            jobId: get(job, 'id'),
-            onBack : HOME_SCREEN
-          })
-        }
-      />
-}
+      {get(job, 'action.view_details') && (
+        <Action
+          title="View details"
+          extraClass="mr-3 flex-1"
+          onClick={() =>
+            navigation.navigate(JOB_DETAILS_SCREEN, {
+              navigation: navigation,
+              jobId: get(job, 'id'),
+              onBack: HOME_SCREEN,
+            })
+          }
+        />
+      )}
+      {get(job, 'status.value') === 0 && (
+        <Action
+          title={get(job, 'action.quote.can_view') ? 'View Quotes' : 'Quote'}
+          extraClass="flex-1"
+          onClick={() => {
+            get(job, 'action.quote.can_view')
+              ? navigation.navigate(QUATATION_SCREEN, {
+                  jobId: get(job, 'id'),
+                })
+              : toggleQuatationModal(job);
+          }}
+        />
+      )}
+
       {get(job, 'action.can_job_started') && (
         <Action
           title="Mark Started"
@@ -152,7 +176,7 @@ const RecyclerActions = ({navigation, job, onRefresh, setLoading,setInitialLoade
                   <ButtonPrimary
                     title={'Yes'}
                     type="primary"
-                    onClick={get(confirmationModal,'onOk')}
+                    onClick={get(confirmationModal, 'onOk')}
                   />
                 </View>
               </View>

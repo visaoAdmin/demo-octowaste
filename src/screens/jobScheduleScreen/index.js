@@ -17,6 +17,7 @@ import RecyclerActions from '../../components/recyclerActions';
 import SeekerActions from '../../components/seekerActions';
 import moment from 'moment';
 import {Calender} from '../../components/basic';
+import QuatationForm from '../../components/forms/quatationForm';
 
 const EmptyJobList = () => {
   return (
@@ -42,6 +43,20 @@ const JobScheduleScreen = props => {
     date: moment().format('YYYY-MM-DD'),
   });
 
+  const [quatationModal, setQuatationModal] = useState({
+    visible: false,
+    data: {},
+    edit: false,
+  });
+
+  const toggleQuatationModal = (data = {}) => {
+    assign(quatationModal, {
+      visible: !get(quatationModal, 'visible'),
+      data: data,
+    });
+    setQuatationModal({...quatationModal});
+  };
+
   const fetchJobs = (page = 1, date) => {
     let params = {
       page: page,
@@ -62,7 +77,6 @@ const JobScheduleScreen = props => {
         });
         setJobs({...jobs});
         setLoading(false);
-        console.log('in api check inialload ->', initialLoader);
         if (initialLoader) {
           setInitialLoader(false);
         }
@@ -92,6 +106,7 @@ const JobScheduleScreen = props => {
             onRefresh={onRefresh}
             setLoading={setLoading}
             setInitialLoader={setInitialLoader}
+            toggleQuatationModal={toggleQuatationModal}
           />
         );
     }
@@ -137,7 +152,7 @@ const JobScheduleScreen = props => {
                   </Text>
                 </View>
               }
-              renderItem={({item,index}) => (
+              renderItem={({item, index}) => (
                 <JobCard
                   job={item}
                   index={index}
@@ -187,6 +202,16 @@ const JobScheduleScreen = props => {
               navigation: props.navigation,
             })
           }
+        />
+      )}
+      {get(quatationModal, 'visible') && (
+        <QuatationForm
+          visible={get(quatationModal, 'visible')}
+          toggleModal={toggleQuatationModal}
+          navigation={props.navigation}
+          jobId={get(quatationModal, 'data.id')}
+          edit={false}
+          onSuccess={() => {fetchJobs(1, get(jobs, 'date'))}}
         />
       )}
     </>

@@ -41,6 +41,6 @@ export default [
     callback: validateAlphaNumeric,
     message:
       'Value should not contain special symbols',
-  },
+  }
 
 ];

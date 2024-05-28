@@ -21,3 +21,6 @@ export const DASHBOARD = 'dashboard';
 export const PAYMENT_CONFIG = '/payments/config';
 export const SETUP_PAYMENT_INTENT = '/payments/setup-intent';
 export const PAYMENT_METHODS = '/payments/methods';
+export const QUOTES = '/quotes'
+export const SEEKER_QUOTES = '/jobs/{uuid}/quotes'
+export const RECYCLER_QUOTES = '/jobs/{uuid}/my-quotes'

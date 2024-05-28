@@ -28,6 +28,7 @@ import FilterChip from '../../common/filterChip';
 import SeekerActions from '../../components/seekerActions';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
+import QuatationForm from '../../components/forms/quatationForm';
 
 const EmptyJobList = () => {
   return (
@@ -107,13 +108,26 @@ const JobListingScreen = props => {
     },
   });
 
+  const [quatationModal, setQuatationModal] = useState({
+    visible: false,
+    data: {},
+    edit: false,
+  });
+
+  const toggleQuatationModal = (data={}) => {
+    assign(quatationModal,{
+      visible : !get(quatationModal,'visible'),
+      data : data
+    })
+    setQuatationModal({...quatationModal});
+  };
+
   const fetchJobs = (page = 1, filter) => {
     let params = {
       page: page,
       limit: get(jobs, 'pagination.per_page'),
       ...omitBy(filter, value => value === undefined),
     };
-
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
@@ -157,6 +171,7 @@ const JobListingScreen = props => {
             onRefresh={onRefresh}
             setLoading={setLoading}
             setInitialLoader={setInitialLoader}
+            toggleQuatationModal={toggleQuatationModal}
           />
         );
     }
@@ -319,9 +334,20 @@ const JobListingScreen = props => {
           }}
         />
       )}
+      {get(quatationModal,'visible') &&
+        <QuatationForm
+          visible={get(quatationModal, 'visible')}
+          toggleModal={toggleQuatationModal}
+          navigation={props.navigation}
+          jobId = {get(quatationModal, 'data.id')}
+          edit={false}
+          onSuccess = {()=>{onRefresh()}}
+        />
+      }
     </>
   );
 };
+
 
 const PaymentMethodPendingOverlay = ({visible, navigation, toggle}) => {
   return (
