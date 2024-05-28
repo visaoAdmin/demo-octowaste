@@ -4,7 +4,7 @@ import get from 'lodash/get';
 import {View, TouchableOpacity} from 'react-native';
 import {Menu, MenuItem} from 'react-native-material-menu';
 
-const MenuPrimary = ({label, menuItems, onSelectValue}) => {
+const MenuPrimary = ({label, menuItems, onSelectValue, isDisabled}) => {
   const [showMenu, setShowMenu] = useState(false);
   const toggleMenu = () => {
     setShowMenu(!showMenu);
@@ -14,7 +14,14 @@ const MenuPrimary = ({label, menuItems, onSelectValue}) => {
       <Menu
         visible={showMenu}
         anchor={
-          <TouchableOpacity onPress={toggleMenu}>{label}</TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              if (!isDisabled) {
+                toggleMenu();
+              }
+            }}>
+            {label}
+          </TouchableOpacity>
         }
         onRequestClose={toggleMenu}>
         {map(menuItems, menuItem => (

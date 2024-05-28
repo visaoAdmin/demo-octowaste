@@ -3,8 +3,6 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import {COLOR_LIGHT_GREY} from '../../styles/style-constants';
 import {TextInput} from 'react-native-paper';
 import styles from './styles';
-import get from 'lodash/get';
-import {truncateText} from '../../utilities/helpers';
 
 const InputPrimary = props => {
   const {

@@ -4,7 +4,9 @@ import get from 'lodash/get';
 import {StatusTag} from '../../common/statustags';
 import QuatationActions from '../quatationActions';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {JOB_DETAILS_SCREEN} from '../../constants/routes';
+import {COLOR_PRIMARY} from '../../styles/style-constants';
 
 const QuatationCard = ({
   quote,
@@ -32,8 +34,9 @@ const QuatationCard = ({
               {!isSeeker && get(quote, 'status.value') === 0 && (
                 <Icon
                   name="edit"
-                  size={20}
+                  size={17}
                   onPress={() => toggleQuatationModal(quote, true)}
+                  style={{color: COLOR_PRIMARY}}
                 />
               )}
             </View>
@@ -45,7 +48,7 @@ const QuatationCard = ({
                   })
                 }>
                 <Tooltip title="View job details">
-                  <Icon
+                  <Ionicons
                     name="eye"
                     size={20}
                     onPress={() =>
@@ -53,11 +56,12 @@ const QuatationCard = ({
                         jobId: jobId,
                       })
                     }
+                    style={{color: COLOR_PRIMARY}}
                   />
                 </Tooltip>
               </TouchableOpacity>
               <View>
-                <StatusTag type={get(quote, 'status.name')} />
+                <StatusTag value={get(quote, 'status.value')} name={get(quote, 'status.name')} />
               </View>
             </View>
           </View>

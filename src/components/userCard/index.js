@@ -22,7 +22,7 @@ export const Action = ({title, extraClass, onClick}) => {
   );
 };
 
-const UserCard = ({user, onRefresh,index}) => {
+const UserCard = ({user, onRefresh, index}) => {
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
     message: '',
@@ -63,7 +63,9 @@ const UserCard = ({user, onRefresh,index}) => {
           </View>
           <View className="basis-10/12 ">
             <View className="flex-row justify-between">
-              <Text className="text-xl text-tertiary">{truncateText(get(user, 'name'),26)}</Text>
+              <Text className="text-xl text-tertiary">
+                {truncateText(get(user, 'name'), 26)}
+              </Text>
               <FeatherIcon
                 name="eye"
                 size={18}
@@ -83,7 +85,10 @@ const UserCard = ({user, onRefresh,index}) => {
         <View className="basis-1/4 h-full flex-row space-x-2 items-center p-2 justify-between">
           {getUserTag(user)}
           <View className="justify-center items-center h-full">
-            <StatusTag type={get(user, 'status.name')} />
+            <StatusTag
+              value={get(user, 'status.value')}
+              name={get(user, 'status.name')}
+            />
           </View>
         </View>
       </View>

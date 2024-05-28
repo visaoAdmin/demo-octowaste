@@ -8,6 +8,7 @@ import {
   ADD_JOB_SCREEN,
   JOB_DETAILS_SCREEN,
   JOB_SCHEDULE_SCREEN,
+  HELP_AND_SUPPORT_SCREEN
 } from '../constants/routes';
 import BusinessProfileScreen from '../screens/businessProfileScreen';
 import PasswordScreen from '../screens/changePasswordScreen';
@@ -16,6 +17,7 @@ import AddJobScreen from '../screens/addJobScreen';
 import JobDetailsScreen from '../screens/jobDetailsScreen';
 import AdminTabs from './AdminTabs';
 import JobScheduleScreen from '../screens/jobScheduleScreen';
+import HelpAndSupportScreen from '../screens/helpAndSupportScreen';
 
 const AdminNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -30,6 +32,7 @@ const AdminNavigator = () => {
         component={BusinessProfileScreen}
       />
       <Stack.Screen name={CHANGE_PASSWORD_SCREEN} component={PasswordScreen} />
+      <Stack.Screen name={HELP_AND_SUPPORT_SCREEN} component={HelpAndSupportScreen} />
       <Stack.Screen name={NOTIFICATION_SCREEN} component={NotificationScreen} />
       <Stack.Screen name={ADD_JOB_SCREEN} component={AddJobScreen} />
       <Stack.Screen name={JOB_DETAILS_SCREEN} component={JobDetailsScreen} />

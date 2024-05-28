@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useDispatch} from 'react-redux';
-import {View, Text} from 'react-native';
+import {View, Text, SafeAreaView} from 'react-native';
 import {Avatar} from 'react-native-paper';
 import MaterialIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import OctIcon from 'react-native-vector-icons/Octicons';
@@ -56,7 +56,8 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
   };
 
   return (
-    <>
+    <SafeAreaView>
+    <View className=" pb-5">
       <Loader loading={loading} />
       <View className="flex-row">
         <View className=" basis-1/4 items-center">
@@ -164,7 +165,8 @@ const UserDetails = ({user, toggleModal, onRefresh}) => {
           </Text>
         </ConfirmationModal>
       )}
-    </>
+    </View>
+    </SafeAreaView>
   );
 };
 

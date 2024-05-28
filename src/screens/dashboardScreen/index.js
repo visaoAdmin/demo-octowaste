@@ -5,6 +5,7 @@ import get from 'lodash/get';
 import moment from 'moment';
 import {Badge} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
+import Popover from 'react-native-popover-view';
 
 import DateRangePicker from '../../common/dateRangePicker';
 import OvalIcon from '../../../assets/icons/common/oval.svg';
@@ -21,13 +22,34 @@ import {
 import {fetchDashBoardStats} from '../../redux/actions/authAction';
 import {getStatusArr} from '../../utilities/dashboard';
 import {getFontSize} from '../../utilities/helpers';
+import EntypoIcon from 'react-native-vector-icons/Entypo';
+import {COLOR_PRIMARY} from '../../styles/style-constants';
 
-const StatsCard = ({icon, title, value, prefix, onClickCard}) => {
+const StatsCard = ({icon, title, value, prefix, onClickCard, infoText}) => {
   return (
     <TouchableOpacity
       onPress={onClickCard}
       className="flex-1 rounded bg-selectedprimary ml-2 mr-2 p-2 justify-around">
-      {icon ? icon : <InfoIcon />}
+      <View className="flex flex-row justify-between">
+        {icon ? icon : <InfoIcon />}
+        <Popover
+          from={(sourceRef, showPopover) => (
+            <TouchableOpacity
+              className=" pl-4 pb-4 "
+              onPress={showPopover}>
+              <EntypoIcon
+                name={'info-with-circle'}
+                size={20}
+                style={{color: COLOR_PRIMARY}}
+              />
+            </TouchableOpacity>
+          )}>
+          <View className="p-2">
+            <Text className="text-base text-black">{infoText}</Text>
+          </View>
+        </Popover>
+      </View>
+
       <Text
         className={`${getFontSize(value)}	text-label font-bold text-ellipsis`}
         numberOfLines={2}>
@@ -165,6 +187,7 @@ const DashboardScreen = ({navigation}) => {
                 get(statsArr, `0.filter`),
               )
             }
+            infoText={get(statsArr, `0.infoText`)}
           />
           <StatsCard
             icon={get(statsArr, `1.icon`)}
@@ -177,6 +200,7 @@ const DashboardScreen = ({navigation}) => {
                 get(statsArr, `1.filter`),
               )
             }
+            infoText={get(statsArr, `1.infoText`)}
           />
         </View>
         <View className="flex flex-row basis-3/12 p-3">
@@ -191,6 +215,7 @@ const DashboardScreen = ({navigation}) => {
                 get(statsArr, `2.filter`),
               )
             }
+            infoText={get(statsArr, `2.infoText`)}
           />
           <StatsCard
             icon={get(statsArr, `3.icon`)}
@@ -203,6 +228,7 @@ const DashboardScreen = ({navigation}) => {
                 get(statsArr, `3.filter`),
               )
             }
+            infoText={get(statsArr, `3.infoText`)}
           />
         </View>
       </View>

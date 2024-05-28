@@ -8,6 +8,7 @@ import find from 'lodash/find';
 import map from 'lodash/map';
 import pullAt from 'lodash/pullAt';
 import some from 'lodash/some'
+import capitalize from 'lodash/capitalize'
 
 import InputPrimary from '../../../../common/inputPrimary';
 import ButtonPrimary from '../../../../common/buttonPrimary';
@@ -163,7 +164,7 @@ const AddItem = ({
                 disabled: isDisabled,
                 value: get(formValues, `${get(fields, 'name')}.value`, null),
                 onChangeText: text => {
-                  onSelectDropDownValue(text, get(fields, 'name'));
+                  onSelectDropDownValue(capitalize(text), get(fields, 'name'));
                 },
               }}
             />
@@ -195,13 +196,13 @@ const AddItem = ({
           required={true}
           edit={!isDisabled}
           Props={{
+            returnKeyType: 'done',
             placeholder: 'Quantity of items',
             keyboardType: 'numeric',
             value: get(formValues, 'quantity.value', '').toString(),
             onChangeText: text => {
               handleInput(text, 'quantity');
             },
-            returnKeyType: 'next',
             onSubmitEditing: () => get(focusRef, 'weightRef').current.focus(),
           }}
         />
@@ -225,6 +226,7 @@ const AddItem = ({
                   });
                   setFormValues({...formValues});
                 }}
+                isDisabled={isDisabled}
               />
           </View>
         </View>
@@ -239,7 +241,7 @@ const AddItem = ({
             onChangeText: text => {
                handleInput(text, 'weight');
             },
-            returnKeyType: 'next',
+            returnKeyType: 'done',
             onSubmitEditing: () => get(focusRef, 'widthRef').current.focus(),
             ref: get(focusRef, 'weightRef'),
           }}
@@ -267,6 +269,7 @@ const AddItem = ({
                       });
                       setFormValues({...formValues});
                     }}
+                    isDisabled={isDisabled}
                   />
               </View>
             </View>
@@ -291,7 +294,7 @@ const AddItem = ({
                       });
                       handleInput(text, 'width');
                     },
-                    returnKeyType: 'next',
+                    returnKeyType: 'done',
                     onSubmitEditing: () =>
                       get(formValues, 'dimension.show') &&
                       get(focusRef, 'lengthRef').current.focus(),
@@ -317,7 +320,7 @@ const AddItem = ({
                       });
                       handleInput(text, 'length');
                     },
-                    returnKeyType: 'next',
+                    returnKeyType: 'done',
                     onSubmitEditing: () =>
                       get(formValues, 'dimension.show') &&
                       get(focusRef, 'heightRef').current.focus(),
@@ -343,7 +346,7 @@ const AddItem = ({
                       });
                       handleInput(text, 'height');
                     },
-                    returnKeyType: 'next',
+                    returnKeyType: 'done',
                     onSubmitEditing: () =>
                       get(formValues, 'serial_number.show') &&
                       get(focusRef, 'serialRef').current.focus(),

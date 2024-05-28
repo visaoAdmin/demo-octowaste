@@ -164,7 +164,7 @@ const JobDetailsScreen = props => {
         </View>
       </TouchableOpacity>
       {apiCalled && (
-        <View>
+        <>
           {!get(jobDetails, 'data.action.view_details') ? (
             <EmptyComponent
               text="This job has already taken by someone"
@@ -293,7 +293,7 @@ const JobDetailsScreen = props => {
               )}
             </>
           )}
-        </View>
+        </>
       )}
     </View>
   );

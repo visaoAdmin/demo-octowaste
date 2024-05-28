@@ -43,6 +43,7 @@
     "react-native-otp-textinput": "^1.1.5",
     "react-native-paper": "^5.12.3",
     "react-native-paper-dropdown": "^1.0.7",
+    "react-native-popover-view": "^5.1.8",
     "react-native-reanimated": "^3.11.0",
     "react-native-safe-area-context": "^4.9.0",
     "react-native-screens": "^3.29.0",

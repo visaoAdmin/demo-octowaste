@@ -38,6 +38,7 @@ const RejectJob = ({
     dispatch(rejectJob(payload))
       .then(() => {
         showMessage(JOB_REJECTED_SUCCESS);
+        toggleRejectOverlay()
         toggleActionModal(
           true,
           'Job Rejected',
