@@ -60,7 +60,7 @@ const seekerArr = [
       state: 'past',
     },
     icon: <CheckCircle />,
-    infoText : "Total number of jobs that the you has successfully completed by recyclers"
+    infoText : "Total number of jobs that were successfully completed by recyclers"
   },
   {
     label: 'Spending',
@@ -71,7 +71,7 @@ const seekerArr = [
       state: 'past',
     },
     icon: <Wallet />,
-    infoText : "Total amount of money you has spent on jobs"
+    infoText : "Total amount of money you have spent on jobs"
   },
 
   {
@@ -83,7 +83,7 @@ const seekerArr = [
       state: undefined,
     },
     icon: <FileBlank />,
-    infoText : "Total number of jobs you has created"
+    infoText : "Total number of jobs you have created"
   },
   {
     label: 'Incomplete Jobs',

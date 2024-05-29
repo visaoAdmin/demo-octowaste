@@ -39,7 +39,7 @@ const JobScheduleScreen = props => {
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const [jobs, setJobs] = useState({
     data: [],
-    pagination: {per_page: 3, current_page: 1},
+    pagination: {per_page: 20, current_page: 1},
     date: moment().format('YYYY-MM-DD'),
   });
 

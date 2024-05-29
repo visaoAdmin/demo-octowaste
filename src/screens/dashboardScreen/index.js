@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {View, Text, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
+import round from 'lodash/round'
 import moment from 'moment';
 import {Badge} from 'react-native-paper';
 import {useIsFocused} from '@react-navigation/native';
@@ -193,7 +194,7 @@ const DashboardScreen = ({navigation}) => {
             icon={get(statsArr, `1.icon`)}
             title={get(statsArr, `1.label`)}
             prefix={get(statsArr, `1.prefix`)}
-            value={get(statistics, `data.${get(statsArr, `1.key`)}`)}
+            value={round(get(statistics, `data.${get(statsArr, `1.key`)}`),2)}
             onClickCard={() =>
               onClickCard(
                 get(statsArr, `1.redirect`),

@@ -144,7 +144,7 @@ const ProfileScreen = ({navigation}) => {
       <View className="justify-center items-center ">
         <View className="w-30">
           <ButtonPrimary
-            title="logout"
+            title="Logout"
             type="secondary"
             textStyle={styles.buttonText}
             onClick={onLogout}
