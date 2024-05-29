@@ -5,8 +5,41 @@ import OvalIcon from '../../../assets/icons/common/oval.svg';
 import {StatusTag} from '../../common/statustags';
 import {getJobCardFooter} from '../../utilities/jobs';
 
-const JobCard = ({job, actions, role,index}) => {
+const JobCard = ({job, actions, role, index}) => {
   const footer = getJobCardFooter(role, job);
+  let textColor = 'text-primary';
+  let bgColor = 'bg-selectedprimary';
+  let paymentText = 'Job price';
+  if (
+    get(job, 'action.can_show_payment_status') &&
+    get(job, 'is_payment_done')
+  ) {
+    textColor = 'text-[#1677ff]';
+    bgColor = 'bg-[#bae0ff]';
+    paymentText = 'Payment Done';
+  }
+  if (
+    get(job, 'action.can_show_payment_status') &&
+    !get(job, 'is_payment_done')
+  ) {
+    textColor = 'text-[#cf1322]';
+    bgColor = 'bg-[#fcc6c3]';
+    paymentText = 'Payment Failed';
+  }
+
+  const getStatusName = val => {
+    switch (val) {
+      case 0:
+        return 'Pending';
+      case 3:
+        return 'Completed';
+      case 1:
+        return 'Accepted';
+      case 2:
+        return 'In Progress';
+    }
+  };
+
   return (
     <View
       className={`border border-selectedprimary rounded-lg mt-2.5 mb-2.5 flex flex-col`}>
@@ -18,8 +51,11 @@ const JobCard = ({job, actions, role,index}) => {
             {get(job, 'pickup_date_formatted')}
           </Text>
         </View>
-        <View className=" items-end px-2 ">
-          <StatusTag type={get(job, 'status.name')} />
+        <View className=" items-end px-2 flex flex-row ">
+          <StatusTag
+            value={get(job, 'status.value')}
+            name={getStatusName(get(job, 'status.value'))}
+          />
         </View>
       </View>
 
@@ -55,11 +91,20 @@ const JobCard = ({job, actions, role,index}) => {
           )}
         </View>
 
-        <View className="basis-1/2 bg-selectedprimary justify-center items-center rounded-lg m-3 ">
-          <Text className="text-base font-semibold text-label" adjustsFontSizeToFit={true} numberOfLines={1}>
+        <View
+          className={`basis-1/2 ${bgColor} justify-center items-center rounded-lg m-3 relative `}
+          style={{opacity: 0.8}}>
+          <Text
+            className={`text-base font-semibold text-label ${textColor}`}
+            adjustsFontSizeToFit={true}
+            numberOfLines={1}>
             ${get(job, 'price')}
           </Text>
-          <Text className="text-xs font-normal text-primary">Job price</Text>
+          <Text className={`text-xs font-normal ${textColor} `}>
+            {paymentText}
+          </Text>
+
+          <View className="flex  top-1 "></View>
         </View>
       </View>
 

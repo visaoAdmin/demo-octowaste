@@ -9,7 +9,8 @@ import {
   NOTIFICATION_SCREEN,
   ADD_JOB_SCREEN,
   PAYMENTS,
-  QUATATION_SCREEN
+  QUATATION_SCREEN,
+  HELP_AND_SUPPORT_SCREEN
 } from '../constants/routes';
 import MyTabs from './BottomNavigator';
 import PaymentNavigator from './PaymentNavigator';
@@ -20,6 +21,7 @@ import NotificationScreen from '../screens/notificationScreen';
 import AddJobScreen from '../screens/addJobScreen';
 import JobDetailsScreen from '../screens/jobDetailsScreen';
 import QuatationScreen from '../screens/QuatationScreen';
+import HelpAndSupportScreen from '../screens/helpAndSupportScreen';
 
 const OnBoardkNavigator = () => {
   const Stack = createNativeStackNavigator();
@@ -34,6 +36,7 @@ const OnBoardkNavigator = () => {
         component={BusinessProfileScreen}
       />
       <Stack.Screen name={CHANGE_PASSWORD_SCREEN} component={PasswordScreen} />
+      <Stack.Screen name={HELP_AND_SUPPORT_SCREEN} component={HelpAndSupportScreen} />
       <Stack.Screen name={PAYMENTS} component={PaymentNavigator} />
       <Stack.Screen name={NOTIFICATION_SCREEN} component={NotificationScreen} />
       <Stack.Screen name={ADD_JOB_SCREEN} component={AddJobScreen} />

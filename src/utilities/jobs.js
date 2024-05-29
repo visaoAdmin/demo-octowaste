@@ -216,15 +216,15 @@ export const jobFilters = [
     value: undefined,
   },
   {
-    name: 'Upcoming',
+    name: 'Pending Jobs',
     value: 'upcoming',
   },
   {
-    name: 'Past',
+    name: 'Completed Jobs',
     value: 'past',
   },
   {
-    name: 'Unfinished',
+    name: 'Incomplete',
     value: 'unfinished',
   },
 ];
@@ -239,11 +239,11 @@ export const recyclerJobFilters = [
     value: 0,
   },
   {
-    name: 'Applied',
+    name: 'Accepted',
     value: 1,
   },
   {
-    name: 'Started',
+    name: 'In Progress',
     value: 2,
   },
   {

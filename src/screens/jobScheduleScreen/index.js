@@ -39,7 +39,7 @@ const JobScheduleScreen = props => {
   const role = useSelector(state => get(state, 'user.user.role.value'));
   const [jobs, setJobs] = useState({
     data: [],
-    pagination: {per_page: 3, current_page: 1},
+    pagination: {per_page: 20, current_page: 1},
     date: moment().format('YYYY-MM-DD'),
   });
 
@@ -63,15 +63,15 @@ const JobScheduleScreen = props => {
       limit: get(jobs, 'pagination.per_page'),
       pickup_date: date,
     };
-
     setLoading(true);
     dispatch(getJobs(params))
       .then(result => {
+        const updatedData =
+          page === 1
+            ? [...get(result, 'data')]
+            : [...get(jobs, 'data', []), ...get(result, 'data')];
         assign(jobs, {
-          data:
-            page === 1
-              ? [...get(result, 'data')]
-              : [...get(jobs, 'data', []), ...get(result, 'data')],
+          data: updatedData,
           pagination: get(result, 'meta.pagination'),
           date: date,
         });
@@ -114,15 +114,18 @@ const JobScheduleScreen = props => {
 
   const onChangeDate = val => {
     setInitialLoader(true);
-    fetchJobs(1, val), true;
+    assign(jobs, {
+      data: [],
+    });
+    fetchJobs(1, val);
   };
 
-  const onRefresh = useCallback(() => {
+  const onRefresh =() => {
     assign(jobs, {
       data: [],
     });
     fetchJobs(1, get(jobs, 'date'));
-  }, [get(jobs, 'date')]);
+  };
 
   useEffect(() => {
     if (isFocused) {
@@ -154,6 +157,7 @@ const JobScheduleScreen = props => {
               }
               renderItem={({item, index}) => (
                 <JobCard
+                  key={get(item, 'id')}
                   job={item}
                   index={index}
                   navigation={props.navigation}
@@ -211,7 +215,9 @@ const JobScheduleScreen = props => {
           navigation={props.navigation}
           jobId={get(quatationModal, 'data.id')}
           edit={false}
-          onSuccess={() => {fetchJobs(1, get(jobs, 'date'))}}
+          onSuccess={() => {
+            fetchJobs(1, get(jobs, 'date'));
+          }}
         />
       )}
     </>

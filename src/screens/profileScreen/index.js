@@ -11,6 +11,7 @@ import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
 import LockIcon from '../../../assets/common/lock.svg';
+import CreditCardIcon from '../../../assets/common/creditCard1.svg';
 import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
@@ -22,6 +23,7 @@ import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
   PAYMENTS,
+  HELP_AND_SUPPORT_SCREEN
 } from '../../constants/routes';
 
 import styles from './styles';
@@ -41,7 +43,7 @@ const buttons = (navigation, isSeeker) => {
   if (isSeeker) {
     navigationLinks.push({
       text: 'Payment Settings',
-      icon: <LockIcon width={35} height={35} />,
+      icon: <CreditCardIcon width={35} height={35} />,
       redirect: () => navigation.navigate(PAYMENTS),
     });
   }
@@ -54,7 +56,7 @@ const buttons = (navigation, isSeeker) => {
     {
       text: 'Help & Support',
       icon: <HelpIcon width={35} height={35} />,
-      redirect: () => {},
+      redirect: () => navigation.navigate(HELP_AND_SUPPORT_SCREEN),
     },
   );
   return navigationLinks;
@@ -142,7 +144,7 @@ const ProfileScreen = ({navigation}) => {
       <View className="justify-center items-center ">
         <View className="w-30">
           <ButtonPrimary
-            title="logout"
+            title="Logout"
             type="secondary"
             textStyle={styles.buttonText}
             onClick={onLogout}

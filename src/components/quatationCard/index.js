@@ -1,10 +1,12 @@
 import {View, Text, TouchableOpacity} from 'react-native';
-import {Tooltip} from 'react-native-paper';
 import get from 'lodash/get';
 import {StatusTag} from '../../common/statustags';
 import QuatationActions from '../quatationActions';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Popover from 'react-native-popover-view';
 import {JOB_DETAILS_SCREEN} from '../../constants/routes';
+import {COLOR_PRIMARY} from '../../styles/style-constants';
 
 const QuatationCard = ({
   quote,
@@ -32,8 +34,9 @@ const QuatationCard = ({
               {!isSeeker && get(quote, 'status.value') === 0 && (
                 <Icon
                   name="edit"
-                  size={20}
+                  size={17}
                   onPress={() => toggleQuatationModal(quote, true)}
+                  style={{color: COLOR_PRIMARY}}
                 />
               )}
             </View>
@@ -44,20 +47,35 @@ const QuatationCard = ({
                     jobId: jobId,
                   })
                 }>
-                <Tooltip title="View job details">
-                  <Icon
-                    name="eye"
-                    size={20}
-                    onPress={() =>
-                      navigation.navigate(JOB_DETAILS_SCREEN, {
-                        jobId: jobId,
-                      })
-                    }
-                  />
-                </Tooltip>
+                <Popover
+                  from={(sourceRef, showPopover) => (
+                    <TouchableOpacity
+                      className=" pl-4 "
+                      onLongPress={showPopover}
+                      onPress={() =>
+                        navigation.navigate(JOB_DETAILS_SCREEN, {
+                          jobId: jobId,
+                        })
+                      }>
+                      <Ionicons
+                        name="eye"
+                        size={20}
+                        style={{color: COLOR_PRIMARY}}
+                      />
+                    </TouchableOpacity>
+                  )}>
+                  <View className="p-2">
+                    <Text className="text-base text-black">
+                      View job details
+                    </Text>
+                  </View>
+                </Popover>
               </TouchableOpacity>
               <View>
-                <StatusTag type={get(quote, 'status.name')} />
+                <StatusTag
+                  value={get(quote, 'status.value')}
+                  name={get(quote, 'status.name')}
+                />
               </View>
             </View>
           </View>

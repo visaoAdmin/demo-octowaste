@@ -2,38 +2,36 @@ import {View, Text} from 'react-native';
 import styles from './styles';
 import get from 'lodash/get';
 
-export const StatusTag = ({type}) => {
+export const StatusTag = ({value,name}) => {
   let bgColor = '';
   let borderColor = '';
   let textColor = '';
-  switch (type) {
-    case 'Approved':
-    case 'Accepted':
-    case 'Applied':
+  switch (value) {
+    case 1:
       textColor = '#08979c';
       borderColor = '#87e8de';
       bgColor = '#e6fffb';
       break;
 
-    case 'Pending':
+    case 0:
       textColor = '#d48806';
       borderColor = '#ffe58f';
       bgColor = '#fffbe6';
       break;
 
-    case 'Started':
+    case 2:
       textColor = '#7cb305';
       borderColor = '#eaff8f';
       bgColor = '#fcffe6';
       break;
-      
-    case 'Completed':
+
+    case 3:
       textColor = '#389e0d';
       borderColor = '#b7eb8f';
       bgColor = '#f6ffed';
       break;
 
-    case 'Rejected':
+    case -1:
       textColor = '#d4380d';
       borderColor = '#ffbb96';
       bgColor = '#fff2e8';
@@ -55,7 +53,7 @@ export const StatusTag = ({type}) => {
             color: textColor,
           },
         ]}>
-        {type}
+        {name}
       </Text>
     </View>
   );

@@ -8,6 +8,8 @@ import map from 'lodash/map';
 import isNull from 'lodash/isNull';
 import isUndefined from 'lodash/isUndefined';
 import isEmpty from 'lodash/isEmpty';
+import flatten from 'lodash/flatten';
+import includes from 'lodash/includes';
 
 import VisaIcon from '../../assets/icons/payment/visa.svg';
 import MastercardIcon from '../../assets/icons/payment/mastercard.svg';
@@ -73,6 +75,10 @@ export const extractAddress = place => {
     return address;
   }
 
+  const allTypes = flatten(
+    map(place.address_components, component => get(component, 'types')),
+  );
+
   place.address_components.forEach(component => {
     const types = get(component, 'types');
     const value = get(component, 'long_name');
@@ -92,10 +98,14 @@ export const extractAddress = place => {
         ? `${address.address_1}, ${value}`
         : value;
     }
-    if (types.includes('route')) {
+
+    if (includes(allTypes, 'sublocality') && types.includes('route')) {
       address.address_1 = address.address_1
         ? `${address.address_1},${value}`
         : value;
+    }
+
+    if (!includes(allTypes, 'sublocality') && types.includes('route')) {
       address.address_2 = address.address_2
         ? `${address.address_2},${value}`
         : value;
