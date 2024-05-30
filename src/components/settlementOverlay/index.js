@@ -9,6 +9,7 @@ import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import Loader from '../../common/Loader';
 import JobValidator from '../../utilities/validators/jobsValidator';
+import ConfirmationModal from '../../common/confirmationModal';
 
 const SettlementOverlay = ({
   settlementModal,
@@ -28,7 +29,22 @@ const SettlementOverlay = ({
       errorMessage: null,
     },
   });
-  const checlvalidation = () => {
+
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: 'Are you sure you want to settle ?',
+    onOk: () => {},
+  });
+
+  const toggleConfirmationModal = onOk => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+      onOk,
+    });
+    setConfirmationModal({...confirmationModal});
+  };
+
+  const checkvalidation = () => {
     let payload = {};
     map(formValues, (obj, key) =>
       assign(payload, {
@@ -52,10 +68,7 @@ const SettlementOverlay = ({
     }
 
     const jobPrice = get(job, 'price');
-    const totalAmount =
-      parseFloat(get(formValues, 'settled_amount.value')) +
-      parseFloat(get(formValues, 'commission.value'));
-    if (totalAmount !== jobPrice) {
+    if (parseFloat(get(formValues, 'commission.value')) > jobPrice) {
       assign(get(formValues, 'commission'), {
         errorMessage: `Settled Amount and commission sum do not match the job price ($${get(
           job,
@@ -64,19 +77,28 @@ const SettlementOverlay = ({
       });
       setFormValues({...formValues});
     } else {
-      onSettledAmount(payload);
+      toggleConfirmationModal(() => {
+        onSettledAmount(payload);
+        toggleConfirmationModal();
+      });
     }
   };
+
   const handleInput = (value, key) => {
-    const obj = {};
-    assign(obj, {
-      value,
-      errorMessage: null,
+    const val = parseFloat(value);
+    const jobPrice = parseFloat(get(job, 'price'));
+    assign(formValues, {
+      settled_amount: {value: jobPrice - val, errorMessage: null},
+      commission: {
+        value: val,
+        errorMessage:
+          val < jobPrice ? null : "Commision can't be more than job price",
+      },
     });
-    formValues[`${key}`] = obj;
 
     setFormValues({...formValues});
   };
+
   return (
     <Overlay
       visible={get(settlementModal, 'visible')}
@@ -88,7 +110,7 @@ const SettlementOverlay = ({
             type="primary"
             extraProps={{className: 'w-full'}}
             onClick={() => {
-              checlvalidation();
+              checkvalidation();
             }}
           />
         ) : (
@@ -106,25 +128,21 @@ const SettlementOverlay = ({
       {isView ? (
         <View className="flex flex-col py-3">
           <View className="flex flex-row justify-between">
-            <Text className="text-[#728197] text-xl font-semibold ">Price</Text>
-            <Text className="text-[#728197] text-xl font-semibold ">
+            <Text className="text-[#728197] text-xl font-medium ">Price</Text>
+            <Text className="text-[#728197] text-xl font-medium ">
               ${get(job, 'price')}
             </Text>
           </View>
           <View className="w-full h-[1px] bg-[#728197] mt-3 opacity-60" />
           <View className="flex flex-row justify-between mt-3">
-            <Text className="text-[#728197] text-lg font-medium">
-              Settlement Amount
-            </Text>
-            <Text className="text-[#728197] text-lg font-medium">
+            <Text className="text-[#728197] text-lg ">Settlement Amount</Text>
+            <Text className="text-[#728197] text-lg ">
               ${get(job, 'settled_amount')}
             </Text>
           </View>
           <View className="flex flex-row justify-between mt-3">
-            <Text className="text-[#728197] text-lg font-medium">
-              Commission
-            </Text>
-            <Text className="text-[#728197] text-lg font-medium">
+            <Text className="text-[#728197] text-lg ">Commission</Text>
+            <Text className="text-[#728197] text-lg ">
               ${get(job, 'commission')}
             </Text>
           </View>
@@ -134,37 +152,46 @@ const SettlementOverlay = ({
           <Loader loading={loading} />
           <View className="mb-3">
             <Text className="mb-4 text-base	font-normal text-textprimary">
-              Setttled Amount
-            </Text>
-            <InputPrimary
-              label={'Settled Amount'}
-              errorMessage={get(formValues, 'settled_amount.errorMessage')}
-              required={true}
-              Props={{
-                keyboardType: 'numeric',
-                placeholder: 'Enter Price (in AUD)',
-                value: get(formValues, 'settled_amount.value') || null,
-                onChangeText: text => {
-                  handleInput(text, 'settled_amount');
-                },
-              }}
-            />
-          </View>
-          <View className="mb-3">
-            <Text className="mb-4 text-base	font-normal text-textprimary">
               Commission
             </Text>
             <InputPrimary
               label={'Commission'}
               errorMessage={get(formValues, 'commission.errorMessage')}
               Props={{
-                value: get(formValues, 'commission.value') || null,
+                placeholder: 'Commission',
+                value: String(get(formValues, 'commission.value', '')) || null,
                 onChangeText: text => {
                   handleInput(text, 'commission');
                 },
               }}
             />
           </View>
+          <View className="mb-3">
+            <Text className="mb-4 text-base	font-normal text-textprimary">
+              Setttled Amount
+            </Text>
+            <InputPrimary
+              label={'Settled Amount'}
+              errorMessage={get(formValues, 'settled_amount.errorMessage')}
+              required={true}
+              edit={false}
+              Props={{
+                keyboardType: 'numeric',
+                // placeholder: 'Enter Price (in AUD)',
+                value: String(get(formValues, 'settled_amount.value', '')),
+              }}
+            />
+          </View>
+          {get(confirmationModal, 'visible') && (
+            <ConfirmationModal
+              cancelHanlder={toggleConfirmationModal}
+              closeHandler={toggleConfirmationModal}
+              isVisible={confirmationModal}
+              onPressOk={get(confirmationModal, 'onOk')}
+              footerShow>
+              <Text>{get(confirmationModal, 'message')}</Text>
+            </ConfirmationModal>
+          )}
         </>
       )}
     </Overlay>

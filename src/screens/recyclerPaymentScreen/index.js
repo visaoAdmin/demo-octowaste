@@ -19,6 +19,7 @@ import Config from 'react-native-config';
 import {UPDATE_BANK_DETAILS} from '../../constants/messages';
 import {fetchBankDetails} from '../../redux/actions/paymentAction';
 import Loader from '../../common/Loader';
+import { getUserProfile } from '../../redux/actions/userAction';
 
 const PaymentFailed = ({setIsAddAccountFailed}) => {
   return (
@@ -59,9 +60,9 @@ const RecyclerPaymentScreen = ({navigation}) => {
 
   const handleStateChange = title => {
     const titleArray = title ? title.split('|') : [];
-
     if (get(titleArray, '0') === 'success') {
       toggleBankForm();
+      getBankDetails()
       showMessage(UPDATE_BANK_DETAILS);
     }
     if (get(titleArray, '0') === 'cancel') {
@@ -70,11 +71,24 @@ const RecyclerPaymentScreen = ({navigation}) => {
     }
   };
 
+    const onSuccess = () => {
+      setLoading(true);
+      dispatch(getUserProfile())
+        .then(() => {
+          setLoading(false);
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+    };
+  
+
   const getBankDetails = () => {
     setLoading(true);
     dispatch(fetchBankDetails())
       .then(res => {
         setBankDetails(res);
+        onSuccess()
         setLoading(false);
       })
       .catch(() => {
@@ -143,15 +157,15 @@ const RecyclerPaymentScreen = ({navigation}) => {
                       {get(bankDetails, 'bank_name')}
                     </Text>
                   </View>
-                  <View className="border border-[#545969] w-fit rounded-lg p-1 px-4 bg-[#e4ecec]">
+                  <View className="border border-[#B2BEB5] w-fit rounded-md p-1 px-4 bg-[#e4ecec]">
                     <Text className="text-black font-bold">
                       {toUpper(get(bankDetails, 'currency'))}
                     </Text>
                   </View>
                 </View>
-                <View className="flex flex-row space-x-5">
+                <View className="flex flex-row space-x-5 items-center">
                   <View>
-                    <Text className="text-sm text-black">
+                    <Text className="text-sm text-[#808080] font-bold ">
                       {get(bankDetails, 'routing_number')}
                     </Text>
                   </View>
@@ -161,10 +175,10 @@ const RecyclerPaymentScreen = ({navigation}) => {
                         className="mt-5"
                         name="dots-three-horizontal"
                         size={20}
-                        onPress={() => setIsAddAccountFailed(false)}
+                        color={'#808080'}
                       />
                     </View>
-                    <Text className="text-sm text-black">
+                    <Text className="text-sm text-[#808080] font-bold">
                       {get(bankDetails, 'last4')}
                     </Text>
                   </View>
@@ -225,9 +239,6 @@ const RecyclerPaymentScreen = ({navigation}) => {
                 onMessage={event => {
                   handleStateChange(event.nativeEvent.data);
                 }}
-                //                 allowFileAccess={true}
-                //  scalesPageToFit={true}
-                //  originWhitelist={['*']}
               />
             </SafeAreaView>
           </Modal>
