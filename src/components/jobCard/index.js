@@ -32,7 +32,7 @@ const JobCard = ({job, actions, role, index}) => {
       case 0:
         return 'Pending';
       case 3:
-        return 'Completed';
+        return get(job,'is_settled') ? "Settled" : 'Completed';
       case 1:
         return 'Accepted';
       case 2:
@@ -54,7 +54,7 @@ const JobCard = ({job, actions, role, index}) => {
         <View className=" items-end px-2 flex flex-row ">
           <StatusTag
             value={get(job, 'status.value')}
-            name={getStatusName(get(job, 'status.value'))}
+            name={getStatusName( get(job, 'status.value'))}
           />
         </View>
       </View>

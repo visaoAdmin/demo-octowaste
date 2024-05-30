@@ -16,7 +16,11 @@ import JobComment from '../../components/jobDetails/jobComment';
 import RejectJob from '../../components/jobDetails/rejectJob';
 import {EmptyComponent} from '../../components/basic';
 
-import {HOME_SCREEN} from '../../constants/routes';
+import {
+  HOME_SCREEN,
+  RECYCLER_PAYMENT_SCREEN,
+  PROFILE_SCREEN,
+} from '../../constants/routes';
 import Loader from '../../common/Loader';
 import {showMessage} from '../../utilities/helpers';
 import {getJobsDetails, applyJob} from '../../redux/actions/jobAction';
@@ -227,10 +231,12 @@ const JobDetailsScreen = props => {
                         title={'Accept'}
                         type="primary"
                         onClick={() =>
-                          toggleConfirmationModal(
-                            'Are you sure you want to accept ?',
-                            onAcceptJob,
-                          )
+                          !get(user, 'connected_account')
+                            ? navigation.navigate(RECYCLER_PAYMENT_SCREEN)
+                            : toggleConfirmationModal(
+                                'Are you sure you want to accept ?',
+                                onAcceptJob,
+                              )
                         }
                       />
                     </View>

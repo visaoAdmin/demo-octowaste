@@ -11,6 +11,7 @@ import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
 import LockIcon from '../../../assets/common/lock.svg';
+import BankIcon from '../../../assets/common/bank.svg';
 import CreditCardIcon from '../../../assets/common/creditCard1.svg';
 import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
@@ -23,11 +24,12 @@ import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
   PAYMENTS,
-  HELP_AND_SUPPORT_SCREEN
+  HELP_AND_SUPPORT_SCREEN,
+  RECYCLER_PAYMENT_SCREEN
 } from '../../constants/routes';
 
 import styles from './styles';
-const buttons = (navigation, isSeeker) => {
+const buttons = (navigation, isSeeker,isRecycler) => {
   const navigationLinks = [
     {
       text: 'Business Profile',
@@ -45,6 +47,13 @@ const buttons = (navigation, isSeeker) => {
       text: 'Payment Settings',
       icon: <CreditCardIcon width={35} height={35} />,
       redirect: () => navigation.navigate(PAYMENTS),
+    });
+  }
+  if (isRecycler) {
+    navigationLinks.push({
+      text: 'Business payment',
+      icon: <BankIcon width={35} height={35} />,
+      redirect: () => navigation.navigate(RECYCLER_PAYMENT_SCREEN),
     });
   }
   navigationLinks.push(
@@ -82,6 +91,8 @@ const ProfileScreen = ({navigation}) => {
   const user = useSelector(state => get(state, 'user.user'));
   const fcm = useSelector(state => get(state, 'user.fcm_id'));
   const isSeeker = get(user, 'role.value') === 2;
+  const isRecycler = get(user, 'role.value') === 3;
+
 
   const onLogout = () => {
     if (fcm) {
@@ -133,7 +144,7 @@ const ProfileScreen = ({navigation}) => {
         </View>
       </View>
       <View className="basis-7/12 pt-6">
-        {map(buttons(navigation, isSeeker), button => (
+        {map(buttons(navigation, isSeeker,isRecycler), button => (
           <ProfileButtons
             icon={get(button, 'icon')}
             text={get(button, 'text')}

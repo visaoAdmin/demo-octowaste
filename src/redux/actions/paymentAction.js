@@ -3,6 +3,8 @@ import {
   PAYMENT_CONFIG,
   SETUP_PAYMENT_INTENT,
   PAYMENT_METHODS,
+  STRIPE_BANK_ACCOUNT,
+  PAYMENT_SETTLEMENT,
 } from '../../constants/apis';
 
 export const fetchPaymentConfig =
@@ -70,4 +72,28 @@ export const detachPaymentMethods =
       });
   };
 
+export const fetchBankDetails =
+  () =>
+  (dispatch, getState, {api}) => {
+    return api
+      .get(STRIPE_BANK_ACCOUNT)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
 
+export const paymentSettlement =
+  (payload, id) =>
+  (dispatch, getState, {api}) => {
+    return api
+      .post(`${PAYMENT_SETTLEMENT}/${id}`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };

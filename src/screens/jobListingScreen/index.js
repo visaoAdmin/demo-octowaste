@@ -29,6 +29,7 @@ import SeekerActions from '../../components/seekerActions';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import QuatationForm from '../../components/forms/quatationForm';
+import AdminActions from '../../components/adminActions';
 
 const EmptyJobList = () => {
   return (
@@ -39,24 +40,6 @@ const EmptyJobList = () => {
         <Text className="text-textprimary">Your job will be appear here </Text>
       </View>
     </View>
-  );
-};
-
-const AdminActions = ({navigation, job}) => {
-  return (
-    <>
-      <Action
-        title="View details"
-        extraClass="flex-1"
-        onClick={() =>
-          navigation.navigate(JOB_DETAILS_SCREEN, {
-            navigation: navigation,
-            jobId: get(job, 'id'),
-            onBack: HOME_SCREEN,
-          })
-        }
-      />
-    </>
   );
 };
 
@@ -114,11 +97,11 @@ const JobListingScreen = props => {
     edit: false,
   });
 
-  const toggleQuatationModal = (data={}) => {
-    assign(quatationModal,{
-      visible : !get(quatationModal,'visible'),
-      data : data
-    })
+  const toggleQuatationModal = (data = {}) => {
+    assign(quatationModal, {
+      visible: !get(quatationModal, 'visible'),
+      data: data,
+    });
     setQuatationModal({...quatationModal});
   };
 
@@ -152,7 +135,13 @@ const JobListingScreen = props => {
   const getActions = (role, item) => {
     switch (role) {
       case 1:
-        return <AdminActions navigation={props.navigation} job={item} />;
+        return (
+          <AdminActions
+            navigation={props.navigation}
+            job={item}
+            onRefresh={onRefresh}
+          />
+        );
       case 2:
         return (
           <SeekerActions
@@ -199,7 +188,7 @@ const JobListingScreen = props => {
   };
 
   const onRefresh = () => {
-    fetchJobs(1, get(jobs, 'filter') );
+    fetchJobs(1, get(jobs, 'filter'));
   };
 
   useEffect(() => {
@@ -209,11 +198,12 @@ const JobListingScreen = props => {
     }
   }, [isFocused]);
 
+  console.log('cech k jobs --<',jobs)
+
   return (
     <>
-    {initialLoader && <Loader loading={loading} />}
+      {initialLoader && <Loader loading={loading} />}
       <View className="flex flex-col bg-white">
-        
         <View className=" basis-1/12 bg-red px-5 justify-between items-center flex-row">
           <Text className="text-2xl font-normal text-label">Jobs</Text>
           <View className=" mt-2">
@@ -334,20 +324,21 @@ const JobListingScreen = props => {
           }}
         />
       )}
-      {get(quatationModal,'visible') &&
+      {get(quatationModal, 'visible') && (
         <QuatationForm
           visible={get(quatationModal, 'visible')}
           toggleModal={toggleQuatationModal}
           navigation={props.navigation}
-          jobId = {get(quatationModal, 'data.id')}
+          jobId={get(quatationModal, 'data.id')}
           edit={false}
-          onSuccess = {()=>{onRefresh()}}
+          onSuccess={() => {
+            onRefresh();
+          }}
         />
-      }
+      )}
     </>
   );
 };
-
 
 const PaymentMethodPendingOverlay = ({visible, navigation, toggle}) => {
   return (

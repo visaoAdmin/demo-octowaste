@@ -70,6 +70,12 @@ export default class JobValidator extends BaseValidator {
           suburb: 'required',
         };
         break;
+      case 'settle-amount':
+        rules = {
+          settled_amount: 'required|numeric',
+          commission: 'required|numeric',
+        };
+        break;
     }
     return rules;
   }
