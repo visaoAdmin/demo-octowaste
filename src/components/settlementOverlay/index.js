@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {View, Text} from 'react-native';
 import Toast from 'react-native-toast-message';
 import get from 'lodash/get';
+import isNaN from 'lodash/isNaN';
 import map from 'lodash/map';
 import assign from 'lodash/assign';
 import InputPrimary from '../../common/inputPrimary';
@@ -21,11 +22,11 @@ const SettlementOverlay = ({
 }) => {
   const [formValues, setFormValues] = useState({
     settled_amount: {
-      value: undefined,
+      value: get(job, 'price'),
       errorMessage: null,
     },
     commission: {
-      value: undefined,
+      value: 0,
       errorMessage: null,
     },
   });
@@ -85,16 +86,24 @@ const SettlementOverlay = ({
   };
 
   const handleInput = (value, key) => {
-    const val = parseFloat(value);
-    const jobPrice = parseFloat(get(job, 'price'));
-    assign(formValues, {
-      settled_amount: {value: jobPrice - val, errorMessage: null},
-      commission: {
-        value: val,
-        errorMessage:
-          val < jobPrice ? null : "Commision can't be more than job price",
-      },
-    });
+    console.log(value, '====>', isNaN(value));
+    if (!value) {
+      assign(formValues, {
+        commission: {value: undefined, errorMessage: null},
+        settled_amount: {value: get(job, 'price'), errorMessage: null},
+      });
+    } else {
+      const val = parseFloat(value);
+      const jobPrice = parseFloat(get(job, 'price'));
+      assign(formValues, {
+        settled_amount: {value: jobPrice - val, errorMessage: null},
+        commission: {
+          value: val,
+          errorMessage:
+            val < jobPrice ? null : "Commision can't be more than job price",
+        },
+      });
+    }
 
     setFormValues({...formValues});
   };
