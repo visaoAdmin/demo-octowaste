@@ -11,10 +11,10 @@ import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
 import LockIcon from '../../../assets/common/lock.svg';
-import BankIcon from '../../../assets/common/bank.svg';
 import CreditCardIcon from '../../../assets/common/creditCard1.svg';
 import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
+import DollorIcon from '../../../assets/common/dollar.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
@@ -44,15 +44,15 @@ const buttons = (navigation, isSeeker,isRecycler) => {
   ];
   if (isSeeker) {
     navigationLinks.push({
-      text: 'Payment Settings',
+      text: 'Manage Cards',
       icon: <CreditCardIcon width={35} height={35} />,
       redirect: () => navigation.navigate(PAYMENTS),
     });
   }
-  if (isRecycler) {
+  if (isRecycler || isSeeker) {
     navigationLinks.push({
-      text: 'Business payment',
-      icon: <BankIcon width={35} height={35} />,
+      text: 'Manage Payments',
+      icon: <DollorIcon width={35} height={35} />,
       redirect: () => navigation.navigate(RECYCLER_PAYMENT_SCREEN),
     });
   }
