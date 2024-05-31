@@ -214,7 +214,7 @@ const PaymentScreen = ({navigation}) => {
           </View>
         </ConfirmationModal>
       )}
-      {isSeeker && paymentMethods.length > 0 && (
+      {paymentMethods.length > 0 && (
         <FAB
           icon="plus"
           label="Add Card"

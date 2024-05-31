@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {View, Text} from 'react-native';
+import {View, Text, SafeAreaView} from 'react-native';
 import Toast from 'react-native-toast-message';
 import get from 'lodash/get';
 import isNaN from 'lodash/isNaN';
@@ -83,20 +83,34 @@ const SettlementOverlay = ({
   };
 
   const handleInput = (value, key) => {
-    if (!value) {
+    if (!value ||  isNaN(parseFloat(value))) {
       assign(formValues, {
-        commission: {value: undefined, errorMessage: null},
+        commission: {value: value, errorMessage: null},
+        settled_amount: {value: get(job, 'price'), errorMessage: null},
+      });
+      setFormValues({...formValues});
+      return
+    }
+
+    value = parseFloat(value);
+
+    if (value < 0) {
+      assign(formValues, {
+        commission: {
+          value: value,
+          errorMessage: "Commision can't be a negative value",
+        },
         settled_amount: {value: get(job, 'price'), errorMessage: null},
       });
     } else {
-      const val = parseFloat(value);
+     
       const jobPrice = parseFloat(get(job, 'price'));
       assign(formValues, {
-        settled_amount: {value: jobPrice - val, errorMessage: null},
+        settled_amount: {value: jobPrice - value, errorMessage: null},
         commission: {
-          value: val,
+          value: value,
           errorMessage:
-            val < jobPrice ? null : "Commision can't be more than job price",
+          value < jobPrice ? null : "Commision can't be more than job price",
         },
       });
     }
@@ -129,82 +143,89 @@ const SettlementOverlay = ({
           />
         )
       }>
-      <Toast />
-      {isView ? (
-        <View className="flex flex-col py-3">
-          <View className="flex flex-row justify-between">
-            <Text className="text-[#728197] text-xl font-medium ">Price</Text>
-            <Text className="text-[#728197] text-xl font-medium ">
-              ${get(job, 'price')}
-            </Text>
+      <SafeAreaView>
+        <Toast />
+        {isView ? (
+          <View className="flex flex-col py-3">
+            <View className="flex flex-row justify-between">
+              <Text className="text-[#728197] text-xl font-medium ">Price</Text>
+              <Text className="text-[#728197] text-xl font-medium ">
+                ${get(job, 'price').toFixed(2)}
+              </Text>
+            </View>
+            <View className="w-full h-[1px] bg-[#728197] mt-3 opacity-60" />
+            <View className="flex flex-row justify-between mt-3">
+              <Text className="text-[#728197] text-lg ">Settlement Amount</Text>
+              <Text className="text-[#728197] text-lg ">
+                ${get(job, 'settled_amount').toFixed(2)}
+              </Text>
+            </View>
+            <View className="flex flex-row justify-between mt-3">
+              <Text className="text-[#728197] text-lg ">Commission</Text>
+              <Text className="text-[#728197] text-lg ">
+                ${get(job, 'commission').toFixed(2)}
+              </Text>
+            </View>
           </View>
-          <View className="w-full h-[1px] bg-[#728197] mt-3 opacity-60" />
-          <View className="flex flex-row justify-between mt-3">
-            <Text className="text-[#728197] text-lg ">Settlement Amount</Text>
-            <Text className="text-[#728197] text-lg ">
-              ${get(job, 'settled_amount')}
-            </Text>
-          </View>
-          <View className="flex flex-row justify-between mt-3">
-            <Text className="text-[#728197] text-lg ">Commission</Text>
-            <Text className="text-[#728197] text-lg ">
-              ${get(job, 'commission')}
-            </Text>
-          </View>
-        </View>
-      ) : (
-        <>
-        <View className="flex flex-row justify-between">
-            <Text className="text-base	font-normal text-textprimary">Job Price</Text>
-            <Text className="text-base	font-normal text-textprimary">${get(job,'price').toFixed(2)}</Text>
-        </View>
-        <View className="w-full h-[1px] bg-[#728197] my-5 opacity-60" />
-          <Loader loading={loading} />
-          <View className="mb-3">
-            <Text className="mb-4 text-base	font-normal text-textprimary">
-              Commission (in $)
-            </Text>
-            <InputPrimary
-              label={'Commission'}
-              errorMessage={get(formValues, 'commission.errorMessage')}
-              Props={{
-                keyboardType: 'numeric',
-                placeholder: 'Commission',
-                value: String(get(formValues, 'commission.value', 0)) || null,
-                onChangeText: text => {
-                  handleInput(text, 'commission');
-                },
-              }}
-            />
-          </View>
-          <View className="mb-3">
-            <Text className="mb-4 text-base	font-normal text-textprimary">
-              Setttled Amount (in $)
-            </Text>
-            <InputPrimary
-              label={'Settled Amount'}
-              errorMessage={get(formValues, 'settled_amount.errorMessage')}
-              required={true}
-              edit={false}
-              Props={{
-                keyboardType: 'numeric',
-                // placeholder: 'Enter Price (in AUD)',
-                value: String(get(formValues, 'settled_amount.value', 0)),
-              }}
-            />
-          </View>
-          {get(confirmationModal, 'visible') && (
-            <ConfirmationModal
-              cancelHanlder={toggleConfirmationModal}
-              closeHandler={toggleConfirmationModal}
-              isVisible={confirmationModal}
-              onPressOk={get(confirmationModal, 'onOk')}
-              footerShow>
-              <Text>{get(confirmationModal, 'message')}</Text>
-            </ConfirmationModal>
-          )}
-        </>
-      )}
+        ) : (
+          <>
+            <View className="flex flex-row justify-between">
+              <Text className="text-base	font-normal text-textprimary">
+                Job Price
+              </Text>
+              <Text className="text-base	font-normal text-textprimary">
+                ${get(job, 'price').toFixed(2)}
+              </Text>
+            </View>
+            <View className="w-full h-[1px] bg-[#728197] my-5 opacity-60" />
+            <Loader loading={loading} />
+            <View className="mb-3">
+              <Text className="mb-4 text-base	font-normal text-textprimary">
+                Commission (in $)
+              </Text>
+              <InputPrimary
+                label={'Commission'}
+                errorMessage={get(formValues, 'commission.errorMessage')}
+                Props={{
+                  keyboardType: 'numeric',
+                  placeholder: 'Commission',
+                  value:
+                    String(get(formValues, 'commission.value', '')) || null,
+                  onChangeText: text => {
+                    handleInput(text, 'commission');
+                  },
+                }}
+              />
+            </View>
+            <View className="mb-3">
+              <Text className="mb-4 text-base	font-normal text-textprimary">
+                Setttled Amount (in $)
+              </Text>
+              <InputPrimary
+                label={'Settled Amount'}
+                errorMessage={get(formValues, 'settled_amount.errorMessage')}
+                required={true}
+                edit={false}
+                Props={{
+                  keyboardType: 'numeric',
+                  // placeholder: 'Enter Price (in AUD)',
+                  value: String(get(formValues, 'settled_amount.value', '')),
+                }}
+              />
+            </View>
+            {get(confirmationModal, 'visible') && (
+              <ConfirmationModal
+                cancelHanlder={toggleConfirmationModal}
+                closeHandler={toggleConfirmationModal}
+                isVisible={confirmationModal}
+                onPressOk={get(confirmationModal, 'onOk')}
+                footerShow>
+                <Text>{get(confirmationModal, 'message')}</Text>
+              </ConfirmationModal>
+            )}
+          </>
+        )}
+      </SafeAreaView>
     </Overlay>
   );
 };
