@@ -19,7 +19,7 @@ import Config from 'react-native-config';
 import {UPDATE_BANK_DETAILS} from '../../constants/messages';
 import {fetchBankDetails} from '../../redux/actions/paymentAction';
 import Loader from '../../common/Loader';
-import { getUserProfile } from '../../redux/actions/userAction';
+import {getUserProfile} from '../../redux/actions/userAction';
 
 const PaymentFailed = ({setIsAddAccountFailed}) => {
   return (
@@ -62,7 +62,7 @@ const RecyclerPaymentScreen = ({navigation}) => {
     const titleArray = title ? title.split('|') : [];
     if (get(titleArray, '0') === 'success') {
       toggleBankForm();
-      getBankDetails()
+      getBankDetails();
       showMessage(UPDATE_BANK_DETAILS);
     }
     if (get(titleArray, '0') === 'cancel') {
@@ -71,24 +71,23 @@ const RecyclerPaymentScreen = ({navigation}) => {
     }
   };
 
-    const onSuccess = () => {
-      setLoading(true);
-      dispatch(getUserProfile())
-        .then(() => {
-          setLoading(false);
-        })
-        .catch(() => {
-          setLoading(false);
-        });
-    };
-  
+  const onSuccess = () => {
+    setLoading(true);
+    dispatch(getUserProfile())
+      .then(() => {
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
 
   const getBankDetails = () => {
     setLoading(true);
     dispatch(fetchBankDetails())
       .then(res => {
         setBankDetails(res);
-        onSuccess()
+        onSuccess();
         setLoading(false);
       })
       .catch(() => {
@@ -99,6 +98,12 @@ const RecyclerPaymentScreen = ({navigation}) => {
   useEffect(() => {
     getBankDetails();
   }, []);
+
+  const injectedJavaScript = `
+    document.querySelector('button').style.display = 'none'
+      document.querySelectorAll('[data-test-id="return-to-platform-link"]')[0].style.display="none";
+    `;
+
 
   return (
     <View className="h-full bg-white">
@@ -114,37 +119,34 @@ const RecyclerPaymentScreen = ({navigation}) => {
       <View className=" px-4 pb-4 mx-4 flex flex-col space-y-4">
         <Text className="text-tertiary text-3xl">Bank Details</Text>
       </View>
-      
-    
 
       {!bankDetails ? (
         <>
-        {isAddAccountFailed && (
-          <View className="flex flex-col p-5">
-            <PaymentFailed setIsAddAccountFailed={setIsAddAccountFailed} />
+          {isAddAccountFailed && (
+            <View className="flex flex-col p-5">
+              <PaymentFailed setIsAddAccountFailed={setIsAddAccountFailed} />
+            </View>
+          )}
+          <View className="flex-1  py-4  bg-white justify-center items-center">
+            <View className="justify-center items-center">
+              <BankIcon name="bank icon" width={50} height={50} />
+            </View>
+            <View className="justify-center items-center w-50 mt-6 ">
+              <Text className="text-xl text-tertiary">
+                No Bank details added
+              </Text>
+            </View>
+            <View className="mt-6">
+              <ButtonPrimary
+                title="Add Bank Account"
+                icon="plus"
+                onClick={toggleBankForm}
+              />
+            </View>
           </View>
-        )}
-        <View className="flex-1  py-4  bg-white justify-center items-center">
-          <View className="justify-center items-center">
-            <BankIcon name="bank icon" width={50} height={50} />
-          </View>
-          <View className="justify-center items-center w-50 mt-6 ">
-            <Text className="text-xl text-tertiary">No Bank details added</Text>
-          </View>
-          <View className="mt-6">
-            <ButtonPrimary
-              title="Add Bank Account"
-              icon="plus"
-              onClick={toggleBankForm}
-            />
-          </View>
-        </View>
-         
         </>
       ) : (
-        
         <View className="flex-1 bg-slate-100 p-2 ">
-          
           <View className="p-2 py-7 justify-between bg-white flex flex-row items-center rounded-xl">
             <View className="flex flex-row space-x-5 items-center ">
               <View className="bg-[#e4ecec] p-2">
@@ -187,12 +189,11 @@ const RecyclerPaymentScreen = ({navigation}) => {
             </View>
           </View>
           {isAddAccountFailed && (
-          <View className="flex flex-col pt-5">
-            <PaymentFailed setIsAddAccountFailed={setIsAddAccountFailed} />
-          </View>
-        )}
-         
-          
+            <View className="flex flex-col pt-5">
+              <PaymentFailed setIsAddAccountFailed={setIsAddAccountFailed} />
+            </View>
+          )}
+
           <View className="justify-end flex-1 p-5">
             <ButtonPrimary
               title="Update Bank Account"
@@ -223,6 +224,7 @@ const RecyclerPaymentScreen = ({navigation}) => {
                 </Text>
               </View>
               <WebView
+                javaScriptEnabled={true}
                 source={{
                   uri: `${Config.API_URL}/stripe/user/${get(
                     user,
@@ -239,6 +241,7 @@ const RecyclerPaymentScreen = ({navigation}) => {
                 onMessage={event => {
                   handleStateChange(event.nativeEvent.data);
                 }}
+                injectedJavaScript={injectedJavaScript}
               />
             </SafeAreaView>
           </Modal>
