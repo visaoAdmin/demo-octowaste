@@ -71,10 +71,7 @@ const SettlementOverlay = ({
     const jobPrice = get(job, 'price');
     if (parseFloat(get(formValues, 'commission.value')) > jobPrice) {
       assign(get(formValues, 'commission'), {
-        errorMessage: `Settled Amount and commission sum do not match the job price ($${get(
-          job,
-          'price',
-        )})`,
+        errorMessage: `Commision can't be more than job price`,
       });
       setFormValues({...formValues});
     } else {
@@ -86,7 +83,6 @@ const SettlementOverlay = ({
   };
 
   const handleInput = (value, key) => {
-    console.log(value, '====>', isNaN(value));
     if (!value) {
       assign(formValues, {
         commission: {value: undefined, errorMessage: null},
@@ -160,7 +156,7 @@ const SettlementOverlay = ({
         <>
         <View className="flex flex-row justify-between">
             <Text className="text-base	font-normal text-textprimary">Job Price</Text>
-            <Text className="text-base	font-normal text-textprimary">${get(job,'price')}</Text>
+            <Text className="text-base	font-normal text-textprimary">${get(job,'price').toFixed(2)}</Text>
         </View>
         <View className="w-full h-[1px] bg-[#728197] my-5 opacity-60" />
           <Loader loading={loading} />
@@ -172,8 +168,9 @@ const SettlementOverlay = ({
               label={'Commission'}
               errorMessage={get(formValues, 'commission.errorMessage')}
               Props={{
+                keyboardType: 'numeric',
                 placeholder: 'Commission',
-                value: String(get(formValues, 'commission.value', '')) || null,
+                value: String(get(formValues, 'commission.value', 0)) || null,
                 onChangeText: text => {
                   handleInput(text, 'commission');
                 },
@@ -192,7 +189,7 @@ const SettlementOverlay = ({
               Props={{
                 keyboardType: 'numeric',
                 // placeholder: 'Enter Price (in AUD)',
-                value: String(get(formValues, 'settled_amount.value', '')),
+                value: String(get(formValues, 'settled_amount.value', 0)),
               }}
             />
           </View>

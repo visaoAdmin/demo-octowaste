@@ -42,7 +42,7 @@ const buttons = (navigation, isSeeker,isRecycler) => {
       redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
     },
   ];
-  if (isSeeker) {
+  if (isSeeker || isRecycler) {
     navigationLinks.push({
       text: 'Manage Cards',
       icon: <CreditCardIcon width={35} height={35} />,
