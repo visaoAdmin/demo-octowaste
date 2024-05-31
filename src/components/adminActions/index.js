@@ -58,7 +58,7 @@ const AdminActions = ({navigation, job, onRefresh}) => {
       />
       {get(job, 'action.show_settle_option') && (
         <Action
-          title="Settle Amt"
+          title="Settle Amount"
           extraClass="ml-3 flex-1"
           onClick={() => toggleSettlementModal(get(job, 'id'), false)}
         />

@@ -16,7 +16,7 @@ const JobCard = ({job, actions, role, index}) => {
   ) {
     textColor = 'text-[#1677ff]';
     bgColor = 'bg-[#bae0ff]';
-    paymentText = 'Payment Done';
+    paymentText = 'Payment Recieved';
   }
   if (
     get(job, 'action.can_show_payment_status') &&

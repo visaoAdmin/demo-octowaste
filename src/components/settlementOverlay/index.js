@@ -158,10 +158,15 @@ const SettlementOverlay = ({
         </View>
       ) : (
         <>
+        <View className="flex flex-row justify-between">
+            <Text className="text-base	font-normal text-textprimary">Job Price</Text>
+            <Text className="text-base	font-normal text-textprimary">${get(job,'price')}</Text>
+        </View>
+        <View className="w-full h-[1px] bg-[#728197] my-5 opacity-60" />
           <Loader loading={loading} />
           <View className="mb-3">
             <Text className="mb-4 text-base	font-normal text-textprimary">
-              Commission
+              Commission (in $)
             </Text>
             <InputPrimary
               label={'Commission'}
@@ -177,7 +182,7 @@ const SettlementOverlay = ({
           </View>
           <View className="mb-3">
             <Text className="mb-4 text-base	font-normal text-textprimary">
-              Setttled Amount
+              Setttled Amount (in $)
             </Text>
             <InputPrimary
               label={'Settled Amount'}
