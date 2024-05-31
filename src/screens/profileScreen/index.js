@@ -14,6 +14,7 @@ import LockIcon from '../../../assets/common/lock.svg';
 import CreditCardIcon from '../../../assets/common/creditCard1.svg';
 import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
+import DollorIcon from '../../../assets/common/dollar.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
@@ -23,11 +24,12 @@ import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
   PAYMENTS,
-  HELP_AND_SUPPORT_SCREEN
+  HELP_AND_SUPPORT_SCREEN,
+  RECYCLER_PAYMENT_SCREEN
 } from '../../constants/routes';
 
 import styles from './styles';
-const buttons = (navigation, isSeeker) => {
+const buttons = (navigation, isSeeker,isRecycler) => {
   const navigationLinks = [
     {
       text: 'Business Profile',
@@ -40,11 +42,18 @@ const buttons = (navigation, isSeeker) => {
       redirect: () => navigation.navigate(CHANGE_PASSWORD_SCREEN),
     },
   ];
-  if (isSeeker) {
+  if (isSeeker || isRecycler) {
     navigationLinks.push({
-      text: 'Payment Settings',
+      text: 'Manage Cards',
       icon: <CreditCardIcon width={35} height={35} />,
       redirect: () => navigation.navigate(PAYMENTS),
+    });
+  }
+  if (isRecycler || isSeeker) {
+    navigationLinks.push({
+      text: 'Manage Payments',
+      icon: <DollorIcon width={35} height={35} />,
+      redirect: () => navigation.navigate(RECYCLER_PAYMENT_SCREEN),
     });
   }
   navigationLinks.push(
@@ -82,6 +91,8 @@ const ProfileScreen = ({navigation}) => {
   const user = useSelector(state => get(state, 'user.user'));
   const fcm = useSelector(state => get(state, 'user.fcm_id'));
   const isSeeker = get(user, 'role.value') === 2;
+  const isRecycler = get(user, 'role.value') === 3;
+
 
   const onLogout = () => {
     if (fcm) {
@@ -133,7 +144,7 @@ const ProfileScreen = ({navigation}) => {
         </View>
       </View>
       <View className="basis-7/12 pt-6">
-        {map(buttons(navigation, isSeeker), button => (
+        {map(buttons(navigation, isSeeker,isRecycler), button => (
           <ProfileButtons
             icon={get(button, 'icon')}
             text={get(button, 'text')}

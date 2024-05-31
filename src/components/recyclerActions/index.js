@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {Text, View} from 'react-native';
 import Action from '../../common/action';
 import get from 'lodash/get';
@@ -8,11 +8,13 @@ import {
   JOB_DETAILS_SCREEN,
   HOME_SCREEN,
   QUATATION_SCREEN,
+  RECYCLER_PAYMENT_SCREEN
 } from '../../constants/routes';
 import {markJobStarted, markJobCompleted} from '../../redux/actions/jobAction';
 import Overlay from '../../common/overlay';
 import ButtonPrimary from '../../common/buttonPrimary';
 import SuccessIcon from '../../../assets/common/success.svg';
+import SettlementOverlay from '../settlementOverlay';
 
 const RecyclerActions = ({
   navigation,
@@ -23,6 +25,7 @@ const RecyclerActions = ({
   toggleQuatationModal,
 }) => {
   const dispatch = useDispatch();
+  const user = useSelector(state=>get(state,'user.user'))
 
   const [confirmationModal, setConfirmationModal] = useState({
     status: 0,
@@ -46,6 +49,17 @@ const RecyclerActions = ({
       status,
     });
     setConfirmationModal({...confirmationModal});
+  };
+
+  const [settlementModal, setSettlementModal] = useState({
+    visible: false,
+  });
+
+  const toggleSettlementModal = () => {
+    assign(settlementModal, {
+      visible: !get(settlementModal, 'visible'), 
+    });
+    setSettlementModal({...settlementModal});
   };
 
   const onMarkStarted = () => {
@@ -102,16 +116,30 @@ const RecyclerActions = ({
           }
         />
       )}
+       {get(job, 'action.view_settle') && (
+        <Action
+          title="See Settle"
+          extraClass="ml-3 flex-1"
+          onClick={() =>
+             toggleSettlementModal()}
+        />
+      )}
       {get(job, 'status.value') === 0 && (
         <Action
           title={get(job, 'action.quote.can_view') ? 'View Quotes' : 'Quote'}
           extraClass="flex-1"
           onClick={() => {
-            get(job, 'action.quote.can_view')
+            if(get(user,'connected_account')){
+              get(job, 'action.quote.can_view')
               ? navigation.navigate(QUATATION_SCREEN, {
                   jobId: get(job, 'id'),
                 })
               : toggleQuatationModal(job);
+            }
+            else{
+              navigation.navigate(RECYCLER_PAYMENT_SCREEN)
+            }
+           
           }}
         />
       )}
@@ -201,6 +229,12 @@ const RecyclerActions = ({
           )}
         </Overlay>
       )}
+       <SettlementOverlay
+        settlementModal={settlementModal}
+        toggleSettlementModal={toggleSettlementModal}
+        isView={true}
+        job={job}
+      />
     </>
   );
 };

@@ -7,7 +7,7 @@ import {View, Text} from 'react-native';
 import {Menu} from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/AntDesign';
-import FontAwesome6Icons from 'react-native-vector-icons/FontAwesome6';
+import FontAwesome6Icons from 'react-native-vector-icons/FontAwesome5';
 
 import {COLOR_PRIMARY} from '../../styles/style-constants';
 import Action from '../../common/action';

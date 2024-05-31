@@ -216,16 +216,20 @@ export const jobFilters = [
     value: undefined,
   },
   {
-    name: 'Pending Jobs',
+    name: 'Pending',
     value: 'upcoming',
   },
   {
-    name: 'Completed Jobs',
+    name: 'Completed',
     value: 'past',
   },
   {
     name: 'Incomplete',
     value: 'unfinished',
+  },
+  {
+    name: 'Un-Settled',
+    value: 'unsettled',
   },
 ];
 

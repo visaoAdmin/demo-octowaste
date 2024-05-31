@@ -5,6 +5,7 @@ import {
   Dimensions,
   TouchableOpacity,
   ScrollView,
+  SafeAreaView
 } from 'react-native';
 import ToastComponent from '../Toast';
 
@@ -18,6 +19,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
       visible={visible}
       avoidKeyboard={true}
       className="m-0  bg-overlaybackground bg-opacity-50 justify-end items-center w-full">
+        <SafeAreaView className="w-full ">
       <View
         className=" w-full bg-white rounded-t-3xl"
         style={[styles.modalBody]}>
@@ -35,6 +37,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
           )}
         </ScrollView>
       </View>
+      </SafeAreaView>
       <ToastComponent />
     </Modal>
   );

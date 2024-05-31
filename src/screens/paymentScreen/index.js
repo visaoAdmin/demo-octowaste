@@ -32,7 +32,7 @@ const EmptyComponent = ({onAdd}) => {
         <Icon name="creditcard" size={50} />
       </View>
       <View className="justify-center items-center w-50 mt-6 ">
-        <Text className="text-xl text-tertiary">No Payment Method Added</Text>
+        <Text className="text-xl text-tertiary">No Payment Card Added</Text>
       </View>
       <View className="mt-6">
         <ButtonPrimary title="Add Card" icon="plus" onClick={onAdd} />
@@ -154,7 +154,7 @@ const PaymentScreen = ({navigation}) => {
       </View>
 
       <View className=" p-4 bg-white h-20 justify-center" key="header">
-        <Text className="text-tertiary text-3xl">Payment Methods </Text>
+        <Text className="text-tertiary text-3xl">Manage Cards </Text>
       </View>
 
       <View className="h-10 justify-center items-end pr-4">
@@ -214,7 +214,7 @@ const PaymentScreen = ({navigation}) => {
           </View>
         </ConfirmationModal>
       )}
-      {isSeeker && paymentMethods.length > 0 && (
+      {paymentMethods.length > 0 && (
         <FAB
           icon="plus"
           label="Add Card"
