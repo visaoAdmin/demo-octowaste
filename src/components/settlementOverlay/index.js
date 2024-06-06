@@ -46,6 +46,7 @@ const SettlementOverlay = ({
   };
 
   const checkvalidation = () => {
+    if(get(formValues, 'commission.errorMessage')) return
     let payload = {};
     map(formValues, (obj, key) =>
       assign(payload, {

@@ -150,6 +150,7 @@ export const QuatationForm = ({
           <InputPrimary
             label={'Description'}
             style={{height: 115}}
+            required={true}
             errorMessage={get(formValues, 'description.errorMessage')}
             Props={{
               multiline: true,
