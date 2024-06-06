@@ -108,6 +108,8 @@ const QuatationScreen = props => {
                   toggleQuatationModal={toggleQuatationModal}
                   getQuotes={getQuotes}
                   navigation={navigation}
+                  job={job}
+                  fetchJobDetails={fetchJobDetails}
                 />
               )}
               keyExtractor={item => get(item, 'id')}

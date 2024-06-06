@@ -15,7 +15,7 @@ import {
   QUOTE_ACCEPT_SUCCESS,
 } from '../../constants/messages';
 
-const QuatationActions = ({setLoading, quote, getQuotes}) => {
+const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
   const dispatch = useDispatch();
   const [reason, setReason] = useState({
     value: undefined,
@@ -34,6 +34,10 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
       status,
     });
     setActionDrawer({...actionDrawer});
+    setReason({
+      value: undefined,
+      errorMessage: undefined,
+    });
   };
 
   const onRejectQuote = () => {
@@ -66,6 +70,7 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
       .then(() => {
         toggleActionDrawer();
         showMessage(QUOTE_ACCEPT_SUCCESS);
+        onSuccess();
         getQuotes();
         setLoading(false);
       })
@@ -92,47 +97,66 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
           }}
         />
       </View>
-      <Overlay
-        visible={get(actionDrawer, 'visible')}
-        toggle={toggleActionDrawer}
-        footer={
-          <ButtonPrimary
-            title={get(actionDrawer, 'status') === -1 ? 'Reject' : 'Accept'}
-            type="primary"
-            extraProps={{className: 'w-full'}}
-            onClick={() => {
-              if (get(reason, 'value').length <= 200)
-                get(actionDrawer, 'status') === -1
-                  ? onRejectQuote()
-                  : onAcceptQuote();
-            }}
-          />
-        }>
-        <View className="mb-3">
-          <Text className="mb-4 text-base	font-normal text-textprimary">
-            {get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comments'}
-          </Text>
-          <InputPrimary
-            label={get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comments'}
-            style={{height: 115}}
-            errorMessage={get(reason, 'errorMessage')}
-            Props={{
-              multiline: true,
-              numberOfLines: 4,
-              value: reason || null,
-              onChangeText: text => {
-                setReason({
-                  value: text,
-                  errorMessage:
-                    text.length > 200
-                      ? 'value should be less than 200 words'
-                      : undefined,
-                });
-              },
-            }}
-          />
-        </View>
-      </Overlay>
+      {get(actionDrawer, 'visible') && (
+        <Overlay
+          visible={get(actionDrawer, 'visible')}
+          toggle={toggleActionDrawer}
+          footer={
+            <ButtonPrimary
+              title={get(actionDrawer, 'status') === -1 ? 'Reject' : 'Accept'}
+              type="primary"
+              extraProps={{className: 'w-full'}}
+              onClick={() => {
+                if (get(reason, 'value', '').length === 0) {
+                  assign(reason, {
+                    errorMessage: `${
+                      get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comment'
+                    } is required`,
+                  });
+                  setReason({...reason});
+                } else if (get(reason, 'value', '').length <= 200) {
+                  get(actionDrawer, 'status') === -1
+                    ? onRejectQuote()
+                    : onAcceptQuote();
+                } else {
+                  assign(reason, {
+                    errorMessage: 'value should be less than 200 words',
+                  });
+                  setReason({...reason});
+                }
+              }}
+            />
+          }>
+          <View className="mb-3">
+            <Text className="mb-4 text-base	font-normal text-textprimary">
+              {get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comments'}
+            </Text>
+            <InputPrimary
+              label={get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comments'}
+              style={{height: 115}}
+              errorMessage={get(reason, 'errorMessage')}
+              required={true}
+              Props={{
+                placeholder: `${
+                  get(actionDrawer, 'status') === -1 ? 'Reason' : 'Comments'
+                }`,
+                multiline: true,
+                numberOfLines: 4,
+                value: reason || null,
+                onChangeText: text => {
+                  setReason({
+                    value: text,
+                    errorMessage:
+                      text.length > 200
+                        ? 'value should be less than 200 words'
+                        : undefined,
+                  });
+                },
+              }}
+            />
+          </View>
+        </Overlay>
+      )}
     </View>
   );
 };

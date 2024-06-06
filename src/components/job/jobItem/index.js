@@ -178,7 +178,7 @@ const JobItem = ({job, setJob}) => {
         <Overlay visible={get(itemModal, 'visible')} toggle={toggleModal}>
           <AddItem
             toggleModal={toggleModal}
-            label="Add item details"
+            label="Add Item Details"
             jobConfig={jobConfig}
             onSuccess={onSuccess}
             itemModal={itemModal}
