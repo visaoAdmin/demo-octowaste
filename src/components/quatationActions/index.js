@@ -15,7 +15,7 @@ import {
   QUOTE_ACCEPT_SUCCESS,
 } from '../../constants/messages';
 
-const QuatationActions = ({setLoading, quote, getQuotes}) => {
+const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
   const dispatch = useDispatch();
   const [reason, setReason] = useState({
     value: undefined,
@@ -66,6 +66,7 @@ const QuatationActions = ({setLoading, quote, getQuotes}) => {
       .then(() => {
         toggleActionDrawer();
         showMessage(QUOTE_ACCEPT_SUCCESS);
+        onSuccess()
         getQuotes();
         setLoading(false);
       })

@@ -16,6 +16,8 @@ const QuatationCard = ({
   toggleQuatationModal,
   getQuotes,
   navigation,
+  job,
+  fetchJobDetails
 }) => {
   return (
     <View className="">
@@ -82,17 +84,20 @@ const QuatationCard = ({
           <View>
             <Text className="text-black">{get(quote, 'description')}</Text>
           </View>
-          {isSeeker && get(quote, 'status.value') === 0 && (
-            <View className="pt-5">
-              <QuatationActions
-                quote={quote}
-                setLoading={setLoading}
-                jobId={jobId}
-                toggleQuatationModal={toggleQuatationModal}
-                getQuotes={getQuotes}
-              />
-            </View>
-          )}
+          {isSeeker &&
+            get(quote, 'status.value') === 0 &&
+            get(job, 'status.value') === 0 && (
+              <View className="pt-5">
+                <QuatationActions
+                  quote={quote}
+                  setLoading={setLoading}
+                  jobId={jobId}
+                  toggleQuatationModal={toggleQuatationModal}
+                  getQuotes={getQuotes}
+                  onSuccess={fetchJobDetails}
+                />
+              </View>
+            )}
         </View>
       </View>
       {get(quote, 'comments') && (
