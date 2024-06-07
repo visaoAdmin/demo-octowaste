@@ -5,6 +5,7 @@ import {
   PAYMENT_METHODS,
   STRIPE_BANK_ACCOUNT,
   PAYMENT_SETTLEMENT,
+  RETRY_PAYMENT,
 } from '../../constants/apis';
 
 export const fetchPaymentConfig =
@@ -90,6 +91,19 @@ export const paymentSettlement =
   (dispatch, getState, {api}) => {
     return api
       .post(`${PAYMENT_SETTLEMENT}/${id}`, payload)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const retryPayment =
+  id =>
+  (dispatch, getState, {api}) => {
+    return api
+      .post(`${RETRY_PAYMENT.replace('{uuid}', id)}`)
       .then(result => {
         return result;
       })
