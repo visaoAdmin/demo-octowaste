@@ -6,13 +6,18 @@ import {Text} from 'react-native';
 import Action from '../../common/action';
 import {HOME_SCREEN, JOB_DETAILS_SCREEN} from '../../constants/routes';
 import {showMessage} from '../../utilities/helpers';
-import {PAYMENT_SETTLE_SUCCESS, RETRY_PAYMENT, PAYMENT_RECIEVED_SUCCESS} from '../../constants/messages';
+import {
+  PAYMENT_SETTLE_SUCCESS,
+  RETRY_PAYMENT,
+  PAYMENT_RECIEVED_SUCCESS,
+} from '../../constants/messages';
 import {
   paymentSettlement,
   retryPayment,
 } from '../../redux/actions/paymentAction';
 import SettlementOverlay from '../settlementOverlay';
 import ConfirmationModal from '../../common/confirmationModal';
+import Loader from '../../common/Loader';
 
 const AdminActions = ({navigation, job, onRefresh}) => {
   const dispatch = useDispatch();
@@ -68,8 +73,8 @@ const AdminActions = ({navigation, job, onRefresh}) => {
     setLoading(true);
     dispatch(retryPayment(get(confirmationModal, 'jobId')))
       .then(() => {
-        setLoading(false);
         toggleConfirmationModal();
+        setLoading(false);
         showMessage(PAYMENT_RECIEVED_SUCCESS);
         onRefresh();
       })
@@ -134,6 +139,7 @@ const AdminActions = ({navigation, job, onRefresh}) => {
           isVisible={confirmationModal}
           onPressOk={get(confirmationModal, 'onOk')}
           footerShow>
+          <Loader loading={loading} />
           <Text>{get(confirmationModal, 'message')}</Text>
         </ConfirmationModal>
       )}
