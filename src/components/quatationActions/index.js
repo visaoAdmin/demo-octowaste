@@ -14,6 +14,7 @@ import {
   QUOTE_REJECTED_SUCCESS,
   QUOTE_ACCEPT_SUCCESS,
 } from '../../constants/messages';
+import ConfirmationModal from '../../common/confirmationModal';
 
 const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
   const dispatch = useDispatch();
@@ -40,14 +41,26 @@ const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
     });
   };
 
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: undefined,
+    onOk: () => {},
+    data: undefined,
+  });
+
+  const toggleConfirmationModal = (message, onOk, data) => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+      message,
+      onOk,
+      data,
+    });
+    setConfirmationModal({...confirmationModal});
+  };
+
   const onRejectQuote = () => {
     setLoading(true);
-    dispatch(
-      rejectQuote(
-        {comments: get(reason, 'value')},
-        get(actionDrawer, 'data.id'),
-      ),
-    )
+    dispatch(rejectQuote({}, get(confirmationModal, 'data.id')))
       .then(() => {
         toggleActionDrawer();
         showMessage(QUOTE_REJECTED_SUCCESS);
@@ -56,17 +69,13 @@ const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
       })
       .catch(() => {
         setLoading(false);
+        toggleActionDrawer();
       });
   };
 
   const onAcceptQuote = () => {
     setLoading(true);
-    dispatch(
-      accpetQuote(
-        {comments: get(reason, 'value')},
-        get(actionDrawer, 'data.id'),
-      ),
-    )
+    dispatch(accpetQuote({}, get(confirmationModal, 'data.id')))
       .then(() => {
         toggleActionDrawer();
         showMessage(QUOTE_ACCEPT_SUCCESS);
@@ -76,6 +85,7 @@ const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
       })
       .catch(() => {
         setLoading(false);
+        toggleActionDrawer();
       });
   };
 
@@ -86,18 +96,26 @@ const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
           title="Reject"
           extraClass="flex-1 h-7 mr-5"
           onClick={() => {
-            toggleActionDrawer(quote, -1);
+            toggleConfirmationModal(
+              'Are you sure, you want to reject ?',
+              onRejectQuote,
+              quote,
+            );
           }}
         />
         <Action
           title="Accept"
           extraClass=" flex-1 h-7"
           onClick={() => {
-            toggleActionDrawer(quote, 1);
+            toggleConfirmationModal(
+              'Are you sure, you want to accept ?',
+              onAcceptQuote,
+              quote,
+            );
           }}
         />
       </View>
-      {get(actionDrawer, 'visible') && (
+      {/* {get(actionDrawer, 'visible') && (
         <Overlay
           visible={get(actionDrawer, 'visible')}
           toggle={toggleActionDrawer}
@@ -156,6 +174,16 @@ const QuatationActions = ({setLoading, quote, getQuotes, onSuccess}) => {
             />
           </View>
         </Overlay>
+      )} */}
+      {get(confirmationModal, 'visible') && (
+        <ConfirmationModal
+          cancelHanlder={toggleConfirmationModal}
+          closeHandler={toggleConfirmationModal}
+          isVisible={confirmationModal}
+          onPressOk={get(confirmationModal, 'onOk')}
+          footerShow>
+          <Text>{get(confirmationModal, 'message')}</Text>
+        </ConfirmationModal>
       )}
     </View>
   );

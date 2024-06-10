@@ -101,7 +101,6 @@ export const QuatationForm = ({
       setFormValues({...formValues});
       return;
     }
-    if (get(payload, 'description').length > 200) return;
     if (edit) {
       onUpdateQuote(payload);
       return;
@@ -143,7 +142,7 @@ export const QuatationForm = ({
             }}
           />
         </View>
-        <View className="mb-3">
+        {/* <View className="mb-3">
           <Text className="mb-4 text-base	font-normal text-textprimary">
             Quote Description
           </Text>
@@ -161,7 +160,7 @@ export const QuatationForm = ({
               },
             }}
           />
-        </View>
+        </View> */}
       </Overlay>
     </>
   );
