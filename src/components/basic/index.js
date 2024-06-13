@@ -100,6 +100,7 @@ export const AdminJobCardFooter = ({job}) => {
 export const Calender = ({onChangeDate, value}) => {
   const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
   const onDate = val => {
+    console.log("====>onDate called")
     onChangeDate(get(val, 'dateString'));
   };
 

@@ -42,7 +42,6 @@ const PaymentCard = ({
             style={{borderRadius: 50}}
             onPress={() => {
               if (!checked) {
-                console.log('mark default');
                 onChecked();
               }
             }}

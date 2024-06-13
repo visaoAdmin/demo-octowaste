@@ -198,7 +198,7 @@ const JobListingScreen = props => {
     }
   }, [isFocused]);
 
-  console.log('cech k jobs --<',jobs)
+  
 
   return (
     <>

@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import {View, Text, Image} from 'react-native';
 import {useDispatch} from 'react-redux';
-
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
@@ -9,10 +8,12 @@ import map from 'lodash/map';
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
+
 import {
   REGISTRATION_SCREEN,
   RESET_PASSWORD_SCREEN,
 } from '../../constants/routes';
+
 import {login} from '../../redux/actions/authAction';
 import SuccessRegistration from '../../components/forms/registrationForm/sucessRegistration';
 import Loader from '../../common/Loader';
@@ -28,6 +29,7 @@ const LoginScreen = ({navigation}) => {
     email: {value: undefined, errorMessage: null},
     password: {value: undefined, errorMessage: null, secureText: true},
   });
+
   const [loginPending, setLoginPending] = useState(false);
 
   const handleInput = (value, key) => {
@@ -70,7 +72,7 @@ const LoginScreen = ({navigation}) => {
     }
     onLogin(payload);
   };
-  
+
   const isButtonDisabled = getButtonDisabled(formValues, keys);
   return (
     <View className="bg-white h-full ">

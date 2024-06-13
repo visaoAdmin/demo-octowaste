@@ -18,10 +18,16 @@ import {
 } from '../../constants/routes';
 import {deleteJob} from '../../redux/actions/jobAction';
 import ConfirmationModal from '../../common/confirmationModal';
-import { showMessage } from '../../utilities/helpers';
-import { JOB_DELETE_SUCCESS } from '../../constants/messages';
+import {showMessage} from '../../utilities/helpers';
+import {JOB_DELETE_SUCCESS} from '../../constants/messages';
 
-const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader}) => {
+const SeekerActions = ({
+  navigation,
+  job,
+  setLoading,
+  onRefresh,
+  setInitialLoader,
+}) => {
   const dispatch = useDispatch();
   const [moreItems, setMoreItems] = useState([]);
   const [confirmationModal, setConfirmationModal] = useState({
@@ -45,13 +51,13 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
   };
 
   const onDeleteJob = () => {
-    toggleConfirmationModal()
+    toggleConfirmationModal();
     setLoading(true);
-    setInitialLoader(true)
+    setInitialLoader(true);
     dispatch(deleteJob(get(job, 'id')))
       .then(() => {
         onRefresh();
-        showMessage(JOB_DELETE_SUCCESS)
+        showMessage(JOB_DELETE_SUCCESS);
         setLoading(false);
       })
       .catch(() => {
@@ -66,10 +72,12 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
           'Are you sure you want to delete?',
           onDeleteJob,
         );
+        break;
       case 'viewQuotes':
-        navigation.navigate(QUATATION_SCREEN,{
-          jobId: get(job,'id')
-        })
+        navigation.navigate(QUATATION_SCREEN, {
+          jobId: get(job, 'id'),
+        });
+        break;
     }
   };
 
@@ -85,14 +93,17 @@ const SeekerActions = ({navigation, job, setLoading, onRefresh, setInitialLoader
         ),
         value: 'delete',
       });
-      
     }
-    if(true){
+    if (true) {
       moreItems.push({
         key: '1',
         label: (
           <View className="flex-row items-center space-x-3">
-            <FontAwesome6Icons name="file-invoice-dollar" size={20} color={COLOR_PRIMARY} />
+            <FontAwesome6Icons
+              name="file-invoice-dollar"
+              size={20}
+              color={COLOR_PRIMARY}
+            />
             <Text className="text-textprimary">View Quotes</Text>
           </View>
         ),

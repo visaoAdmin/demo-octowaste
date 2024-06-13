@@ -2,7 +2,7 @@ import axios from 'axios';
 import Config from 'react-native-config';
 import get from 'lodash/get';
 import Toast from 'react-native-toast-message';
-import {DEFAULT_MESSAGE} from '../constants/messages'
+import {DEFAULT_MESSAGE} from '../constants/messages';
 
 const instance = axios.create({
   baseURL: Config.API_URL,
