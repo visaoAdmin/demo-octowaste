@@ -81,9 +81,9 @@ const QuatationCard = ({
               </View>
             </View>
           </View>
-          <View>
+          {/* <View>
             <Text className="text-black">{get(quote, 'description')}</Text>
-          </View>
+          </View> */}
           {isSeeker &&
             get(quote, 'status.value') === 0 &&
             get(job, 'status.value') === 0 && (
