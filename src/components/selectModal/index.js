@@ -1,15 +1,14 @@
 import {useState} from 'react';
-import {View, Text, TouchableOpacity, FlatList} from 'react-native';
-import isEmpty from 'lodash/isEmpty';
+import {View, Text, TouchableOpacity, FlatList, SafeAreaView} from 'react-native';
 import {Searchbar} from 'react-native-paper';
 import get from 'lodash/get';
 import includes from 'lodash/includes';
 import filter from 'lodash/filter';
 import {EmptyComponent} from '../basic';
 
-const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[]}) => {
+const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[], emptyMessage}) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredData, setFilteredData] = useState([]);
+  const [filteredData, setFilteredData] = useState(data);
   const onSearch = val => {
     setFilteredData(
       filter(data, searchData =>
@@ -27,19 +26,18 @@ const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[]}) => {
   };
 
   return (
-    <View className="flex h-full bg-white">
+    <SafeAreaView className="flex h-full bg-white py-5">
       <Searchbar
         theme={{colors: {primary: 'white'}}}
-        style={{backgroundColor: 'white'}}
+        style={{backgroundColor: '#F6F8FB'}}
         icon={'arrow-left'}
         onIconPress={() => toggleSelectModal()}
-        mode="view"
+        mode="bar"
         placeholder={placeholder}
         onChangeText={val => onSearch(val)}
         value={searchQuery}
       />
       <View className="flex h-full ">
-        {!isEmpty(searchQuery) && (
           <FlatList
             contentContainerStyle={{paddingBottom: 40}}
             data={filteredData}
@@ -53,15 +51,15 @@ const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[]}) => {
             )}
             keyExtractor={item => item.id}
           />
-        )}
+        
 
         {data.length === 0 && (
           <View className="h-full">
-            <EmptyComponent text="No item found" />
+            <EmptyComponent text={emptyMessage? emptyMessage : "No data found"}  />
           </View>
         )}
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

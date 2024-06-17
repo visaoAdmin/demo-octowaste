@@ -33,6 +33,7 @@ import {
 import Loader from '../../../../common/Loader';
 import {getJobsConfig2} from '../../../../redux/actions/jobAction';
 import {getListData} from '../../../../utilities/jobs';
+import {getEmptyDataMessage} from '../../../../utilities/jobs';
 
 const AddItem = ({
   type = 'add',
@@ -63,14 +64,17 @@ const AddItem = ({
     data: {},
     placeholder: '',
     type: null,
+    emptyMessage: '',
   });
 
   const toggleSelectModal = (placeholder = '', type = null, data = null) => {
+    const emptyMessage = getEmptyDataMessage(type, formValues);
     assign(selectModal, {
       visible: !get(selectModal, 'visible'),
       placeholder,
       data,
       type,
+      emptyMessage,
     });
     setSelectModal({...selectModal});
   };
@@ -125,26 +129,31 @@ const AddItem = ({
     }
   };
 
-  const fetchJobTypeConfig = (val,isInitial=false) => {
+  const fetchJobTypeConfig = (val, isInitial = false) => {
     setLoading(true);
     dispatch(getJobsConfig2({type: val}))
       .then(result => {
         setBrands(result);
-        if(get(itemModal, 'edit') && isInitial){
+        if (get(itemModal, 'edit') && isInitial) {
           const selectedBrand = find(
             result,
             brand => get(brand, 'name') === get(itemModal, 'data.brand'),
           );
           const selectedCategory = find(
             get(selectedBrand, 'brand_categories'),
-            category => get(category, 'name') === get(itemModal, 'data.category'),
+            category =>
+              get(category, 'name') === get(itemModal, 'data.category'),
           );
-          setFormValues(getitemsInitialValues(get(itemModal, 'edit'),{...get(itemModal, 'data'),
-            brandCustomField: !!!selectedBrand,
-            categoryCustomField: !!!selectedCategory,
-            packageCustomField: !some(get(jobConfig, 'packageTypes'), {
-              name: get(itemModal, 'data.packaging_type'),
-            })}))
+          setFormValues(
+            getitemsInitialValues(get(itemModal, 'edit'), {
+              ...get(itemModal, 'data'),
+              brandCustomField: !!!selectedBrand,
+              categoryCustomField: !!!selectedCategory,
+              packageCustomField: !some(get(jobConfig, 'packageTypes'), {
+                name: get(itemModal, 'data.packaging_type'),
+              }),
+            }),
+          );
         }
         setLoading(false);
       })
@@ -154,7 +163,8 @@ const AddItem = ({
   };
 
   useEffect(() => {
-    get(itemModal, 'edit') && fetchJobTypeConfig(get(itemModal, 'data.type'),true);
+    get(itemModal, 'edit') &&
+      fetchJobTypeConfig(get(itemModal, 'data.type'), true);
   }, []);
 
   return (
@@ -165,20 +175,35 @@ const AddItem = ({
       </View>
       <View className="space-y-3  ">
         <View style={{zIndex: 999}}>
-          <DropDownPrimary
-            list={get(jobConfig, 'itemType', [])}
-            label={'Select Item'}
-            placeholder="Select item type"
-            required={true}
-            value={get(formValues, 'item_type.value')}
-            onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
-            disabled={isDisabled}
-            errorMessage={get(formValues, 'item_type.errorMessage', null)}
-          />
+          <TouchableOpacity
+            onPress={() => {
+              toggleSelectModal(
+                'Search Type',
+                'item_type',
+                get(jobConfig, 'itemType', []),
+              );
+            }}>
+            <View pointerEvents="none">
+              <InputPrimary
+                Props={{
+                  value: get(formValues, 'item_type.value')
+                    ? get(formValues, 'item_type.name')
+                    : null,
+                }}
+                required={true}
+                disabled={isDisabled}
+                label={'Select Type'}
+                errorMessage={
+                  get(formValues, `item_type.errorMessage`, null) || null
+                }
+              />
+            </View>
+          </TouchableOpacity>
         </View>
         {map(selectInputFields, (fields, index) =>
           get(formValues, `${get(fields, 'name')}.customField`) ? (
             <InputPrimary
+              key={index}
               label={get(fields, 'label')}
               errorMessage={get(
                 formValues,
@@ -202,7 +227,7 @@ const AddItem = ({
               <TouchableOpacity
                 onPress={() => {
                   toggleSelectModal(
-                    get(fields, 'placeholder'),
+                    get(fields, 'searchPlaceholder'),
                     get(fields, 'name'),
                     getListData(fields, brands, formValues),
                   );
@@ -510,13 +535,16 @@ const AddItem = ({
             toggleSelectModal={toggleSelectModal}
             onSelect={selectedValue => {
               onSelectDropDownValue(
-                get(selectedValue, 'name'),
+                get(selectModal, 'type') === 'item_type'
+                  ? get(selectedValue, 'value')
+                  : get(selectedValue, 'name'),
                 get(selectModal, 'type'),
               );
             }}
             data={get(selectModal, 'data')}
             placeholder={get(selectModal, 'placeholder')}
             selectModal={selectModal}
+            emptyMessage={get(selectModal, 'emptyMessage')}
           />
         </Modal>
       )}

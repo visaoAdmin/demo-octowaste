@@ -280,21 +280,39 @@ export const getSelectInputFields = jobConfig => [
     name: 'brand',
     list: get(jobConfig, 'brands'),
     placeholder: 'Select brand',
+    searchPlaceholder: 'Search Brands',
     label: 'Brand',
   },
   {
     name: 'category',
     list: get(jobConfig, 'categories'),
     placeholder: 'Select category',
+    searchPlaceholder: 'Search Category',
     label: 'Category',
   },
   {
     name: 'package_type',
     list: get(jobConfig, 'packageTypes'),
     placeholder: 'Select package type',
+    searchPlaceholder: 'Search Package Type',
     label: 'Package type',
   },
 ];
+
+export const getEmptyDataMessage = (type, formValues) => {
+  switch (type) {
+    case 'item_type':
+      return 'No Data found';
+    case 'brand':
+      return get(formValues, 'item_type.value')
+        ? 'No data found, Please select a different type or add a custom brand.'
+        : 'Please select Type before choosing a Brand.';
+    case 'category':
+      return get(formValues, 'brand.value')
+        ? 'No data found, Please select different Brand or add custom a Category.'
+        : 'Please select a brand before choosing a category.';
+  }
+};
 
 export const getJobCardFooter = (role, job) => {
   let renderFooter = '';
@@ -387,6 +405,17 @@ export const dropdownSelect = (
         value: ['', '', ''],
       });
       break;
+    case 'brand':
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        errorMessage: null,
+      });
+      assign(get(formValues, `category`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      break;
     default:
       assign(get(formValues, `${key}`), {
         ...get(formValues, `${key}`),
@@ -401,13 +430,13 @@ export const dropdownSelect = (
 export const getListData = (fields, brands, formValues) => {
   switch (get(fields, 'name')) {
     case 'brand':
-      return brands ? brands : [] ;
+      return brands ? brands : [];
     case 'category':
       const selectedBrand = find(
         brands,
         brand => get(brand, 'name') === get(formValues, 'brand.value'),
       );
-      return get(selectedBrand, 'brand_categories',[]);
+      return get(selectedBrand, 'brand_categories', []);
     case 'package_type':
       return get(fields, 'list', []);
   }

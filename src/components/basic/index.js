@@ -129,7 +129,7 @@ export const EmptyComponent = ({text, buttonText, onClick}) => {
     <View className="relative items-center h-full	space-y-4 flex-1 flex-col	p-3 	">
       <View className="justify-center items-center flex-1 ">
         <NoJobIcon />
-        <Text className="text-lg text-label mt-5">{text}</Text>
+        <Text className="text-lg text-label mt-5 text-center">{text}</Text>
       </View>
       {buttonText && (
         <View className="absolute bottom-0 p-3 flex w-full justify-end items-end ">
