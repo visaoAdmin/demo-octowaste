@@ -100,7 +100,7 @@ export const AdminJobCardFooter = ({job}) => {
 export const Calender = ({onChangeDate, value}) => {
   const [currentDate, setCurrentDate] = useState(moment().format('YYYY-MM-DD'));
   const onDate = val => {
-    console.log("====>onDate called")
+    console.log('====>onDate called');
     onChangeDate(get(val, 'dateString'));
   };
 
@@ -127,14 +127,15 @@ export const Calender = ({onChangeDate, value}) => {
 export const EmptyComponent = ({text, buttonText, onClick}) => {
   return (
     <View className="relative items-center h-full	space-y-4 flex-1 flex-col	p-3 	">
-      <View className="justify-center items-center flex-1 " >
+      <View className="justify-center items-center flex-1 ">
         <NoJobIcon />
         <Text className="text-lg text-label mt-5">{text}</Text>
       </View>
-
-      <View className="absolute bottom-0 p-3 flex w-full justify-end items-end ">
-        <ButtonPrimary type="primary" title={buttonText} onClick={onClick} />
-      </View>
+      {buttonText && (
+        <View className="absolute bottom-0 p-3 flex w-full justify-end items-end ">
+          <ButtonPrimary type="primary" title={buttonText} onClick={onClick} />
+        </View>
+      )}
     </View>
   );
 };

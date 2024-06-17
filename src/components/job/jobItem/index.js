@@ -2,6 +2,7 @@ import {useCallback, useEffect, useState} from 'react';
 import {useDispatch} from 'react-redux';
 import {View, Text, FlatList} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import Modal from 'react-native-modal';
 
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -14,6 +15,8 @@ import Overlay from '../../../common/overlay';
 import {getJobsConfig} from '../../../redux/actions/jobAction';
 import Loader from '../../../common/Loader';
 import ConfirmationModal from '../../../common/confirmationModal';
+import ButtonPrimary from '../../../common/buttonPrimary';
+import SelectModal from '../../selectModal';
 
 const JobItem = ({job, setJob}) => {
   const dispatch = useDispatch();
@@ -30,6 +33,21 @@ const JobItem = ({job, setJob}) => {
     weightUnits: [],
     dimensionsUnits: [],
   });
+
+  // const [selectModal, setSelectModal] = useState({
+  //   visible: false,
+  //   data: {},
+  //   placeholder: '',
+  // });
+
+  // const toggleSelectModal = (placeholder='', data = null) => {
+  //   assign(selectModal, {
+  //     visible: !get(selectModal, 'visible'),
+  //     placeholder,
+  //     data,
+  //   });
+  //   setSelectModal({...selectModal});
+  // };
 
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
@@ -101,8 +119,12 @@ const JobItem = ({job, setJob}) => {
                   {get(item, 'type_name')}
                 </Text>
                 <Text className="text-label ">|</Text>
-                <Text className="text-label text-sm flex-1 truncate" numberOfLines={3}
-                  ellipsizeMode="tail" >{get(item, 'brand')}</Text>
+                <Text
+                  className="text-label text-sm flex-1 truncate"
+                  numberOfLines={3}
+                  ellipsizeMode="tail">
+                  {get(item, 'brand')}
+                </Text>
               </View>
 
               <Text className="text-tertiaryLight text-xs">
@@ -186,6 +208,7 @@ const JobItem = ({job, setJob}) => {
           />
         </Overlay>
       )}
+      
     </View>
   );
 };

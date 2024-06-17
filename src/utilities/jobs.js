@@ -168,7 +168,7 @@ export const getItemPayload = item => {
     },
     package_dimension: {
       unit: get(item, 'dimension.unit'),
-      size: map(get(item, 'dimension.value'),val=>parseFloat(val)) ,
+      size: map(get(item, 'dimension.value'), val => parseFloat(val)),
     },
   };
 };
@@ -349,4 +349,66 @@ export const generateFormattedJobConfig = (jobConfig, result) => {
     })),
   });
   return jobConfig;
+};
+
+export const dropdownSelect = (
+  val,
+  key,
+  jobConfig,
+  formValues,
+  setFormValues,
+) => {
+  switch (key) {
+    case 'item_type':
+      const selectedItemType = find(
+        get(jobConfig, 'itemType'),
+        item => get(item, 'value') === val,
+      );
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        name: get(selectedItemType, 'label'),
+        errorMessage: null,
+      });
+      assign(get(formValues, `brand`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      assign(get(formValues, `category`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      assign(get(formValues, `serial_number`), {
+        show: get(selectedItemType, 'has_serial_number'),
+        value: [''],
+      });
+      assign(get(formValues, `dimension`), {
+        show: get(selectedItemType, 'has_size'),
+        value: ['', '', ''],
+      });
+      break;
+    default:
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        errorMessage: null,
+      });
+      break;
+  }
+  setFormValues({...formValues});
+};
+
+export const getListData = (fields, brands, formValues) => {
+  switch (get(fields, 'name')) {
+    case 'brand':
+      return brands ? brands : [] ;
+    case 'category':
+      const selectedBrand = find(
+        brands,
+        brand => get(brand, 'name') === get(formValues, 'brand.value'),
+      );
+      return get(selectedBrand, 'brand_categories',[]);
+    case 'package_type':
+      return get(fields, 'list', []);
+  }
 };
