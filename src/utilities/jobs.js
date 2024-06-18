@@ -305,11 +305,11 @@ export const getEmptyDataMessage = (type, formValues) => {
       return 'No Data found';
     case 'brand':
       return get(formValues, 'item_type.value')
-        ? 'No data found, Please select a different type or add a custom brand.'
-        : 'Please select Type before choosing a Brand.';
+        ? 'No data found. Please select a different type or add a custom brand.'
+        : 'Please select the type before choosing a brand.';
     case 'category':
       return get(formValues, 'brand.value')
-        ? 'No data found, Please select different Brand or add custom a Category.'
+        ? 'No data found. Please select a different brand or add a custom category.'
         : 'Please select a brand before choosing a category.';
   }
 };

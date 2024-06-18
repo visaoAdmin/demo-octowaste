@@ -1,12 +1,24 @@
 import {useState} from 'react';
-import {View, Text, TouchableOpacity, FlatList, SafeAreaView} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  SafeAreaView,
+} from 'react-native';
 import {Searchbar} from 'react-native-paper';
 import get from 'lodash/get';
 import includes from 'lodash/includes';
 import filter from 'lodash/filter';
 import {EmptyComponent} from '../basic';
 
-const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[], emptyMessage}) => {
+const SelectModal = ({
+  toggleSelectModal,
+  onSelect,
+  placeholder,
+  data = [],
+  emptyMessage,
+}) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredData, setFilteredData] = useState(data);
   const onSearch = val => {
@@ -27,17 +39,19 @@ const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[], emptyMe
 
   return (
     <SafeAreaView className="flex h-full bg-white py-5">
-      <Searchbar
-        theme={{colors: {primary: 'white'}}}
-        style={{backgroundColor: '#F6F8FB'}}
-        icon={'arrow-left'}
-        onIconPress={() => toggleSelectModal()}
-        mode="bar"
-        placeholder={placeholder}
-        onChangeText={val => onSearch(val)}
-        value={searchQuery}
-      />
-      <View className="flex h-full ">
+      <View className="px-3 py-2">
+        <Searchbar
+          style={{backgroundColor: '#F6F8FB'}}
+          icon={'arrow-left'}
+          onIconPress={() => toggleSelectModal()}
+          mode="bar"
+          placeholder={placeholder}
+          onChangeText={val => onSearch(val)}
+          value={searchQuery}
+        />
+      </View>
+      <View className="flex h-full">
+        {filteredData.length > 0 ? (
           <FlatList
             contentContainerStyle={{paddingBottom: 40}}
             data={filteredData}
@@ -51,11 +65,19 @@ const SelectModal = ({toggleSelectModal, onSelect, placeholder, data=[], emptyMe
             )}
             keyExtractor={item => item.id}
           />
-        
+        ) : (
+          data.length > 0 && (
+            <View className="h-full flex">
+              <EmptyComponent text={'No data found'} />
+            </View>
+          )
+        )}
 
         {data.length === 0 && (
           <View className="h-full">
-            <EmptyComponent text={emptyMessage? emptyMessage : "No data found"}  />
+            <EmptyComponent
+              text={emptyMessage ? emptyMessage : 'No data found'}
+            />
           </View>
         )}
       </View>
