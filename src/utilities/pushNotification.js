@@ -2,9 +2,7 @@ import messaging from '@react-native-firebase/messaging';
 import {PermissionsAndroid, Platform} from 'react-native';
 import get from 'lodash/get';
 import {navigate} from './rootNavigation';
-
 import {showMessage} from './helpers';
-
 import {HOME_SCREEN} from '../constants/routes';
 import {
   NEW_USER_ONBOARD,
@@ -15,7 +13,8 @@ import {
   NEW_JOB_ADDED,
   NEW_QUOTE_ARRIVED,
   QUOTE_ACCEPTED,
-  QUOTE_REJECTED
+  QUOTE_REJECTED,
+  QUOTE_UPDATED
 } from '../constants';
 import {JOB_DETAILS_SCREEN, QUATATION_SCREEN} from '../constants/routes';
 import instance from '../remote/axios';
@@ -116,6 +115,7 @@ const notificationNavigationRedirect = (type, id, jobId) => {
     case NEW_QUOTE_ARRIVED:
     case QUOTE_REJECTED:
     case QUOTE_ACCEPTED:
+    case QUOTE_UPDATED:
       navigate(QUATATION_SCREEN, {
         jobId: jobId,
       });

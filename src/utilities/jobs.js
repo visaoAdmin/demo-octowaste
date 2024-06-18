@@ -168,7 +168,7 @@ export const getItemPayload = item => {
     },
     package_dimension: {
       unit: get(item, 'dimension.unit'),
-      size: map(get(item, 'dimension.value'),val=>parseFloat(val)) ,
+      size: map(get(item, 'dimension.value'), val => parseFloat(val)),
     },
   };
 };
@@ -280,21 +280,39 @@ export const getSelectInputFields = jobConfig => [
     name: 'brand',
     list: get(jobConfig, 'brands'),
     placeholder: 'Select brand',
+    searchPlaceholder: 'Search Brands',
     label: 'Brand',
   },
   {
     name: 'category',
     list: get(jobConfig, 'categories'),
     placeholder: 'Select category',
+    searchPlaceholder: 'Search Category',
     label: 'Category',
   },
   {
     name: 'package_type',
     list: get(jobConfig, 'packageTypes'),
     placeholder: 'Select package type',
+    searchPlaceholder: 'Search Package Type',
     label: 'Package type',
   },
 ];
+
+export const getEmptyDataMessage = (type, formValues) => {
+  switch (type) {
+    case 'item_type':
+      return 'No Data found';
+    case 'brand':
+      return get(formValues, 'item_type.value')
+        ? 'No data found. Please select a different type or add a custom brand.'
+        : 'Please select the type before choosing a brand.';
+    case 'category':
+      return get(formValues, 'brand.value')
+        ? 'No data found. Please select a different brand or add a custom category.'
+        : 'Please select a brand before choosing a category.';
+  }
+};
 
 export const getJobCardFooter = (role, job) => {
   let renderFooter = '';
@@ -349,4 +367,77 @@ export const generateFormattedJobConfig = (jobConfig, result) => {
     })),
   });
   return jobConfig;
+};
+
+export const dropdownSelect = (
+  val,
+  key,
+  jobConfig,
+  formValues,
+  setFormValues,
+) => {
+  switch (key) {
+    case 'item_type':
+      const selectedItemType = find(
+        get(jobConfig, 'itemType'),
+        item => get(item, 'value') === val,
+      );
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        name: get(selectedItemType, 'label'),
+        errorMessage: null,
+      });
+      assign(get(formValues, `brand`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      assign(get(formValues, `category`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      assign(get(formValues, `serial_number`), {
+        show: get(selectedItemType, 'has_serial_number'),
+        value: [''],
+      });
+      assign(get(formValues, `dimension`), {
+        show: get(selectedItemType, 'has_size'),
+        value: ['', '', ''],
+      });
+      break;
+    case 'brand':
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        errorMessage: null,
+      });
+      assign(get(formValues, `category`), {
+        value: undefined,
+        errorMessage: null,
+      });
+      break;
+    default:
+      assign(get(formValues, `${key}`), {
+        ...get(formValues, `${key}`),
+        value: val,
+        errorMessage: null,
+      });
+      break;
+  }
+  setFormValues({...formValues});
+};
+
+export const getListData = (fields, brands, formValues) => {
+  switch (get(fields, 'name')) {
+    case 'brand':
+      return brands ? brands : [];
+    case 'category':
+      const selectedBrand = find(
+        brands,
+        brand => get(brand, 'name') === get(formValues, 'brand.value'),
+      );
+      return get(selectedBrand, 'brand_categories', []);
+    case 'package_type':
+      return get(fields, 'list', []);
+  }
 };

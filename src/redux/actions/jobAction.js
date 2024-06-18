@@ -52,7 +52,20 @@ export const getJobsConfig =
   () =>
   (dispatch, getState, {api}) => {
     return api
-      .get(JOBS_CONFIG)
+      .get(`${JOBS_CONFIG}/1`)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const getJobsConfig2 =
+  params =>
+  (dispatch, getState, {api}) => {
+    return api
+      .get(getUrl(`${JOBS_CONFIG}/2`, params))
       .then(result => {
         return result;
       })

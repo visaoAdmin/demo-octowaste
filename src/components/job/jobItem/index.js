@@ -1,7 +1,8 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useState, useRef} from 'react';
 import {useDispatch} from 'react-redux';
 import {View, Text, FlatList} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import Modal from 'react-native-modal';
 
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -30,6 +31,7 @@ const JobItem = ({job, setJob}) => {
     weightUnits: [],
     dimensionsUnits: [],
   });
+  const scrollViewRef = useRef(null);
 
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
@@ -101,8 +103,12 @@ const JobItem = ({job, setJob}) => {
                   {get(item, 'type_name')}
                 </Text>
                 <Text className="text-label ">|</Text>
-                <Text className="text-label text-sm flex-1 truncate" numberOfLines={3}
-                  ellipsizeMode="tail" >{get(item, 'brand')}</Text>
+                <Text
+                  className="text-label text-sm flex-1 truncate"
+                  numberOfLines={3}
+                  ellipsizeMode="tail">
+                  {get(item, 'brand')}
+                </Text>
               </View>
 
               <Text className="text-tertiaryLight text-xs">
@@ -154,6 +160,10 @@ const JobItem = ({job, setJob}) => {
     fetchJobsConfig();
   }, []);
 
+  const onScroll = scrollvalue => {
+    scrollViewRef.current.scrollTo({x: 0, y: scrollvalue, animated: true});
+  };
+
   return (
     <View>
       <Loader loading={loading} />
@@ -175,7 +185,10 @@ const JobItem = ({job, setJob}) => {
       </JobEntitySection>
 
       {get(itemModal, 'visible') && (
-        <Overlay visible={get(itemModal, 'visible')} toggle={toggleModal}>
+        <Overlay
+          visible={get(itemModal, 'visible')}
+          toggle={toggleModal}
+          scrollViewRef={scrollViewRef}>
           <AddItem
             toggleModal={toggleModal}
             label="Add Item Details"
@@ -183,6 +196,7 @@ const JobItem = ({job, setJob}) => {
             onSuccess={onSuccess}
             itemModal={itemModal}
             footer
+            onScroll={onScroll}
           />
         </Overlay>
       )}

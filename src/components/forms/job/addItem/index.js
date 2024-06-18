@@ -1,14 +1,18 @@
-import {useCallback, useState, useRef} from 'react';
+import {useCallback, useState, useRef, useEffect} from 'react';
+import {useDispatch} from 'react-redux';
 import {View, Text, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import find from 'lodash/find';
+import filter from 'lodash/filter';
 import map from 'lodash/map';
 import pullAt from 'lodash/pullAt';
-import some from 'lodash/some'
-import capitalize from 'lodash/capitalize'
+import some from 'lodash/some';
+import capitalize from 'lodash/capitalize';
+import Modal from 'react-native-modal';
+import SelectModal from '../../../selectModal';
 
 import InputPrimary from '../../../../common/inputPrimary';
 import ButtonPrimary from '../../../../common/buttonPrimary';
@@ -16,6 +20,7 @@ import DropDownPrimary from '../../../../common/dropdownPrimary';
 import {
   getDimensionUnitName,
   getWeightUnitName,
+  dropdownSelect,
 } from '../../../../utilities/jobs';
 
 import MenuPrimary from '../../../../common/menuPrimary';
@@ -25,6 +30,10 @@ import {
   getitemsInitialValues,
   getSelectInputFields,
 } from '../../../../utilities/jobs';
+import Loader from '../../../../common/Loader';
+import {getJobsConfig2} from '../../../../redux/actions/jobAction';
+import {getListData} from '../../../../utilities/jobs';
+import {getEmptyDataMessage} from '../../../../utilities/jobs';
 
 const AddItem = ({
   type = 'add',
@@ -34,24 +43,42 @@ const AddItem = ({
   toggleModal,
   onSuccess,
   footer,
+  onScroll,
 }) => {
+  const dispatch = useDispatch();
   const isDisabled = type === 'view';
+  const [brands, setBrands] = useState([]);
+
   const inputRefs = {
     brand: useRef(),
     category: useRef(),
     package_type: useRef(),
   };
-
-  const itemModalData = {
-    ...get(itemModal, 'data'),
-    brandCustomField : !some(get(jobConfig,'brands'),{name : get(itemModal, 'data.brand')}),
-    categoryCustomField : !some(get(jobConfig,'categories'),{name : get(itemModal, 'data.category')}),
-    packageCustomField : !some(get(jobConfig,'packageTypes'),{name : get(itemModal, 'data.packaging_type')})
-  }
+  const [loading, setLoading] = useState(false);
 
   const [formValues, setFormValues] = useState(
-    getitemsInitialValues(get(itemModal, 'edit'), itemModalData),
+    getitemsInitialValues(get(itemModal, 'edit'), {}),
   );
+
+  const [selectModal, setSelectModal] = useState({
+    visible: false,
+    data: {},
+    placeholder: '',
+    type: null,
+    emptyMessage: '',
+  });
+
+  const toggleSelectModal = (placeholder = '', type = null, data = null) => {
+    const emptyMessage = getEmptyDataMessage(type, formValues);
+    assign(selectModal, {
+      visible: !get(selectModal, 'visible'),
+      placeholder,
+      data,
+      type,
+      emptyMessage,
+    });
+    setSelectModal({...selectModal});
+  };
 
   const focusRef = {
     quantityRef: useRef(),
@@ -76,36 +103,10 @@ const AddItem = ({
   };
 
   const onSelectDropDownValue = (val, key) => {
-    switch (key) {
-      case 'item_type':
-        const selectedItemType = find(
-          get(jobConfig, 'itemType'),
-          item => get(item, 'value') === val,
-        );
-        assign(get(formValues, `${key}`), {
-          ...get(formValues, `${key}`),
-          value: val,
-          name: get(selectedItemType, 'label'),
-          errorMessage: null,
-        });
-        assign(get(formValues, `serial_number`), {
-          show: get(selectedItemType, 'has_serial_number'),
-          value: [''],
-        });
-        assign(get(formValues, `dimension`), {
-          show: get(selectedItemType, 'has_size'),
-          value: ['', '', ''],
-        });
-        break;
-      default:
-        assign(get(formValues, `${key}`), {
-          ...get(formValues, `${key}`),
-          value: val,
-          errorMessage: null,
-        });
-        break;
+    dropdownSelect(val, key, jobConfig, formValues, setFormValues);
+    if (key === 'item_type') {
+      fetchJobTypeConfig(val);
     }
-    setFormValues({...formValues});
   };
 
   const toggleField = key => {
@@ -129,27 +130,81 @@ const AddItem = ({
     }
   };
 
+  const fetchJobTypeConfig = (val, isInitial = false) => {
+    setLoading(true);
+    dispatch(getJobsConfig2({type: val}))
+      .then(result => {
+        setBrands(result);
+        if (get(itemModal, 'edit') && isInitial) {
+          const selectedBrand = find(
+            result,
+            brand => get(brand, 'name') === get(itemModal, 'data.brand'),
+          );
+          const selectedCategory = find(
+            get(selectedBrand, 'brand_categories'),
+            category =>
+              get(category, 'name') === get(itemModal, 'data.category'),
+          );
+          setFormValues(
+            getitemsInitialValues(get(itemModal, 'edit'), {
+              ...get(itemModal, 'data'),
+              brandCustomField: !!!selectedBrand,
+              categoryCustomField: !!!selectedCategory,
+              packageCustomField: !some(get(jobConfig, 'packageTypes'), {
+                name: get(itemModal, 'data.packaging_type'),
+              }),
+            }),
+          );
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    get(itemModal, 'edit') &&
+      fetchJobTypeConfig(get(itemModal, 'data.type'), true);
+  }, []);
+
   return (
     <>
+      <Loader loading={loading} />
       <View className="mb-4">
         <Text className="text-label text-lg">{label}</Text>
       </View>
       <View className="space-y-3  ">
         <View style={{zIndex: 999}}>
-          <DropDownPrimary
-            list={get(jobConfig, 'itemType', [])}
-            label={'Select Item'}
-            placeholder="Select item type"
-            required={true}
-            value={get(formValues, 'item_type.value')}
-            onSelectValue={val => onSelectDropDownValue(val, 'item_type')}
-            disabled={isDisabled}
-            errorMessage={get(formValues, 'item_type.errorMessage', null)}
-          />
+          <TouchableOpacity
+            onPress={() => {
+              toggleSelectModal(
+                'Search Type',
+                'item_type',
+                get(jobConfig, 'itemType', []),
+              );
+            }}>
+            <View pointerEvents="none">
+              <InputPrimary
+                Props={{
+                  value: get(formValues, 'item_type.value')
+                    ? get(formValues, 'item_type.name')
+                    : null,
+                }}
+                required={true}
+                disabled={isDisabled}
+                label={'Select Type'}
+                errorMessage={
+                  get(formValues, `item_type.errorMessage`, null) || null
+                }
+              />
+            </View>
+          </TouchableOpacity>
         </View>
         {map(selectInputFields, (fields, index) =>
           get(formValues, `${get(fields, 'name')}.customField`) ? (
             <InputPrimary
+              key={index}
               label={get(fields, 'label')}
               errorMessage={get(
                 formValues,
@@ -169,23 +224,45 @@ const AddItem = ({
               }}
             />
           ) : (
-            <View style={{zIndex: 100 - index + 1}}>
-              <DropDownPrimary
-                list={get(fields, 'list', [])}
-                label={get(fields, 'placeholder')}
-                value={get(formValues, `${get(fields, 'name')}.value`)}
-                onSelectValue={val =>
-                  onSelectDropDownValue(val, get(fields, 'name'))
-                }
-                required={true}
-                disabled={isDisabled}
-                errorMessage={get(
-                  formValues,
-                  `${get(fields, 'name')}.errorMessage`,
-                  null,
+            <View>
+              <TouchableOpacity
+                onPress={() => {
+                  toggleSelectModal(
+                    get(fields, 'searchPlaceholder'),
+                    get(fields, 'name'),
+                    getListData(fields, brands, formValues),
+                  );
+                }}>
+                <View pointerEvents="none">
+                  <InputPrimary
+                    Props={{
+                      value: get(formValues, `${get(fields, 'name')}.value`)
+                        ? get(formValues, `${get(fields, 'name')}.value`)
+                        : null,
+                    }}
+                    required={true}
+                    disabled={isDisabled}
+                    label={get(fields, 'placeholder')}
+                    errorMessage={
+                      get(
+                        formValues,
+                        `${get(fields, 'name')}.errorMessage`,
+                        null,
+                      ) || null
+                    }
+                  />
+                </View>
+              </TouchableOpacity>
+              <View className=" justify-end items-end flex">
+                {toggleField && !isDisabled && (
+                  <TouchableOpacity
+                    onPress={() => toggleField(get(fields, 'name'))}>
+                    <Text className="text-green-900 text-sm underline">
+                      Add custom
+                    </Text>
+                  </TouchableOpacity>
                 )}
-                toggleField={() => toggleField(get(fields, 'name'))}
-              />
+              </View>
             </View>
           ),
         )}
@@ -203,7 +280,12 @@ const AddItem = ({
             onChangeText: text => {
               handleInput(text, 'quantity');
             },
-            onSubmitEditing: () => get(focusRef, 'weightRef').current.focus(),
+            onSubmitEditing: () => {
+              get(focusRef, 'weightRef').current.focus();
+              onScroll(250);
+            },
+            onFocus:()=>onScroll(150)
+            
           }}
         />
         <View className="flex-row space-x-4 items-center">
@@ -217,17 +299,17 @@ const AddItem = ({
                 get(formValues, 'weight.unit'),
               )}
             </Text>
-              <MenuPrimary
-                label={<Icon name="arrow-drop-down" size={40} />}
-                menuItems={get(jobConfig, 'weightUnits', [])}
-                onSelectValue={val => {
-                  assign(get(formValues, 'weight'), {
-                    unit: val,
-                  });
-                  setFormValues({...formValues});
-                }}
-                isDisabled={isDisabled}
-              />
+            <MenuPrimary
+              label={<Icon name="arrow-drop-down" size={40} />}
+              menuItems={get(jobConfig, 'weightUnits', [])}
+              onSelectValue={val => {
+                assign(get(formValues, 'weight'), {
+                  unit: val,
+                });
+                setFormValues({...formValues});
+              }}
+              isDisabled={isDisabled}
+            />
           </View>
         </View>
         <InputPrimary
@@ -239,10 +321,13 @@ const AddItem = ({
             keyboardType: 'numeric',
             value: String(get(formValues, 'weight.value', '')),
             onChangeText: text => {
-               handleInput(text, 'weight');
+              handleInput(text, 'weight');
             },
             returnKeyType: 'done',
-            onSubmitEditing: () => get(focusRef, 'widthRef').current.focus(),
+            onSubmitEditing: () => {
+              get(focusRef, 'widthRef').current.focus();
+              onScroll(350);
+            },
             ref: get(focusRef, 'weightRef'),
           }}
         />
@@ -260,17 +345,17 @@ const AddItem = ({
                     get(formValues, 'dimension.unit'),
                   )}
                 </Text>
-                  <MenuPrimary
-                    label={<Icon name="arrow-drop-down" size={40} />}
-                    menuItems={get(jobConfig, 'dimensionsUnits', [])}
-                    onSelectValue={val => {
-                      assign(get(formValues, 'dimension'), {
-                        unit: val,
-                      });
-                      setFormValues({...formValues});
-                    }}
-                    isDisabled={isDisabled}
-                  />
+                <MenuPrimary
+                  label={<Icon name="arrow-drop-down" size={40} />}
+                  menuItems={get(jobConfig, 'dimensionsUnits', [])}
+                  onSelectValue={val => {
+                    assign(get(formValues, 'dimension'), {
+                      unit: val,
+                    });
+                    setFormValues({...formValues});
+                  }}
+                  isDisabled={isDisabled}
+                />
               </View>
             </View>
 
@@ -283,7 +368,7 @@ const AddItem = ({
                   edit={!isDisabled}
                   Props={{
                     keyboardType: 'numeric',
-                    
+
                     value:
                       String(
                         get(get(formValues, 'dimension.value', []), '0'),
@@ -295,9 +380,11 @@ const AddItem = ({
                       handleInput(text, 'width');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
-                      get(focusRef, 'lengthRef').current.focus(),
+                        get(focusRef, 'lengthRef').current.focus();
+                        onScroll(350);
+                    },
                     ref: get(focusRef, 'widthRef'),
                   }}
                 />
@@ -321,9 +408,11 @@ const AddItem = ({
                       handleInput(text, 'length');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
-                      get(focusRef, 'heightRef').current.focus(),
+                        get(focusRef, 'heightRef').current.focus();
+                        onScroll(350);
+                    },
                     ref: get(focusRef, 'lengthRef'),
                   }}
                 />
@@ -347,9 +436,11 @@ const AddItem = ({
                       handleInput(text, 'height');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'serial_number.show') &&
-                      get(focusRef, 'serialRef').current.focus(),
+                        get(focusRef, 'serialRef').current.focus();
+                        onScroll(450)
+                    },
                     ref: get(focusRef, 'heightRef'),
                   }}
                 />
@@ -375,7 +466,7 @@ const AddItem = ({
                       edit={!isDisabled}
                       Props={{
                         key: index,
-                        
+
                         value:
                           get(
                             get(formValues, 'serial_number.value', []),
@@ -430,6 +521,29 @@ const AddItem = ({
             onClick={type === 'add' ? onSaveItem : toggleModal}
           />
         </View>
+      )}
+      {get(selectModal, 'visible') && (
+        <Modal
+          isVisible={get(selectModal, 'visible')}
+          animationIn="slideInRight"
+          animationOut="slideOutRight"
+          className="p-0 m-0">
+          <SelectModal
+            toggleSelectModal={toggleSelectModal}
+            onSelect={selectedValue => {
+              onSelectDropDownValue(
+                get(selectModal, 'type') === 'item_type'
+                  ? get(selectedValue, 'value')
+                  : get(selectedValue, 'name'),
+                get(selectModal, 'type'),
+              );
+            }}
+            data={get(selectModal, 'data')}
+            placeholder={get(selectModal, 'placeholder')}
+            selectModal={selectModal}
+            emptyMessage={get(selectModal, 'emptyMessage')}
+          />
+        </Modal>
       )}
     </>
   );
