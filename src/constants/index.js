@@ -13,3 +13,4 @@ export const NEW_JOB_ADDED = "new-job-added";
 export const NEW_QUOTE_ARRIVED = "new-quote-arrived";
 export const QUOTE_ACCEPTED = "quote-accepted";
 export const QUOTE_REJECTED = "quote-rejected";
+export const QUOTE_UPDATED = "quote-updated";
