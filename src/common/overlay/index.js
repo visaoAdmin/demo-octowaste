@@ -11,7 +11,7 @@ import ToastComponent from '../Toast';
 
 const {height: windowHeight} = Dimensions.get('window');
 
-const Overlay = ({children, visible, toggle, footer}) => {
+const Overlay = ({children, visible, toggle, footer, scrollViewRef=null}) => {
   return (
     <Modal
       onBackdropPress={toggle}
@@ -28,7 +28,7 @@ const Overlay = ({children, visible, toggle, footer}) => {
             <View className="w-8 h-1 rounded-full bg-textprimary" />
           </TouchableOpacity>
         </View>
-        <ScrollView keyboardShouldPersistTaps = 'always'>
+        <ScrollView keyboardShouldPersistTaps = 'always' ref={scrollViewRef}>
           <View className="px-4">{children}</View>
           {footer && (
             <View className="h-20 bottom-0 w-full justify-center items-center px-6 border border-selectedprimary">

@@ -39,7 +39,7 @@ const SelectModal = ({
 
   return (
     <SafeAreaView className="flex h-full bg-white py-5">
-      <View className="px-3 py-2">
+      <View className="px-1">
         <Searchbar
           style={{backgroundColor: '#F6F8FB'}}
           icon={'arrow-left'}
@@ -68,7 +68,7 @@ const SelectModal = ({
         ) : (
           data.length > 0 && (
             <View className="h-full flex">
-              <EmptyComponent text={'No data found'} />
+              <EmptyComponent text={'No results found.'} />
             </View>
           )
         )}
@@ -76,7 +76,7 @@ const SelectModal = ({
         {data.length === 0 && (
           <View className="h-full">
             <EmptyComponent
-              text={emptyMessage ? emptyMessage : 'No data found'}
+              text={emptyMessage ? emptyMessage : 'No results found.'}
             />
           </View>
         )}

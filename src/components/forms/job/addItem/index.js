@@ -43,6 +43,7 @@ const AddItem = ({
   toggleModal,
   onSuccess,
   footer,
+  onScroll,
 }) => {
   const dispatch = useDispatch();
   const isDisabled = type === 'view';
@@ -263,24 +264,6 @@ const AddItem = ({
                 )}
               </View>
             </View>
-            // <View style={{zIndex: 100 - index + 1}}>
-            //   <DropDownPrimary
-            //     list={get(fields, 'list', [])}
-            //     label={get(fields, 'placeholder')}
-            //     value={get(formValues, `${get(fields, 'name')}.value`)}
-            //     onSelectValue={val =>
-            //       onSelectDropDownValue(val, get(fields, 'name'))
-            //     }
-            //     required={true}
-            //     disabled={isDisabled}
-            //     errorMessage={get(
-            //       formValues,
-            //       `${get(fields, 'name')}.errorMessage`,
-            //       null,
-            //     )}
-            //     toggleField={() => toggleField(get(fields, 'name'))}
-            //   />
-            // </View>
           ),
         )}
 
@@ -297,7 +280,12 @@ const AddItem = ({
             onChangeText: text => {
               handleInput(text, 'quantity');
             },
-            onSubmitEditing: () => get(focusRef, 'weightRef').current.focus(),
+            onSubmitEditing: () => {
+              get(focusRef, 'weightRef').current.focus();
+              onScroll(250);
+            },
+            onFocus:()=>onScroll(150)
+            
           }}
         />
         <View className="flex-row space-x-4 items-center">
@@ -336,7 +324,10 @@ const AddItem = ({
               handleInput(text, 'weight');
             },
             returnKeyType: 'done',
-            onSubmitEditing: () => get(focusRef, 'widthRef').current.focus(),
+            onSubmitEditing: () => {
+              get(focusRef, 'widthRef').current.focus();
+              onScroll(350);
+            },
             ref: get(focusRef, 'weightRef'),
           }}
         />
@@ -389,9 +380,11 @@ const AddItem = ({
                       handleInput(text, 'width');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
-                      get(focusRef, 'lengthRef').current.focus(),
+                        get(focusRef, 'lengthRef').current.focus();
+                        onScroll(350);
+                    },
                     ref: get(focusRef, 'widthRef'),
                   }}
                 />
@@ -415,9 +408,11 @@ const AddItem = ({
                       handleInput(text, 'length');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
-                      get(focusRef, 'heightRef').current.focus(),
+                        get(focusRef, 'heightRef').current.focus();
+                        onScroll(350);
+                    },
                     ref: get(focusRef, 'lengthRef'),
                   }}
                 />
@@ -441,9 +436,11 @@ const AddItem = ({
                       handleInput(text, 'height');
                     },
                     returnKeyType: 'done',
-                    onSubmitEditing: () =>
+                    onSubmitEditing: () => {
                       get(formValues, 'serial_number.show') &&
-                      get(focusRef, 'serialRef').current.focus(),
+                        get(focusRef, 'serialRef').current.focus();
+                        onScroll(450)
+                    },
                     ref: get(focusRef, 'heightRef'),
                   }}
                 />
