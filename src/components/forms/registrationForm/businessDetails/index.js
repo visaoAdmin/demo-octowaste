@@ -1,6 +1,8 @@
 import {View, Text} from 'react-native';
 import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get';
+import trim from 'lodash/trim'
+
 const BusinessDetails = ({formValues, handleInput}) => {
   return (
     <View className="flex flex-col space-y-4 mx-4">
@@ -39,7 +41,7 @@ const BusinessDetails = ({formValues, handleInput}) => {
           Props={{
             value: get(formValues, 'abn_number.value') || null,
             onChangeText: text => {
-              handleInput(text, 'abn_number');
+              handleInput(trim(text), 'abn_number');
             },
           }}
         />

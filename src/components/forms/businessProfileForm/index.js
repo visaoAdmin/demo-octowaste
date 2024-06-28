@@ -2,6 +2,8 @@ import {View, Text, TouchableOpacity} from 'react-native';
 import get from 'lodash/get';
 import map from 'lodash/map';
 import assign from 'lodash/assign';
+import trim from 'lodash/trim'
+import replace from 'lodash/replace'
 
 import InputPrimary from '../../../common/inputPrimary';
 import ButtonPrimary from '../../../common/buttonPrimary';
@@ -34,7 +36,7 @@ const BusinessDetailsForm = ({
     let payload = {};
     map(formValues, (obj, key) =>
       assign(payload, {
-        [`${key}`]: get(obj, 'value'),
+        [`${key}`]: key ==="abn_number" ? replace(get(obj, 'value'),/\s+/g, '') : get(obj, 'value'),
       }),
     );
     onUpdate(getBusinessProfilePayload(payload));
@@ -88,7 +90,7 @@ const BusinessDetailsForm = ({
             Props={{
               value: get(formValues, 'abn_number.value') || null,
               onChangeText: text => {
-                handleInput(text, 'abn_number');
+                handleInput(trim(text), 'abn_number');
               },
             }}
           />

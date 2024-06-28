@@ -2,6 +2,7 @@ import map from 'lodash/map';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import pick from 'lodash/pick';
+import replace from 'lodash/replace'
 import AuthValidator from './validators/AuthValidors';
 import {getButtonDisabled} from './helpers';
 
@@ -55,7 +56,7 @@ export const validateBusinessDetails = (formValues, setFormValues) => {
   let payload = {};
   map(formValues, (obj, key) =>
     assign(payload, {
-      [`${key}`]: get(obj, 'value'),
+      [`${key}`]: key ==="abn_number" ? replace(get(obj, 'value'),/\s+/g, '') : get(obj, 'value'),
     }),
   );
   let validatorObj = new AuthValidator().validate(
