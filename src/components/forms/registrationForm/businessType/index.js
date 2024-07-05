@@ -21,7 +21,7 @@ const BusinessType = ({formValues, handleInput}) => {
             </View>
             <View className="justify-center ">
               <Text className="text-2xl text-tertiary">
-                Register as Recycle
+                Register as Recycler
               </Text>
             </View>
           </TouchableOpacity>
