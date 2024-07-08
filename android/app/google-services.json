@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "105578420410",
+    "project_id": "octawaste",
+    "storage_bucket": "octawaste.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105578420410:android:24ad8b046ee4e764658a83",
+        "android_client_info": {
+          "package_name": "com.octowasteapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5Dvm8s0Ea8af9d_BXfcKUdGn631b5-lU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
