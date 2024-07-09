@@ -21,6 +21,7 @@
 		7699B88040F8A987B510C191 /* libPods-OctowasteApp-OctowasteAppTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-OctowasteApp-OctowasteAppTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		943E38172BEF40FF00D7FAB3 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 943E38162BEF40FF00D7FAB3 /* UserNotifications.framework */; };
+		948215EA2C3D661E0028A58D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 948215E92C3D661E0028A58D /* GoogleService-Info.plist */; };
 		9C212F3EE57F44E29ED3B65F /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70218B23ECAC40748B4376E2 /* Roboto-Thin.ttf */; };
 		9DD406D8D79547E08C54F7B5 /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 158FAE6F975D45BDA3EC329D /* Roboto-LightItalic.ttf */; };
 		AEBAA5862DEA4BE692B8E8B8 /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 80FBF2F53BA44898BBDDBCF3 /* Roboto-Medium.ttf */; };
@@ -65,6 +66,7 @@
 		89C6BE57DB24E9ADA2F236DE /* Pods-OctowasteApp-OctowasteAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OctowasteApp-OctowasteAppTests.release.xcconfig"; path = "Target Support Files/Pods-OctowasteApp-OctowasteAppTests/Pods-OctowasteApp-OctowasteAppTests.release.xcconfig"; sourceTree = "<group>"; };
 		93E9CE3CC35941E4967544DD /* Roboto-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-ThinItalic.ttf"; path = "../assets/fonts/Roboto-ThinItalic.ttf"; sourceTree = "<group>"; };
 		943E38162BEF40FF00D7FAB3 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		948215E92C3D661E0028A58D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		A244DA6F4FAF4F668CA873EC /* Roboto-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; };
 		BA34245233B448469B2571D6 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Bold.ttf"; path = "../assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		BFBEF3FFA8594369971BF5BB /* Roboto-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-BoldItalic.ttf"; path = "../assets/fonts/Roboto-BoldItalic.ttf"; sourceTree = "<group>"; };
@@ -144,6 +146,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				948215E92C3D661E0028A58D /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* OctowasteApp */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* OctowasteAppTests */,
@@ -292,6 +295,7 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				948215EA2C3D661E0028A58D /* GoogleService-Info.plist in Resources */,
 				FA5A7BEA39A949BF8F932AFF /* Roboto-Black.ttf in Resources */,
 				BB785951F30B46CB88DCB2C6 /* Roboto-BlackItalic.ttf in Resources */,
 				66FD6078A082444782DB6556 /* Roboto-Bold.ttf in Resources */,
@@ -656,11 +660,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-Wl",
-					"-ld_classic",
-				);
+				OTHER_LDFLAGS = "$(inherited)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -728,11 +728,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-Wl",
-					"-ld_classic",
-				);
+				OTHER_LDFLAGS = "$(inherited)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
