@@ -168,6 +168,8 @@ const AddItem = ({
       fetchJobTypeConfig(get(itemModal, 'data.type'), true);
   }, []);
 
+  console.log('check fomrvalues --->', formValues);
+
   return (
     <>
       <Loader loading={loading} />
@@ -284,8 +286,7 @@ const AddItem = ({
               get(focusRef, 'weightRef').current.focus();
               onScroll(250);
             },
-            onFocus:()=>onScroll(150)
-            
+            onFocus: () => onScroll(150),
           }}
         />
         <View className="flex-row space-x-4 items-center">
@@ -325,8 +326,10 @@ const AddItem = ({
             },
             returnKeyType: 'done',
             onSubmitEditing: () => {
-              get(focusRef, 'widthRef').current.focus();
-              onScroll(350);
+              if (get(formValues, 'item_type.value') !== 4) {
+                get(focusRef, 'widthRef').current.focus();
+                onScroll(350);
+              }
             },
             ref: get(focusRef, 'weightRef'),
           }}
@@ -383,7 +386,7 @@ const AddItem = ({
                     onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
                         get(focusRef, 'lengthRef').current.focus();
-                        onScroll(350);
+                      onScroll(350);
                     },
                     ref: get(focusRef, 'widthRef'),
                   }}
@@ -411,7 +414,7 @@ const AddItem = ({
                     onSubmitEditing: () => {
                       get(formValues, 'dimension.show') &&
                         get(focusRef, 'heightRef').current.focus();
-                        onScroll(350);
+                      onScroll(350);
                     },
                     ref: get(focusRef, 'lengthRef'),
                   }}
@@ -439,7 +442,7 @@ const AddItem = ({
                     onSubmitEditing: () => {
                       get(formValues, 'serial_number.show') &&
                         get(focusRef, 'serialRef').current.focus();
-                        onScroll(450)
+                      onScroll(450);
                     },
                     ref: get(focusRef, 'heightRef'),
                   }}

@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import VersionInfo from 'react-native-version-info';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
+import {View, Text, Image, TouchableOpacity, ScrollView} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
 import Config from 'react-native-config';
@@ -18,18 +18,18 @@ import DollorIcon from '../../../assets/common/dollar.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
-import {truncateText} from '../../utilities/helpers'
+import {truncateText} from '../../utilities/helpers';
 
 import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
   PAYMENTS,
   HELP_AND_SUPPORT_SCREEN,
-  RECYCLER_PAYMENT_SCREEN
+  RECYCLER_PAYMENT_SCREEN,
 } from '../../constants/routes';
 
 import styles from './styles';
-const buttons = (navigation, isSeeker,isRecycler) => {
+const buttons = (navigation, isSeeker, isRecycler) => {
   const navigationLinks = [
     {
       text: 'Business Profile',
@@ -93,7 +93,6 @@ const ProfileScreen = ({navigation}) => {
   const isSeeker = get(user, 'role.value') === 2;
   const isRecycler = get(user, 'role.value') === 3;
 
-
   const onLogout = () => {
     if (fcm) {
       setLoading(true);
@@ -143,31 +142,34 @@ const ProfileScreen = ({navigation}) => {
           <Text className="font-medium">{get(user, 'role.name')}</Text>
         </View>
       </View>
-      <View className="basis-7/12 pt-6">
-        {map(buttons(navigation, isSeeker,isRecycler), button => (
-          <ProfileButtons
-            icon={get(button, 'icon')}
-            text={get(button, 'text')}
-            redirect={get(button, 'redirect')}
-          />
-        ))}
-      </View>
-      <View className="justify-center items-center ">
-        <View className="w-30">
-          <ButtonPrimary
-            title="Logout"
-            type="secondary"
-            textStyle={styles.buttonText}
-            onClick={onLogout}
-          />
-        </View>
-        <View className="pt-10">
-          <Text className="text-primary">
-            {' '}
-            Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion}) [
-            {`${getEnviorment()}`}]
-          </Text>
-        </View>
+      <View className="basis-9/12 pt-6">
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {map(buttons(navigation, isSeeker, isRecycler), button => (
+            <ProfileButtons
+              icon={get(button, 'icon')}
+              text={get(button, 'text')}
+              redirect={get(button, 'redirect')}
+            />
+          ))}
+
+          <View className="justify-center items-center pt-6">
+            <View className="w-30">
+              <ButtonPrimary
+                title="Logout"
+                type="secondary"
+                textStyle={styles.buttonText}
+                onClick={onLogout}
+              />
+            </View>
+            <View className="py-7">
+              <Text className="text-primary">
+                {' '}
+                Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion}) [
+                {`${getEnviorment()}`}]
+              </Text>
+            </View>
+          </View>
+        </ScrollView>
       </View>
     </View>
   );
