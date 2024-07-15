@@ -168,8 +168,6 @@ const AddItem = ({
       fetchJobTypeConfig(get(itemModal, 'data.type'), true);
   }, []);
 
-  console.log('check fomrvalues --->', formValues);
-
   return (
     <>
       <Loader loading={loading} />
