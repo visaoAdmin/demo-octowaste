@@ -1,35 +1,39 @@
 import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import VersionInfo from 'react-native-version-info';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
+import {View, Text, Image, TouchableOpacity, ScrollView} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
+import assign from 'lodash/assign';
 import Config from 'react-native-config';
 
-import {unSubscribeFcmToken} from '../../redux/actions/authAction';
+import {
+  unSubscribeFcmToken,
+  deleteAccount,
+} from '../../redux/actions/authAction';
 import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
 import LockIcon from '../../../assets/common/lock.svg';
 import CreditCardIcon from '../../../assets/common/creditCard1.svg';
-import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
 import DollorIcon from '../../../assets/common/dollar.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
-import {truncateText} from '../../utilities/helpers'
+import {truncateText} from '../../utilities/helpers';
+import ConfirmationModal from '../../common/confirmationModal';
 
 import {
   BUSINESS_PROFILE_SCREEN,
   CHANGE_PASSWORD_SCREEN,
   PAYMENTS,
   HELP_AND_SUPPORT_SCREEN,
-  RECYCLER_PAYMENT_SCREEN
+  RECYCLER_PAYMENT_SCREEN,
 } from '../../constants/routes';
 
 import styles from './styles';
-const buttons = (navigation, isSeeker,isRecycler) => {
+const buttons = (navigation, isSeeker, isRecycler) => {
   const navigationLinks = [
     {
       text: 'Business Profile',
@@ -93,7 +97,6 @@ const ProfileScreen = ({navigation}) => {
   const isSeeker = get(user, 'role.value') === 2;
   const isRecycler = get(user, 'role.value') === 3;
 
-
   const onLogout = () => {
     if (fcm) {
       setLoading(true);
@@ -114,6 +117,19 @@ const ProfileScreen = ({navigation}) => {
     }
   };
 
+  const onDeleteAccount = () => {
+    dispatch(deleteAccount())
+      .then(() => {
+        setLoading(false);
+        dispatch({
+          type: USER_LOGGED_OUT,
+        });
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
   const getEnviorment = () => {
     switch (Config.NODE_ENV) {
       case 'development':
@@ -123,6 +139,21 @@ const ProfileScreen = ({navigation}) => {
       case 'production':
         return 'P';
     }
+  };
+
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: 'Are you sure you want to delete this account ?',
+    description:
+      'Deleting your account will remove all of your information from out database. This cannot be undone',
+    onOk: onDeleteAccount,
+  });
+
+  const toggleConfirmationModal = () => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+    });
+    setConfirmationModal({...confirmationModal});
   };
 
   return (
@@ -143,32 +174,61 @@ const ProfileScreen = ({navigation}) => {
           <Text className="font-medium">{get(user, 'role.name')}</Text>
         </View>
       </View>
-      <View className="basis-7/12 pt-6">
-        {map(buttons(navigation, isSeeker,isRecycler), button => (
-          <ProfileButtons
-            icon={get(button, 'icon')}
-            text={get(button, 'text')}
-            redirect={get(button, 'redirect')}
-          />
-        ))}
+      <View className="basis-9/12 pt-6">
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {map(buttons(navigation, isSeeker, isRecycler), button => (
+            <ProfileButtons
+              icon={get(button, 'icon')}
+              text={get(button, 'text')}
+              redirect={get(button, 'redirect')}
+            />
+          ))}
+
+          <View className="justify-center items-center pt-5">
+            <View className="w-30">
+              <ButtonPrimary
+                title="Logout"
+                type="secondary"
+                textStyle={styles.buttonText}
+                onClick={onLogout}
+              />
+            </View>
+            <View className="py-7">
+              <Text className="text-primary">
+                {' '}
+                Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion}) [
+                {`${getEnviorment()}`}]
+              </Text>
+            </View>
+            {get(user, 'role.value') !== 1 && (
+              <View className="w-30 pb-7">
+                <TouchableOpacity onPress={toggleConfirmationModal}>
+                  <Text className="text-red-500 underline">
+                    Delete My Account
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        </ScrollView>
       </View>
-      <View className="justify-center items-center ">
-        <View className="w-30">
-          <ButtonPrimary
-            title="Logout"
-            type="secondary"
-            textStyle={styles.buttonText}
-            onClick={onLogout}
-          />
-        </View>
-        <View className="pt-10">
-          <Text className="text-primary">
-            {' '}
-            Version: {VersionInfo.appVersion} ({VersionInfo.buildVersion}) [
-            {`${getEnviorment()}`}]
+      {get(confirmationModal, 'visible') && (
+        <ConfirmationModal
+          cancelHanlder={toggleConfirmationModal}
+          closeHandler={toggleConfirmationModal}
+          isVisible={confirmationModal}
+          onPressOk={get(confirmationModal, 'onOk')}
+          okButtonStyle={{backgroundColor: '#d23232'}}
+          labelYes="Yes, Delete"
+          footerShow>
+          <Text className="text-base font-medium">
+            {get(confirmationModal, 'message')}
           </Text>
-        </View>
-      </View>
+          <Text className="text-tertiaryLight pt-2">
+            {get(confirmationModal, 'description')}
+          </Text>
+        </ConfirmationModal>
+      )}
     </View>
   );
 };

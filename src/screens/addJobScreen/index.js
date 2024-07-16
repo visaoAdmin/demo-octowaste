@@ -7,7 +7,6 @@ import BackIcon from '../../../assets/common/backArrow.svg';
 import ButtonPrimary from '../../common/buttonPrimary';
 import JobItem from '../../components/job/jobItem';
 import JobPrice from '../../components/job/jobPrice';
-import JobAdditionalInfo from '../../components/job/jobAdditionalInfo';
 import JobPoc from '../../components/job/jobPoc';
 import JobPickUpDate from '../../components/job/jobPickupdate';
 import JobPickupAddress from '../../components/job/jobPickupAddress';
@@ -124,9 +123,6 @@ const AddJobScreen = ({route}) => {
             </View>
             <View key="2">
               <JobPrice job={job} setJob={setJob} />
-            </View>
-            <View key="3">
-              <JobAdditionalInfo job={job} setJob={setJob} />
             </View>
           </ScrollView>
         </View>

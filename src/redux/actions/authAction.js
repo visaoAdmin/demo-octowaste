@@ -5,7 +5,8 @@ import {
   CHANGE_PASSWORD,
   FCM,
   NOTIFICATIONS,
-  DASHBOARD
+  DASHBOARD,
+  DELETE_ACCOUNT,
 } from '../../constants/apis';
 import {USER_LOGGED_IN, UPDATE_FCM} from '../../constants/actions';
 import get from 'lodash/get';
@@ -138,6 +139,19 @@ export const fetchDashBoardStats =
     const url = getUrl(DASHBOARD, filter);
     return api
       .get(`${url}`)
+      .then(result => {
+        return result;
+      })
+      .catch(error => {
+        throw error;
+      });
+  };
+
+export const deleteAccount =
+  () =>
+  (dispatch, getState, {api}) => {
+    return api
+      .delete(DELETE_ACCOUNT)
       .then(result => {
         return result;
       })

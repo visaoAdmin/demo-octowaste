@@ -117,6 +117,17 @@ const JobPoc = ({job, setJob}) => {
             <Text className="text-tertiaryLight text-xs">
               {get(job, 'phone.value')}
             </Text>
+            <View className=" flex flex-row space-x-2 items-center  py-2 ">
+              <Icon
+                color={'#8e8e8e'}
+                name="info-outline"
+                size={14}
+                onPress={() => toggleModal(true)}
+              />
+              <Text className="text-[#8e8e8e] text-xs">
+                Contact details of person available at Pickup site.
+              </Text>
+            </View>
           </View>
         ) : (
           <View className="p-4">

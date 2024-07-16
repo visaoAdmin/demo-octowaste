@@ -13,6 +13,7 @@ export default function ConfirmationModal({
   onPressOk,
   labelYes = 'Yes',
   labelNo = 'Cancel',
+  okButtonStyle={}
 }) {
   return (
     <Modal
@@ -43,6 +44,7 @@ export default function ConfirmationModal({
                 title={labelYes}
                 type="primary"
                 onClick={onPressOk}
+                buttonStyle={okButtonStyle}
               />
             </View>
           </View>
