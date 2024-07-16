@@ -4,21 +4,25 @@ import VersionInfo from 'react-native-version-info';
 import {View, Text, Image, TouchableOpacity, ScrollView} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
+import assign from 'lodash/assign';
 import Config from 'react-native-config';
 
-import {unSubscribeFcmToken} from '../../redux/actions/authAction';
+import {
+  unSubscribeFcmToken,
+  deleteAccount,
+} from '../../redux/actions/authAction';
 import Avatar from '../../../assets/images/Avatars.png';
 import ButtonPrimary from '../../common/buttonPrimary';
 import UserIcon from '../../../assets/common/user.svg';
 import LockIcon from '../../../assets/common/lock.svg';
 import CreditCardIcon from '../../../assets/common/creditCard1.svg';
-import PrivacyIcon from '../../../assets/common/privacy.svg';
 import HelpIcon from '../../../assets/common/help.svg';
 import DollorIcon from '../../../assets/common/dollar.svg';
 import RightArrowIcon from '../../../assets/common/rightArrow.svg';
 import {USER_LOGGED_OUT} from '../../constants/actions';
 import Loader from '../../common/Loader';
 import {truncateText} from '../../utilities/helpers';
+import ConfirmationModal from '../../common/confirmationModal';
 
 import {
   BUSINESS_PROFILE_SCREEN,
@@ -113,6 +117,19 @@ const ProfileScreen = ({navigation}) => {
     }
   };
 
+  const onDeleteAccount = () => {
+    dispatch(deleteAccount())
+      .then(() => {
+        setLoading(false);
+        dispatch({
+          type: USER_LOGGED_OUT,
+        });
+      })
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+
   const getEnviorment = () => {
     switch (Config.NODE_ENV) {
       case 'development':
@@ -122,6 +139,21 @@ const ProfileScreen = ({navigation}) => {
       case 'production':
         return 'P';
     }
+  };
+
+  const [confirmationModal, setConfirmationModal] = useState({
+    visible: false,
+    message: 'Are you sure you want to delete this account ?',
+    description:
+      'Deleting your account will remove all of your information from out database. This cannot be undone',
+    onOk: onDeleteAccount,
+  });
+
+  const toggleConfirmationModal = () => {
+    assign(confirmationModal, {
+      visible: !get(confirmationModal, 'visible'),
+    });
+    setConfirmationModal({...confirmationModal});
   };
 
   return (
@@ -152,7 +184,7 @@ const ProfileScreen = ({navigation}) => {
             />
           ))}
 
-          <View className="justify-center items-center pt-6">
+          <View className="justify-center items-center pt-5">
             <View className="w-30">
               <ButtonPrimary
                 title="Logout"
@@ -168,9 +200,33 @@ const ProfileScreen = ({navigation}) => {
                 {`${getEnviorment()}`}]
               </Text>
             </View>
+            <View className="w-30 pb-7">
+              <TouchableOpacity onPress={toggleConfirmationModal}>
+                <Text className="text-red-500 underline">
+                  Delete My Account
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </ScrollView>
       </View>
+      {get(confirmationModal, 'visible') && (
+        <ConfirmationModal
+          cancelHanlder={toggleConfirmationModal}
+          closeHandler={toggleConfirmationModal}
+          isVisible={confirmationModal}
+          onPressOk={get(confirmationModal, 'onOk')}
+          okButtonStyle={{backgroundColor: '#d23232'}}
+          labelYes="Yes, Delete"
+          footerShow>
+          <Text className="text-base font-medium">
+            {get(confirmationModal, 'message')}
+          </Text>
+          <Text className="text-tertiaryLight pt-2">
+            {get(confirmationModal, 'description')}
+          </Text>
+        </ConfirmationModal>
+      )}
     </View>
   );
 };
