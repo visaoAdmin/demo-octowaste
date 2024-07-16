@@ -200,13 +200,15 @@ const ProfileScreen = ({navigation}) => {
                 {`${getEnviorment()}`}]
               </Text>
             </View>
-            <View className="w-30 pb-7">
-              <TouchableOpacity onPress={toggleConfirmationModal}>
-                <Text className="text-red-500 underline">
-                  Delete My Account
-                </Text>
-              </TouchableOpacity>
-            </View>
+            {get(user, 'role.value') !== 1 && (
+              <View className="w-30 pb-7">
+                <TouchableOpacity onPress={toggleConfirmationModal}>
+                  <Text className="text-red-500 underline">
+                    Delete My Account
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
         </ScrollView>
       </View>
