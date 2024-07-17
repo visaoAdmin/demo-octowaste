@@ -24,7 +24,7 @@ export default function ConfirmationModal({
         {closeHandler && (
           <TouchableOpacity
             onPress={closeHandler}
-            className="absolute top-4 right-4 z-10">
+            className="justify-end  items-end flex top-4  z-10">
             <Icon name="close" size={20} />
           </TouchableOpacity>
         )}
