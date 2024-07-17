@@ -233,7 +233,7 @@ const ProfileScreen = ({navigation}) => {
             Please check your balances before deleting. Contact our support team
             at{' '}
             <Text
-              className="text-primary text-base font-semibold"
+              className="text-primary text-sm font-semibold"
               onPress={() => Linking.openURL(`mailto:support@octowaste.com`)}>
               support@octowaste.com{' '}
             </Text>{' '}
