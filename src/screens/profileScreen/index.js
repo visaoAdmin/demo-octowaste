@@ -1,7 +1,14 @@
 import {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import VersionInfo from 'react-native-version-info';
-import {View, Text, Image, TouchableOpacity, ScrollView} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+  Linking,
+} from 'react-native';
 import map from 'lodash/map';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -144,8 +151,6 @@ const ProfileScreen = ({navigation}) => {
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
     message: 'Are you sure you want to delete this account ?',
-    description:
-      'Deleting your account will remove all of your information from our database. This cannot be undone',
     onOk: onDeleteAccount,
   });
 
@@ -203,9 +208,7 @@ const ProfileScreen = ({navigation}) => {
             {get(user, 'role.value') !== 1 && (
               <View className="w-30 pb-7">
                 <TouchableOpacity onPress={toggleConfirmationModal}>
-                  <Text className="text-red-500 underline">
-                    Delete Account
-                  </Text>
+                  <Text className="text-red-500 underline">Delete Account</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -225,7 +228,16 @@ const ProfileScreen = ({navigation}) => {
             {get(confirmationModal, 'message')}
           </Text>
           <Text className="text-tertiaryLight pt-2">
-            {get(confirmationModal, 'description')}
+            Deleting your account will permanently remove all of your
+            information (including jobs, saved cards, etc.) from our database.
+            Please check your balances before deleting. Contact our support team
+            at{' '}
+            <Text
+              className="text-primary text-base font-semibold"
+              onPress={() => Linking.openURL(`mailto:support@octowaste.com`)}>
+              support@octowaste.com{' '}
+            </Text>{' '}
+            for assistance. This action cannot be undone.`,
           </Text>
         </ConfirmationModal>
       )}
