@@ -145,7 +145,7 @@ const ProfileScreen = ({navigation}) => {
     visible: false,
     message: 'Are you sure you want to delete this account ?',
     description:
-      'Deleting your account will remove all of your information from out database. This cannot be undone',
+      'Deleting your account will remove all of your information from our database. This cannot be undone',
     onOk: onDeleteAccount,
   });
 
