@@ -22,7 +22,7 @@ export const Action = ({title, extraClass, onClick}) => {
   );
 };
 
-const UserCard = ({user, onRefresh, index}) => {
+const UserCard = ({user, onRefresh}) => {
   const [confirmationModal, setConfirmationModal] = useState({
     visible: false,
     message: '',
@@ -86,7 +86,9 @@ const UserCard = ({user, onRefresh, index}) => {
           {getUserTag(user)}
           <View className="justify-center items-center h-full">
             <StatusTag
-              value={get(user, 'status.value')}
+              value={
+                get(user, 'status.value') === 2 ? -1 : get(user, 'status.value')
+              }
               name={get(user, 'status.name')}
             />
           </View>
