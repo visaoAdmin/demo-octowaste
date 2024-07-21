@@ -109,33 +109,33 @@ export const Calender = ({onChangeDate, value}) => {
 
   return (
     <CalendarProvider date={currentDate}>
-    <ExpandableCalendar
-      onDayPress={onDate}
-      current={currentDate}
-      firstDay={1}
-      markingType="custom"
-      theme={{
-        arrowColor: COLOR_PRIMARY,
-        todayTextColor: COLOR_PRIMARY,
-        textSectionTitleColor: COLOR_TERTIARY_LIGHT,
-        selectedDayBackgroundColor: 'transparent', // add this
-        selectedDayTextColor: 'black',
-      }}
-      markedDates={{
-        [currentDate]: {
-          selected: true,
-          customStyles: {
-            container: {
-              backgroundColor: COLOR_PRIMARY,
-            },
-            text: {
-              color: 'white',
+      <ExpandableCalendar
+        onDayPress={onDate}
+        current={currentDate}
+        firstDay={1}
+        markingType="custom"
+        theme={{
+          arrowColor: COLOR_PRIMARY,
+          todayTextColor: COLOR_PRIMARY,
+          textSectionTitleColor: COLOR_TERTIARY_LIGHT,
+          selectedDayBackgroundColor: 'transparent', // add this
+          selectedDayTextColor: 'black',
+        }}
+        markedDates={{
+          [currentDate]: {
+            selected: true,
+            customStyles: {
+              container: {
+                backgroundColor: COLOR_PRIMARY,
+              },
+              text: {
+                color: 'white',
+              },
             },
           },
-        },
-      }}
-    />
-  </CalendarProvider>
+        }}
+      />
+    </CalendarProvider>
   );
 };
 

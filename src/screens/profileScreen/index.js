@@ -104,33 +104,36 @@ const ProfileScreen = ({navigation}) => {
   const isSeeker = get(user, 'role.value') === 2;
   const isRecycler = get(user, 'role.value') === 3;
 
+  const logout = () => {
+    dispatch({
+      type: USER_LOGGED_OUT,
+    });
+  };
+
   const onLogout = () => {
     if (fcm) {
       setLoading(true);
       dispatch(unSubscribeFcmToken(fcm))
         .then(() => {
           setLoading(false);
-          dispatch({
-            type: USER_LOGGED_OUT,
-          });
+          logout();
         })
         .catch(() => {
           setLoading(false);
         });
     } else {
-      dispatch({
-        type: USER_LOGGED_OUT,
-      });
+      logout();
     }
   };
 
   const onDeleteAccount = () => {
+    if (fcm) {
+      dispatch(unSubscribeFcmToken(fcm));
+    }
     dispatch(deleteAccount())
       .then(() => {
         setLoading(false);
-        dispatch({
-          type: USER_LOGGED_OUT,
-        });
+        logout();
       })
       .catch(() => {
         setLoading(false);
