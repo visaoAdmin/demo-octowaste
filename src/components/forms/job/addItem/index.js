@@ -57,7 +57,7 @@ const AddItem = ({
   const [loading, setLoading] = useState(false);
 
   const [formValues, setFormValues] = useState(
-    getitemsInitialValues(get(itemModal, 'edit'), {}),
+    get(itemModal, 'edit') ? {} :  getitemsInitialValues(get(itemModal, 'edit'), {}),
   );
 
   const [selectModal, setSelectModal] = useState({
