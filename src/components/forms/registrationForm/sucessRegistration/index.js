@@ -22,7 +22,7 @@ const SuccessRegistration = ({visible, navigation, message, type, setVisible}) =
               {message}
             </Text>
             <Text className="text-sm">Your profile is under review.</Text>
-            <Text className="text-sm">Please check back in sometime.</Text>
+            <Text className="text-sm">Please check back within 24 hours.</Text>
           </View>
           <View className="basis-3/12 mx-5 mt-2">
             <ButtonPrimary title="Done" type="primary" onClick={()=>type==="login" ? setVisible(false)  :  navigation.navigate(WELCOME_SCREEN)} />
