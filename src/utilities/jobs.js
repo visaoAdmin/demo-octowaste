@@ -38,7 +38,7 @@ export const getitemsInitialValues = (edit, item) => {
     dimension: {
       value: edit ? get(item, 'package_dimension.size') : ['', '', ''],
       errorMessage: null,
-      show: true,
+      show: get(item, 'type')===4 ? false : true,
       unit: edit ? get(item, 'package_dimension.unit') : 1,
     },
     weight: {
@@ -61,7 +61,7 @@ export const getitemsInitialValues = (edit, item) => {
     serial_number: {
       value: edit ? get(item, 'serial_no') : [''],
       errorMessage: null,
-      show: true,
+      show: get(item, 'type')===4 ? false : true,
     },
   };
   return itemInitialValue;
