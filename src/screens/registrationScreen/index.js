@@ -44,6 +44,7 @@ const RegistrationScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
+  const [isCheckedPolicy, setIsCheckedPolicy] = useState(false);
 
   const [formValues, setFormValues] = useState({...initialFormValues});
 
@@ -165,6 +166,8 @@ const RegistrationScreen = ({navigation}) => {
             setRegistration={setRegistration}
             formValues={formValues}
             handleInput={handleInput}
+            isCheckedPolicy={isCheckedPolicy}
+            setIsCheckedPolicy={setIsCheckedPolicy}
           />
         );
     }
@@ -187,7 +190,8 @@ const RegistrationScreen = ({navigation}) => {
         <RegistrationFooter
           isDisabled={getButtonDisabledState(
             get(registration, 'screen'),
-            formValues,
+            formValues, 
+            isCheckedPolicy
           )}
           registration={registration}
           onNext={onNext}

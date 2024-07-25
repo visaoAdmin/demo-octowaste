@@ -2,7 +2,7 @@ import map from 'lodash/map';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import pick from 'lodash/pick';
-import replace from 'lodash/replace'
+import replace from 'lodash/replace';
 import AuthValidator from './validators/AuthValidors';
 import {getButtonDisabled} from './helpers';
 
@@ -56,7 +56,10 @@ export const validateBusinessDetails = (formValues, setFormValues) => {
   let payload = {};
   map(formValues, (obj, key) =>
     assign(payload, {
-      [`${key}`]: key ==="abn_number" ? replace(get(obj, 'value'),/\s+/g, '') : get(obj, 'value'),
+      [`${key}`]:
+        key === 'abn_number'
+          ? replace(get(obj, 'value'), /\s+/g, '')
+          : get(obj, 'value'),
     }),
   );
   let validatorObj = new AuthValidator().validate(
@@ -99,7 +102,7 @@ export const getSignupPayload = (payload, isSkip = false) => {
       };
 };
 
-export const getButtonDisabledState = (step, values) => {
+export const getButtonDisabledState = (step, values, isCheckedPolicy) => {
   switch (step) {
     case 1:
       return getButtonDisabled(values, [
@@ -110,11 +113,13 @@ export const getButtonDisabledState = (step, values) => {
     case 3:
       return getButtonDisabled(values, ['name', 'phone']);
     case 4:
-      return getButtonDisabled(values, [
-        'company_name',
-        'trade_name',
-        'abn_number',
-      ]);
+      return (
+        (getButtonDisabled(values, [
+          'company_name',
+          'trade_name',
+          'abn_number',
+        ]) || !isCheckedPolicy)
+      );
     default:
       return false;
   }
