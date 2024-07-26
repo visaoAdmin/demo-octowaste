@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, TouchableOpacity, Linking} from 'react-native';
 import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
@@ -81,69 +81,87 @@ const LoginScreen = ({navigation}) => {
         <View className=" basis-1/6  justify-center items-center">
           <Image source={LogoImage} resizeMode="cover" />
         </View>
-        <View className=" basis-4/6 my-5 flex flex-col space-y-4">
-          <Text className="text-tertiary text-xl">Login</Text>
-          <View>
-            <InputPrimary
-              label="Email Address"
-              errorMessage={get(formValues, 'email.errorMessage') || null}
-              required={true}
-              Props={{
-                value: get(formValues, 'email.value') || null,
-                onChangeText: text => {
-                  handleInput(text.trim().toLowerCase(), 'email');
-                },
-              }}
-            />
+        <View className=" basis-5/6 py-5 flex flex-col justify-between">
+          <View className="space-y-4">
+            <Text className="text-tertiary text-xl">Login</Text>
+            <View>
+              <InputPrimary
+                label="Email Address"
+                errorMessage={get(formValues, 'email.errorMessage') || null}
+                required={true}
+                Props={{
+                  value: get(formValues, 'email.value') || null,
+                  onChangeText: text => {
+                    handleInput(text.trim().toLowerCase(), 'email');
+                  },
+                }}
+              />
+            </View>
+            <View>
+              <InputPrimary
+                label="Password"
+                errorMessage={get(formValues, 'password.errorMessage') || null}
+                rightIcon={
+                  get(formValues, 'password.secureText') ? 'eye-off' : 'eye'
+                }
+                onClickRightIcon={() => {
+                  assign(get(formValues, 'password'), {
+                    secureText: !get(formValues, 'password.secureText'),
+                  });
+                  setFormValues({...formValues});
+                }}
+                required={true}
+                Props={{
+                  value: get(formValues, 'password.value') || null,
+                  secureTextEntry: get(formValues, 'password.secureText'),
+                  onChangeText: text => {
+                    handleInput(text, 'password');
+                  },
+                }}
+              />
+            </View>
+            <View>
+              <ButtonPrimary
+                title="Login"
+                disabled={isButtonDisabled}
+                type={isButtonDisabled ? 'disabled' : 'primary'}
+                rightIcon="account-eye"
+                onClick={validateLogin}
+              />
+            </View>
+            <View>
+              <ButtonPrimary
+                title="Forgot Password ?"
+                type="text"
+                onClick={() => navigation.navigate(RESET_PASSWORD_SCREEN)}
+              />
+            </View>
           </View>
-          <View>
-            <InputPrimary
-              label="Password"
-              errorMessage={get(formValues, 'password.errorMessage') || null}
-              rightIcon={
-                get(formValues, 'password.secureText') ? 'eye-off' : 'eye'
-              }
-              onClickRightIcon={() => {
-                assign(get(formValues, 'password'), {
-                  secureText: !get(formValues, 'password.secureText'),
-                });
-                setFormValues({...formValues});
-              }}
-              required={true}
-              Props={{
-                value: get(formValues, 'password.value') || null,
-                secureTextEntry: get(formValues, 'password.secureText'),
-                onChangeText: text => {
-                  handleInput(text, 'password');
-                },
-              }}
-            />
-          </View>
-          <View>
+          <View className="">
             <ButtonPrimary
-              title="Login"
-              disabled={isButtonDisabled}
-              type={isButtonDisabled ? 'disabled' : 'primary'}
-              rightIcon="account-eye"
-              onClick={validateLogin}
-            />
-          </View>
-          <View>
-            <ButtonPrimary
-              title="Forgot Password ?"
+              title="Create new account"
               type="text"
-              onClick={() => navigation.navigate(RESET_PASSWORD_SCREEN)}
+              onClick={() => {
+                navigation.navigate(REGISTRATION_SCREEN);
+              }}
             />
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL('https://www.octowaste.com/terms-of-service');
+              }}>
+              <Text className="text-[12px] text-primary text-center">
+                Terms of Service
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL('https://www.octowaste.com/privacy-policy');
+              }}>
+              <Text className="text-[12px] text-primary text-center pt-2">
+                Privacy Policy
+              </Text>
+            </TouchableOpacity>
           </View>
-        </View>
-        <View className="basis-1/6">
-          <ButtonPrimary
-            title="Create new account"
-            type="text"
-            onClick={() => {
-              navigation.navigate(REGISTRATION_SCREEN);
-            }}
-          />
         </View>
       </View>
       {loginPending && (

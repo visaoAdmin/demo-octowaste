@@ -81,8 +81,8 @@ android {
         applicationId "com.octowasteapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 40
-        versionName "4.2.8"
+        versionCode 41
+        versionName "4.2.9"
     }
     signingConfigs {
         debug {

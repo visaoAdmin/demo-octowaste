@@ -1,4 +1,4 @@
-import {View, Text, ScrollView} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity, Linking} from 'react-native';
 import {Checkbox} from 'react-native-paper';
 import InputPrimary from '../../../../common/inputPrimary';
 import get from 'lodash/get';
@@ -11,7 +11,9 @@ const BusinessDetails = ({
   setIsCheckedPolicy,
 }) => {
   return (
-    <ScrollView className="flex flex-col space-y-4 mx-4">
+    <ScrollView
+      className="flex flex-col space-y-4 mx-4"
+      showsVerticalScrollIndicator={false}>
       <Text className="text-tertiary text-3xl">Enter Business Details</Text>
       <View>
         <InputPrimary
@@ -71,12 +73,30 @@ const BusinessDetails = ({
         </View>
         <Text className="break-all text-xs break-words pt-2 text-[#728197] opacity-90">
           By checking this box, you acknowledge and agree that you will not
-          export any solar components obtained through [Your Company] to any
-          overseas destinations. This includes, but is not limited to, selling,
-          shipping, or transferring solar components outside of the country.
-          Failure to comply with this agreement may result in legal action and
-          termination of your account.
+          export any solar components obtained through octowaste to any overseas
+          destinations. This includes, but is not limited to, selling, shipping,
+          or transferring solar components outside of the country. Failure to
+          comply with this agreement may result in legal action and termination
+          of your account.
         </Text>
+        <View className="py-4 w-full">
+          <TouchableOpacity
+            onPress={() => {
+              Linking.openURL('https://www.octowaste.com/terms-of-service');
+            }}>
+            <Text className="text-[12px] text-primary text-left">
+              Terms of Service
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              Linking.openURL('https://www.octowaste.com/privacy-policy');
+            }}>
+            <Text className="text-[12px] text-primary text-left pt-2">
+              Privacy Policy
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </ScrollView>
   );
