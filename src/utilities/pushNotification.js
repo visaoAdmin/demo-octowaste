@@ -23,9 +23,11 @@ const isIOS = Platform.OS === 'ios';
 
 const IOSPermission = async () => {
   const authStatus = await messaging().requestPermission();
+
   const enabled =
     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
   if (enabled) {
     return true;
   }
@@ -47,14 +49,21 @@ const AndroidPermission = async () => {
 };
 
 export async function requestUserPermission(getFMCToken, isHomeScreen) {
+  
   let notificationEnabled = false;
   if (isIOS) {
-    notificationEnabled = IOSPermission(getFMCToken, isHomeScreen);
+    notificationEnabled = await IOSPermission(getFMCToken, isHomeScreen);
   } else {
-    notificationEnabled = AndroidPermission(getFMCToken, isHomeScreen);
+    notificationEnabled = await AndroidPermission(getFMCToken, isHomeScreen);
   }
+  
   if (notificationEnabled) {
-    return await messaging().getToken();
+    console.log('before message token');
+    try {
+      return await messaging().getToken();
+    } catch (e) {
+      console.log('Error======>', e);
+    }
   }
 
   return undefined;
