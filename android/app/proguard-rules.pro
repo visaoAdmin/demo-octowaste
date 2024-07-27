@@ -8,3 +8,15 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+# Keep Stripe classes
+-keep class com.stripe.** { *; }
+-dontwarn com.stripe.**
+-keep class com.reactnativestripesdk.** { *; }
+-dontwarn com.reactnativestripesdk.**
+
+# Contents from missing_rules.txt
+-keep class com.stripe.android.pushProvisioning.PushProvisioningActivity { *; }
+-keep class com.stripe.android.pushProvisioning.PushProvisioningActivityStarter$Args { *; }
+-keep class com.stripe.android.pushProvisioning.PushProvisioningActivityStarter$Error { *; }
+-keep class com.stripe.android.pushProvisioning.PushProvisioningActivityStarter { *; }
+-keep class com.stripe.android.pushProvisioning.PushProvisioningEphemeralKeyProvider { *; }

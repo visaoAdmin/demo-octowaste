@@ -4,7 +4,7 @@ import {useDispatch} from 'react-redux';
 import get from 'lodash/get';
 import assign from 'lodash/assign';
 import map from 'lodash/map';
-
+import Config from 'react-native-config';
 import LogoImage from '../../../assets/images/Logo.png';
 import InputPrimary from '../../common/inputPrimary';
 import ButtonPrimary from '../../common/buttonPrimary';
@@ -84,6 +84,7 @@ const LoginScreen = ({navigation}) => {
         <View className=" basis-5/6 py-5 flex flex-col justify-between">
           <View className="space-y-4">
             <Text className="text-tertiary text-xl">Login</Text>
+            <Text>{Config.API_URL}</Text>
             <View>
               <InputPrimary
                 label="Email Address"
