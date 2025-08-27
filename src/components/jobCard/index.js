@@ -5,7 +5,7 @@ import OvalIcon from '../../../assets/icons/common/oval.svg';
 import {StatusTag} from '../../common/statustags';
 import {getJobCardFooter} from '../../utilities/jobs';
 
-const JobCard = ({job, actions, role, index}) => {
+const JobCard = ({job, actions, role}) => {
   const footer = getJobCardFooter(role, job);
   let textColor = 'text-primary';
   let bgColor = 'bg-selectedprimary';

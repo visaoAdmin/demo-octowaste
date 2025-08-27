@@ -37,7 +37,7 @@ const getLabel = (label, isFocused) => {
 
 function TabBar({state, descriptors, navigation}) {
   return (
-    <View className="flex flex-row h-20 bg-backgroundprimary shadow-sm offset-x-0 offset-y-4 radius-4 opacity-100">
+    <View className="flex flex-row h-20 bg-backgroundprimary shadow-sm offset-x-0 offset-y-4 border-t border-ble-100">
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
         const label =

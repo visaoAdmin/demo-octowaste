@@ -15,7 +15,7 @@ module.exports = {
         label: '#00210E',
         tagAccepted: '#BEEAF6',
         tagRejected: '#FFDAD6',
-        tagPending : '#ffe58f',
+        tagPending: '#ffe58f',
         tagComplete: '#B1F1C1',
       },
       flexBasis: {

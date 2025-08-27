@@ -198,8 +198,6 @@ const JobListingScreen = props => {
     }
   }, [isFocused]);
 
-  
-
   return (
     <>
       {initialLoader && <Loader loading={loading} />}
